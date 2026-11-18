@@ -40,6 +40,11 @@
     \usepackage{lineno}
     % \usepackage{steinmetz}
 
+    \setlength{\intextsep}{6pt plus 2pt minus 2pt}     % Controls space above/below in-text [h] floats
+    \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}   % Controls space for top/bottom floats
+    % \setlength{\abovecaptionskip}{4pt}                 % Space between image and caption
+    \setlength{\belowcaptionskip}{-2pt}                % Space between caption and following text
+
     % glossary - must come after hyperref
     \usepackage[nopostdot,acronym,abbreviations,symbols,nogroupskip,toc=false,symbols,section=subsection]{glossaries-extra}
     \usepackage{morewrites}
@@ -121,7 +126,7 @@
 
     \abstract[ABSTRACT]{Structural survival of offshore structures is crucial for the growing marine economy.
     Calculating the added mass, radiation damping, and excitation coefficients to quantify wave loads with the \gls{acr-bem} presents a computational bottleneck. 
-    The \acrfull{acr-meem}, a long-known but rarely-used alternative, offers computational benefits due to its semi-analytical nature. 
+    The \glsxtrfull{acr-meem}, a long-known but rarely-used alternative, offers computational benefits due to its semi-analytical nature. 
     However, previous work fails to directly compare its accuracy and computational performance with \gls{acr-bem}, leaving the extent of its utility unknown. 
     Furthermore, the geometry-dependent convergence for cylindrical and slanted geometries has not yet been documented, making the method’s practicality for general geometries unclear. 
     This paper presents a unifying \gls{acr-meem} framework for \modelling{} an arbitrary number of fixed or heaving surface-piercing annular cylinders with continuous and radially-monotonic body profiles,
@@ -191,7 +196,7 @@ Early analytical solutions for the wave force on vertical cylindrical bodies und
 Both take advantage of the separability of the Laplace equation in cylindrical coordinates.
 Fully analytical solutions are not available for truncated cylinders (those whose bottoms do not touch the sea floor) since it is impossible to analytically enforce continuity of potential between the water under the body and the water surrounding it.
 
-\citet{yeung_added_1981} presents a semi-analytical method called the \acrfull{acr-meem} to address this challenge.
+\citet{yeung_added_1981} presents a semi-analytical method called the \glsxtrfull{acr-meem} to address this challenge.
 The solution in each fluid region is obtained analytically in terms of unknown coefficients, and these coefficients are found numerically by enforcing continuity of potential and radial velocity at region boundaries.
 The method received thorough coverage in a recent analytical hydrodynamics textbook \citep{chatzigeorgiou2018analytical} and has been extended to cover increasingly complex concentric geometries, 
 including two truncated cylinders \citep{mavrakos_hydrodynamic_2004,chau2012inertia}, three truncated cylinders \citep{zhang_performance_2024}, damping plates \citep{olaya_hydrodynamic_2015}, and many cylinders approximating complex concentric bodies \citep{kokkinowrachos_behaviour_1986}.
@@ -234,12 +239,12 @@ It is assumed that $\gls{sym-a-m-1}>\gls{sym-a-m}$ and $\gls{sym-d-m}<\gls{sym-h
 This geometry can be used to model more general bodies by discretizing slanted sections into a finite number of annular regions, as we will show in Sec.~\ref{jfm:sec:slant}.
 Such geometries include the CorPower \citep{de2016techno}, WaveBot \citep{strofer2023control}, AquaHarmonics \citep{weaver2020super}, LUPA float \citep{beringer2025degrees}, and \gls{acr-rm3} float \citep{neary2014methodology} \glspl{acr-wec}.
  
-\begin{figure}[htbp]
+\begin{figure*}[htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{images/Multi_MEEM_Diagram.pdf}
+    \includegraphics[width=0.9\linewidth]{images/Multi_MEEM_Diagram.pdf}
     \caption{Side view of concentric cylindrical bodies.}
     \label{jfm:fig:Diagram}
-\end{figure} 
+\end{figure*} 
 
 \subsection{Linear Hydrodynamics and Eigenfunctions}
 To model the fluid in the interior and exterior regions, linear potential flow theory is used. 
@@ -254,6 +259,49 @@ Spatial and temporal dependencies can be separated as
 $\gls{sym-Phi-mathrm-T}(\gls{sym-mathbf-x-coords},\gls{sym-t}) = \mathrm{Re} \{ \gls{sym-phi-mathrm-T}(\gls{sym-mathbf-x-coords})e^{-i \gls{sym-omega} \gls{sym-t}}\}$, 
 where $\gls{sym-phi-mathrm-T} \in \gls{sym-mathbb-C}$ 
 and $\gls{sym-omega}$ is the angular frequency of the incident wave. 
+% \begin{landscape}
+{\setlength{\aboverulesep}{3pt}
+\setlength{\belowrulesep}{3pt}
+\begin{table*}
+    \centering
+    \caption{Equations for the potential (homogeneous and particular), eigenfunctions (radial and vertical), and eigenvalues for each region. $i$ and $e$ denote interior and exterior regions, respectively.}
+    \label{jfm:tab:MEEM-eigenfunctions}
+    {\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\centering\arraybackslash}m{0.07\linewidth}>{\centering\arraybackslash}m{0.28\linewidth}>{\centering\arraybackslash}m{0.30\linewidth}>{\centering\arraybackslash}m{0.28\linewidth}}
+        %{|>{\centering\arraybackslash}m{0.07\linewidth}|>{\centering\arraybackslash}m{0.28\linewidth}|>{\centering\arraybackslash}m{0.30\linewidth}|>{\centering\arraybackslash}m{0.28\linewidth}|}
+        \toprule 
+         Region&  \textbf{Innermost Interior $(\gls{sym-i-1})$}&  \textbf{Interior $(\gls{sym-i-m}$ for $\gls{sym-m-region}>1)$}& \textbf{Exterior $(e)$}\\ \midrule
+         Homog. potential &  $\gls{sym-phi-i-1-mathrm-h}(\gls{sym-r},\gls{sym-z}) = \displaystyle\sum_{\gls{sym-n-1}=0}^{\gls{sym-N-i-1}-1} \gls{sym-C-1-n-1-i-1} \gls{sym-R-1-n-1-i-1}(\gls{sym-r}) \gls{sym-Z-n-1-i-1}(\gls{sym-z})$&  $\gls{sym-phi-i-m-mathrm-h}(\gls{sym-r},\gls{sym-z}) = \displaystyle\sum_{\gls{sym-n-m}=0}^{\gls{sym-N-i-m}-1} \left(\gls{sym-C-1-n-m-i-m} \gls{sym-R-1-n-m-i-m}(\gls{sym-r}) + \gls{sym-C-2-n-m-i-m} \gls{sym-R-2-n-m-i-m}(\gls{sym-r}) \right) \gls{sym-Z-n-m-i-m}(\gls{sym-z})$& $\gls{sym-phi-e-mathrm-h}(\gls{sym-r},\gls{sym-z}) = \displaystyle\sum_{\gls{sym-n-e}=0}^{\gls{sym-N-e}-1} \gls{sym-C-1-n-e-e} \gls{sym-R-1-n-e-e}(\gls{sym-r}) \gls{sym-Z-n-e-e}(\gls{sym-z})$\\\midrule
+         Partic. potential &  $\phi^{i_1}_\mathrm{p}(r,z) =  \begin{cases} \displaystyle\frac{1}{2(h-d_1)}\left[ (z+h)^2 - \frac{r^2}{2}\right] & \text{Heaving} \\ 0 & \text{Fixed}             
+         \end{cases}$&  $\phi^{i_m}_\mathrm{p}(r,z) = \begin{cases} \displaystyle\frac{1}{2(h-d_m)}\left[ (z+h)^2 - \frac{r^2}{2}\right] & \text{Heaving} \\ 0 & \text{Fixed}       
+         \end{cases}$& $\phi^{e}_\mathrm{p}(r,z) = 0$\\ \midrule
+         Radial eigenfunction &  $R_{1{n_1}}^{i_1}(r) = \begin{cases}
+            \frac{1}{2} &  n_1=0 \\[1em]   %%% <--- here
+            \frac{\mathrm{I}_0(\lambda_{n_1}^{i_1}r)}{\mathrm{I}_0(\lambda_{n_1}^{i_1}a_1)} & n_1 \ge 1
+        \end{cases} $&  \shortstack{$R_{1n_m}^{i_m}(r) = \begin{cases}
+            \frac{1}{2} &  n_m=0 \\[1em]   %%% <--- here
+            \frac{\mathrm{I}_0(\lambda_{n_m}^{i_m}r)}{\mathrm{I}_0(\lambda_{n_m}^{i_m}a_m)} & n_m \ge 1
+        \end{cases}$   \\ $R_{2n_m}^{i_m}(r) = \begin{cases}
+           \frac{1}{2}\ln(\frac{r}{a_m}) &  n_m = 0 \\
+        \frac{\mathrm{K}_0(\lambda_{n_m}^{i_m}r)}{\mathrm{K}_0(\lambda_{n_m}^{i_m}a_m)} & n_m \ge 1
+        \end{cases}$}& $R_{1n_e}^{e}(r) = \begin{cases}
+           \frac{\mathrm{H}_0^{1}(\lambda_0^e r)}{\mathrm{H}_0^{1}(\lambda_0^e a_M)} & n_e = 0 \\[1em] 
+          \frac{\mathrm{K}_0(\lambda_{n_e}^e r)}{\mathrm{K}_0(\lambda_{n_e}^ea_M)} &  n_e \ge 1
+        \end{cases}$\\ \midrule
+        Vertical eigenfunction & $Z_{n_1}^{i_1}(z) = \begin{cases}
+           1 & n_1=0 \\[1em]   %%% <--- here
+           \sqrt{2}\cos(\lambda_{n_1}^{i_1}(z+h)) & n_1 \ge 1
+        \end{cases}$& $Z_{n_m}^{i_m}(z) = \begin{cases}
+           1 & n_m=0 \\[1em]   %%% <--- here
+           \sqrt{2}\cos(\lambda_{n_m}^{i_m}(z+h)) & n_m \ge 1
+        \end{cases}$&$    Z^{e}_{n_e}(z) = \begin{cases}
+           N_0^{-\frac{1}{2}}\cosh( \lambda_0^{e}(z+h)) &  n_e=0 \\[1em]   %%% <--- here
+           N_{n_e}^{-\frac{1}{2}}\cos( \lambda_{n_e}^{e}(z+h)) &  n_e \ge 1
+        \end{cases}$\\ \midrule
+        Eigen- value& $\displaystyle \gls{sym-lambda-n-1-i-1} = \frac{\gls{sym-n-1}\gls{sym-pi}}{\gls{sym-h}-\gls{sym-d-1}}, \quad  \gls{sym-n-1} \geq 1$& $\displaystyle \gls{sym-lambda-n-m-i-m} = \frac{\gls{sym-n-m}\gls{sym-pi}}{\gls{sym-h}-\gls{sym-d-m}},  \quad \gls{sym-n-m} \geq 1$&
+        $\displaystyle \begin{cases} \gls{sym-lambda-0-e} \tanh(\gls{sym-lambda-0-e} \gls{sym-h})= \gls{sym-omega}^2/\gls{sym-g}, & \gls{sym-n-e}=0 \\ \lambda_{n_e}^{e} \tan(\gls{sym-lambda-n-e-e} \gls{sym-h}) = -\gls{sym-omega}^2/\gls{sym-g}, & \gls{sym-n-e} \geq 1\\ \end{cases} $\\\bottomrule
+    \end{tabular}}
+\end{table*}} % \end{landscape}
 
 The total complex potential $\gls{sym-phi-mathrm-T}$ can be written as 
 the superposition of the incident $\gls{sym-phi-mathrm-I}$, 
@@ -309,47 +357,6 @@ the only quantities left unknown are the eigencoefficients $\gls{sym-C-eigencoef
 While the exact solutions of the homogeneous potentials are infinite series, in practice the series are truncated as indicated 
 by $\gls{sym-N-i-m}$ and $\gls{sym-N-e}$ in Table~\ref{jfm:tab:MEEM-eigenfunctions}.  
 
-\begin{landscape}
-\begin{table}
-    \centering
-    \begin{tabular}{|>{\centering\arraybackslash}m{0.07\linewidth}|>{\centering\arraybackslash}m{0.28\linewidth}|>{\centering\arraybackslash}m{0.30\linewidth}|>{\centering\arraybackslash}m{0.24\linewidth}|} \hline 
-         Region&  Innermost Interior $(\gls{sym-i-1})$&  Interior $(\gls{sym-i-m}$ for $\gls{sym-m-region}>1)$& Exterior $(e)$\\ \hline 
-         Homog. potential &  $\gls{sym-phi-i-1-mathrm-h}(\gls{sym-r},\gls{sym-z}) = \displaystyle\sum_{\gls{sym-n-1}=0}^{\gls{sym-N-i-1}-1} \gls{sym-C-1-n-1-i-1} \gls{sym-R-1-n-1-i-1}(\gls{sym-r}) \gls{sym-Z-n-1-i-1}(\gls{sym-z})$&  $\gls{sym-phi-i-m-mathrm-h}(\gls{sym-r},\gls{sym-z}) = \displaystyle\sum_{\gls{sym-n-m}=0}^{\gls{sym-N-i-m}-1} \left(\gls{sym-C-1-n-m-i-m} \gls{sym-R-1-n-m-i-m}(\gls{sym-r}) + \gls{sym-C-2-n-m-i-m} \gls{sym-R-2-n-m-i-m}(\gls{sym-r}) \right) \gls{sym-Z-n-m-i-m}(\gls{sym-z})$& $\gls{sym-phi-e-mathrm-h}(\gls{sym-r},\gls{sym-z}) = \displaystyle\sum_{\gls{sym-n-e}=0}^{\gls{sym-N-e}-1} \gls{sym-C-1-n-e-e} \gls{sym-R-1-n-e-e}(\gls{sym-r}) \gls{sym-Z-n-e-e}(\gls{sym-z})$\\ \hline 
-         Partic. potential &  $\phi^{i_1}_\mathrm{p}(r,z) =  \begin{cases} \displaystyle\frac{1}{2(h-d_1)}\left[ (z+h)^2 - \frac{r^2}{2}\right] & \text{Heaving} \\ 0 & \text{Fixed}             
-         \end{cases}$&  $\phi^{i_m}_\mathrm{p}(r,z) = \begin{cases} \displaystyle\frac{1}{2(h-d_m)}\left[ (z+h)^2 - \frac{r^2}{2}\right] & \text{Heaving} \\ 0 & \text{Fixed}       
-         \end{cases}$& $0$\\ \hline 
-         Radial eigenfunction &  $R_{1{n_1}}^{i_1}(r) = \begin{cases}
-            \frac{1}{2} &  n_1=0 \\[1em]   %%% <--- here
-            \frac{\mathrm{I}_0(\lambda_{n_1}^{i_1}r)}{\mathrm{I}_0(\lambda_{n_1}^{i_1}a_1)} & n_1 \ge 1
-        \end{cases} $&  \shortstack{$R_{1n_m}^{i_m}(r) = \begin{cases}
-            \frac{1}{2} &  n_m=0 \\[1em]   %%% <--- here
-            \frac{\mathrm{I}_0(\lambda_{n_m}^{i_m}r)}{\mathrm{I}_0(\lambda_{n_m}^{i_m}a_m)} & n_m \ge 1
-        \end{cases}$   \\ $R_{2n_m}^{i_m}(r) = \begin{cases}
-           \frac{1}{2}\ln(\frac{r}{a_m}) &  n_m = 0 \\
-        \frac{\mathrm{K}_0(\lambda_{n_m}^{i_m}r)}{\mathrm{K}_0(\lambda_{n_m}^{i_m}a_m)} & n_m \ge 1
-        \end{cases}$}& $R_{1n_e}^{e}(r) = \begin{cases}
-           \frac{\mathrm{H}_0^{1}(\lambda_0^e r)}{\mathrm{H}_0^{1}(\lambda_0^e a_M)} & n_e = 0 \\[1em] 
-          \frac{\mathrm{K}_0(\lambda_{n_e}^e r)}{\mathrm{K}_0(\lambda_{n_e}^ea_M)} &  n_e \ge 1
-        \end{cases}$\\ \hline 
- Vertical eigenfunction & $Z_{n_1}^{i_1}(z) = \begin{cases}
-           1 & n_1=0 \\[1em]   %%% <--- here
-           \sqrt{2}\cos(\lambda_{n_1}^{i_1}(z+h)) & n_1 \ge 1
-        \end{cases}$& $Z_{n_m}^{i_m}(z) = \begin{cases}
-           1 & n_m=0 \\[1em]   %%% <--- here
-           \sqrt{2}\cos(\lambda_{n_m}^{i_m}(z+h)) & n_m \ge 1
-        \end{cases}$&$    Z^{e}_{n_e}(z) = \begin{cases}
-           N_0^{-\frac{1}{2}}\cosh( \lambda_0^{e}(z+h)) &  n_e=0 \\[1em]   %%% <--- here
-           N_{n_e}^{-\frac{1}{2}}\cos( \lambda_{n_e}^{e}(z+h)) &  n_e \ge 1
-        \end{cases}$\\ \hline
- Eigen- value& $\displaystyle \gls{sym-lambda-n-1-i-1} = \frac{\gls{sym-n-1}\gls{sym-pi}}{\gls{sym-h}-\gls{sym-d-1}}, \quad  \gls{sym-n-1} \geq 1$& $\displaystyle \gls{sym-lambda-n-m-i-m} = \frac{\gls{sym-n-m}\gls{sym-pi}}{\gls{sym-h}-\gls{sym-d-m}},  \quad \gls{sym-n-m} \geq 1$&
- $\displaystyle \begin{cases} \gls{sym-lambda-0-e} \tanh(\gls{sym-lambda-0-e} \gls{sym-h})= \gls{sym-omega}^2/\gls{sym-g}, & \gls{sym-n-e}=0 \\ \lambda_{n_e}^{e} \tan(\gls{sym-lambda-n-e-e} \gls{sym-h}) = -\gls{sym-omega}^2/\gls{sym-g}, & \gls{sym-n-e} \geq 1\\ \end{cases} $\\\hline
-    \end{tabular}
-    \caption{Equations for the potential (homogeneous and particular), eigenfunctions (radial and vertical), and eigenvalues for each region. $i$ and $e$ denote interior and exterior regions, respectively.}
-    \label{jfm:tab:MEEM-eigenfunctions}
-
-\end{table}
-\end{landscape}
-
 \subsection{Matching Across Fluid Boundaries }\label{jfm:sec:Matching Across Fluid Boundaries}
 
 The eigencoefficients must be selected to enforce zero radial fluid velocity at the body boundary and the matching of the potentials and radial velocities at the edges of each region, 
@@ -366,12 +373,10 @@ To solve for these unknowns, radial boundary conditions must be imposed at each 
 For a geometry with $\gls{sym-M-regions}$ interior regions (and one exterior region), there are $\gls{sym-M-regions}$ vertical boundaries. 
 The general formulation of the matching equations can be illustrated by considering two neighboring fluid regions, 
 as shown in Fig.~\ref{jfm:fig:Matching Diagram}. 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.5\linewidth]{images/Matching_Diagram.pdf}
+\begin{figure}[h]\centering
+    \includegraphics[width=0.9\linewidth]{images/Matching_Diagram.pdf}
     \caption{Side view of taller and shorter region.}
-    \label{jfm:fig:Matching Diagram}
-\end{figure} 
+    \label{jfm:fig:Matching Diagram} \end{figure} 
 The two fluid regions will be defined as the taller $\gls{sym-mathrm-t}$ and shorter $\gls{sym-mathrm-s}$ fluid regions. 
 When considering the vertical boundary dividing the two regions at $\gls{sym-r}=\gls{sym-a-generic-radius}$, 
 there are three different conditions to enforce: 
@@ -520,9 +525,12 @@ Potential can then be integrated to find the hydrodynamic forces.
 %     \label{jfm:tab:MEEM-A-matrix}
 % \end{table}
 % \end{landscape}
-\begin{table}
-    \centering
-    \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|c|c|c|c|c|c|c|}
+\begin{table*}[!htbp]
+  \centering
+  
+  \captionof{table}{\gls{acr-meem} $\gls{sym-mathbf-A}$ matrix.}
+  \label{jfm:tab:MEEM-A-matrix}
+  \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|c|c|c|c|c|c|c|}
     \hline
      & & $\gls{sym-vec-C-1-i-1}$& $\gls{sym-vec-C-1-i-2}$& $\gls{sym-vec-C-2-i-2}$ & $\gls{sym-vec-C-1-i-3}$& $\gls{sym-vec-C-2-i-3}$ & ... 
      &$\gls{sym-vec-C-1-i-M-1}$& $\gls{sym-vec-C-2-i-M-1}$ &$\gls{sym-vec-C-1-i-M}$& $\gls{sym-vec-C-2-i-M}$ & $\gls{sym-vec-C-1-e}$ \\\hline 
@@ -547,16 +555,13 @@ Potential can then be integrated to find the hydrodynamic forces.
       % Row 5
       Boundary $\gls{sym-M-regions}$ & $\gls{sym-N-i-M}+\gls{sym-N-e}$
         & \multicolumn{8}{c|}{$\mathbf{0}$} & \multicolumn{3}{c|}{$\gls{sym-mathbf-A-M}$} \\ \hline
-    \end{tabular}
-    \vspace{-10pt}
-    \caption{\gls{acr-meem} $\gls{sym-mathbf-A}$ matrix.}
-    \label{jfm:tab:MEEM-A-matrix}
-\end{table}
-
-
-\begin{landscape}
-\begin{table}
-    \centering
+   \end{tabular}
+  
+  \vspace{1.5em}
+  
+  \captionof{table}{\gls{acr-meem} $\gls{sym-mathbf-A-m}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
+    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+  \label{jfm:tab:MEEM-A_m-matrix-case-1}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|}
     \hline
      & 
@@ -612,16 +617,12 @@ Potential can then be integrated to find the hydrodynamic forces.
         $-(\gls{sym-h}-\gls{sym-d-m-1}) \mathrm{diag}\left( \frac{\partial}{\partial \gls{sym-r}} \gls{sym-vec-R-2-i-m-1}\right)$ 
         \\ \hline
     \end{tabular}
-    \caption{\gls{acr-meem} $\gls{sym-mathbf-A-m}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
-    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
-    \label{jfm:tab:MEEM-A_m-matrix-case-1}
-\end{table}
-\end{landscape}
 
+    \vspace{1.5em}
 
-\begin{landscape}
-\begin{table}
-    \centering
+    \captionof{table}{\gls{acr-meem} $\gls{sym-mathbf-A-m}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$).
+Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+    \label{jfm:tab:MEEM-A_m-matrix-case-2}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|}
     \hline
     & & 
@@ -677,16 +678,13 @@ Potential can then be integrated to find the hydrodynamic forces.
         $\gls{sym-boldsymbol-mathcal-Z-i-mi-m-1} \odot \mathbf{1}_{\gls{sym-N-i-m}1} \gls{sym-vec-R-2-i-m-1}$ 
         \\ \hline
     \end{tabular}
-    \caption{\gls{acr-meem} $\gls{sym-mathbf-A-m}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$).
-Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
-    \label{jfm:tab:MEEM-A_m-matrix-case-2}
-\end{table}
-\end{landscape}
-
-
+\end{table*}
 
 \begin{table}
     \centering
+    \caption{\glsfmttext{acr-meem} $\gls{sym-vec-b-m}$ vector when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$).
+Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+    \label{jfm:tab:MEEM-b_m-vector-case-1}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|}
       \hline
       &size& \\ \hline \hline 
@@ -713,14 +711,14 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
             }
         \gls{sym-vec-Z-i-m-1}{} \mathrm{d}\gls{sym-z}$ \\ \hline
     \end{tabular}
-    \caption{\glsfmttext{acr-meem} $\gls{sym-vec-b-m}$ vector when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$).
-Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
-    \label{jfm:tab:MEEM-b_m-vector-case-1}
 \end{table}
 
 
 \begin{table}
     \centering
+    \caption{\glsfmttext{acr-meem} $\gls{sym-vec-b-m}$ vector when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m-1} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m} = \gls{sym-mathrm-t}$). 
+    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.} %TODO note necessary, given the left column?
+    \label{jfm:tab:MEEM-b_m-vector-case-2}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|}
     \hline 
       &size& \\ \hline \hline 
@@ -745,9 +743,6 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
         \gls{sym-vec-Z-i-m} \mathrm{d}\gls{sym-z}$
     \\ \hline
     \end{tabular}
-    \caption{\glsfmttext{acr-meem} $\gls{sym-vec-b-m}$ vector when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m-1} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m} = \gls{sym-mathrm-t}$). 
-    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
-    \label{jfm:tab:MEEM-b_m-vector-case-2}
 \end{table}
 
 % where
@@ -849,7 +844,7 @@ This can be written in the frequency domain as
 \end{equation}
 where $\gls{sym-rho-w}$ is the density of the fluid, $\gls{sym-S-p}$ is the wetted surface of body $\gls{sym-p-dof}$, $\gls{sym-hat-n-p}$ is the unit vector normal to the wetted surface of body $\gls{sym-p-dof}$ pointing outward from the fluid, $\gls{sym-vec-f-pq}(\gls{sym-t}) = \mathrm{Re} \{ \gls{sym-vec-hat-f-pq} e^{- \text{i} \gls{sym-omega} \gls{sym-t}} \}$, and $_{}^{\gls{sym-q-dof}}\gls{sym-Phi}(\gls{sym-mathbf-x-coords},\gls{sym-t}) = \mathrm{Re} \{ _{}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) e^{- \text{i} \gls{sym-omega} \gls{sym-t}} \}$.
 The left superscript of $\gls{sym-q-dof}$ is added to distinguish the velocity potentials for different radiation problems.
-Taking the dot product of Eq.~\ref{jfm:eq:freq domain vector of rad force} with the unit vector $\gls{sym-hat-e-z}$ yields the complex heave force on body $\gls{sym-p-dof}$ due to the motion of body $\gls{sym-q-dof}$ 
+Taking the dot product of Eq.~\ref{jfm:eq:freq domain vector of rad force} with the unit vector $\gls{sym-hat-e-z}$ yields the complex heave force on body $\gls{sym-p-dof}$ due to the motion of body $\gls{sym-q-dof}$ \\
 \begin{equation}\label{jfm:eq:freq domain scalar rad force}
     \gls{sym-hat-f-pq} = \gls{sym-vec-hat-f-pq} \cdot \gls{sym-hat-e-z} = \text{i} \gls{sym-omega} \gls{sym-rho-w} \iint_{\gls{sym-S-p}} \ _{}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) \ (\gls{sym-hat-n-p} \cdot \gls{sym-hat-e-z} ) \  dS.
 \end{equation}
@@ -867,12 +862,12 @@ The result is
 \begin{equation}\label{jfm:A_pq B_pq scalar form}
     \gls{sym-A-pq}(\gls{sym-omega}) + \frac{\mathrm{i}\gls{sym-B-pq}(\gls{sym-omega})}{\gls{sym-omega}}=2\gls{sym-pi} \gls{sym-rho-w} (\gls{sym-c-p}\gls{sym-delta}_{pq} + \gls{sym-vec-c-p} \ \gls{sym-vec-x-q}) =2\gls{sym-pi} \gls{sym-rho-w} (\gls{sym-c-p}\gls{sym-delta}_{pq} + \gls{sym-vec-c-p} \ \gls{sym-mathbf-A}^{-1} \gls{sym-vec-b-q})
 \end{equation}
-with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$
+with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$\\
 \begin{equation}
      \gls{sym-c-p} =  \sum_{\gls{sym-m-region} \in \gls{sym-mathcal-M-p} } \frac{\left({a^2_{{m+1}}}-{\gls{sym-a-m}}\right)\,\left(-{\gls{sym-a-m}}-{a^2_{{m+1}}}+4(\gls{sym-h}-\gls{sym-d-m})^2\right)}{16\,\left(\gls{sym-h} - \gls{sym-d-m}\right)}, 
 \end{equation}
 where $\gls{sym-delta}_{pq}$ is the Kronecker delta symbol, and output row vector $\gls{sym-vec-c-p} =[\gls{sym-vec-c-p-i-1}, \ \gls{sym-vec-c-p-i-2}, \dots,  \gls{sym-vec-c-p-i-M},  \gls{sym-vec-c-p-e}]
-\in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$, where
+\in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$, where\\
 \begin{equation}\label{jfm:eq:c_q_i1_vec}
     \gls{sym-vec-c-p-i-1} = \left\{\begin{matrix} \gls{sym-vec-Z-i-1}(-\gls{sym-d-1}) \odot\gls{sym-vec-mathcal-R-1-i-1} & \text{when} \ m \in \gls{sym-mathcal-M-p} \\
     \vec{0}_{\gls{sym-N-i-1}} & \text{when} \ m \notin \gls{sym-mathcal-M-p}
@@ -894,8 +889,10 @@ By applying Eq.~\ref{jfm:A_pq B_pq scalar form} for $\gls{sym-q-dof}=1,2,\dots, 
 where the element in the $\gls{sym-p-dof}$th row and column of the diagonal matrix $\gls{sym-mathbf-C-0}$ is $\gls{sym-c-p}$, the $\gls{sym-p-dof}$th row of $\gls{sym-mathbf-C}$ is $\gls{sym-vec-c-p}$, the $\gls{sym-q-dof}$th column of $\gls{sym-mathbf-X}$ is $\gls{sym-vec-x-q}$, and the $\gls{sym-q-dof}$th column of $\gls{sym-mathbf-B}$ is $\gls{sym-vec-b-q}$.
 Finally, the added mass and radiation damping matrices are 
 \begin{equation}\label{jfm:eq: added mass and damping matrices}
-    \gls{sym-mathbf-A-h}(\gls{sym-omega}) = 2\gls{sym-pi} \gls{sym-rho-w} \ \mathrm{Re} \{ \gls{sym-mathbf-C-0} + \gls{sym-mathbf-C} \ \mathbf{A}^{-1} \ \mathbf{B} \} \quad \text{and} \quad
-    \gls{sym-mathbf-B-h}(\gls{sym-omega}) = 2\gls{sym-pi} \gls{sym-rho-w} \gls{sym-omega} \ \mathrm{Im} \{ \gls{sym-mathbf-C-0} + \gls{sym-mathbf-C} \ \mathbf{A}^{-1} \ \mathbf{B} \}.
+    \begin{split}
+        \gls{sym-mathbf-A-h}(\gls{sym-omega}) &= 2\gls{sym-pi} \gls{sym-rho-w} \ \mathrm{Re} \{ \gls{sym-mathbf-C-0} + \gls{sym-mathbf-C} \ \mathbf{A}^{-1} \ \mathbf{B} \} \quad \text{and} \\
+        \gls{sym-mathbf-B-h}(\gls{sym-omega}) &= 2\gls{sym-pi} \gls{sym-rho-w} \gls{sym-omega} \ \mathrm{Im} \{ \gls{sym-mathbf-C-0} + \gls{sym-mathbf-C} \ \mathbf{A}^{-1} \ \mathbf{B} \}.
+    \end{split}
 \end{equation}
 
 To find the heave excitation force $\gls{sym-X-q}$ on the $\gls{sym-q-dof}$th body due to an incident wave, a form of the Haskind relation can be used \citep{newman2018marine}.
@@ -1032,20 +1029,20 @@ Notice how this new restriction depends on the difference in radial dimensions r
 Since this permits the use of larger truncation orders, more accurate solutions are achievable.
 
 \begin{table}
-\centering \begin{tabular}{|c|c|c|}
-\hline
-Exponential Scaling Formula & Replacement Example\\
-\hline
+\centering \caption{Typical Bessel functions ($\gls{sym-I-nu}(\gls{sym-z}), \gls{sym-K-nu}(\gls{sym-z})$) exhibit approximately exponential growth or decay.
+Exponentially scaled Bessel functions counteract this and span only a few orders of magnitude for the reasonable range of inputs.
+Examples of the new form of the radial eigenfunctions are shown here.} \label{jfm:tab:exp-bessels} 
+\begin{tabular}{ccc}
+\toprule
+\textbf{Exponential Scaling Formula} & \textbf{Replacement Example}\\
+\midrule
 $\gls{sym-I-nu-e}(\gls{sym-z}) = \gls{sym-I-nu}(\gls{sym-z}) \cdot e^{-\gls{sym-z}}$ & 
-$\displaystyle\frac{\gls{sym-I-nu}(\gls{sym-lambda} \gls{sym-r})}{\gls{sym-I-nu}(\gls{sym-lambda} \gls{sym-a-generic-radius})} = \frac{\gls{sym-I-nu-e} (\gls{sym-lambda} \gls{sym-r})}{\gls{sym-I-nu-e}(\gls{sym-lambda} \gls{sym-a-generic-radius})}\cdot e^{\gls{sym-lambda}(\gls{sym-r}-\gls{sym-a-generic-radius})}$\\
-\hline
+$\displaystyle\frac{\gls{sym-I-nu}(\gls{sym-lambda} \gls{sym-r})}{\gls{sym-I-nu}(\gls{sym-lambda} \gls{sym-a-generic-radius})} = \frac{\gls{sym-I-nu-e} (\gls{sym-lambda} \gls{sym-r})}{\gls{sym-I-nu-e}(\gls{sym-lambda} \gls{sym-a-generic-radius})}\cdot e^{\gls{sym-lambda}(\gls{sym-r}-\gls{sym-a-generic-radius})}$\\ \midrule
 $\gls{sym-K-nu-e}(\gls{sym-z}) = \gls{sym-K-nu}(\gls{sym-z}) \cdot e^{\gls{sym-z}}$ &
 $\displaystyle\frac{K_{\nu}(\gls{sym-lambda} \gls{sym-r})}{\gls{sym-K-nu}(\gls{sym-lambda} \gls{sym-a-generic-radius})} = \frac{\gls{sym-K-nu-e} (\gls{sym-lambda} \gls{sym-r})}{\gls{sym-K-nu-e}(\gls{sym-lambda} \gls{sym-a-generic-radius})}\cdot e^{\gls{sym-lambda}(\gls{sym-a-generic-radius}-\gls{sym-r})}$\\
-\hline
+\bottomrule
 \end{tabular}
-\caption{Typical Bessel functions ($\gls{sym-I-nu}(\gls{sym-z}), \gls{sym-K-nu}(\gls{sym-z})$) exhibit approximately exponential growth or decay.
-Exponentially scaled Bessel functions counteract this and span only a few orders of magnitude for the reasonable range of inputs.
-Examples of the new form of the radial eigenfunctions are shown here.} \label{jfm:tab:exp-bessels} \end{table}
+\end{table}
 
 \subsubsection{Overflow in Vertical Eigenfunctions}
 The vertical eigenfunction $\gls{sym-Z-n-e-e}$ for $\gls{sym-n-e}=0$ contains the $\cosh$ and $\sinh$ functions, which diverge for large values of $\gls{sym-lambda-0-e}\gls{sym-h}$ (high frequencies or deep water).
@@ -1084,7 +1081,7 @@ and the corresponding limit for the vertical coupling integral
 \end{equation}
 %\hl{check this formula}
 
-\subsubsection{Nonlinear Solve of $\gls{sym-lambda-n-e-e}$}\label{jfm:sec:nonlin-solve}
+\subsubsection{Nonlinear Solve of \texorpdfstring{$\gls{sym-lambda-n-e-e}$}{lambda(n, e, e)}}\label{jfm:sec:nonlin-solve} % need the alternative to prevent warning, but lambda should render as tex
 A final numerical subtlety worth discussing is finite precision effects in calculating $\gls{sym-lambda-n-e-e}$.
 Bounds of $180^\circ \cdot[\gls{sym-n-e}-\frac{1}{2}, \gls{sym-n-e}]$ are placed on $\gls{sym-lambda-n-e-e}\gls{sym-h}$ in a root-finding algorithm to ensure the $\gls{sym-n-e}$th root is identified.
 Degrees are used instead of radians so asymptotes occur at rational values.
@@ -1117,22 +1114,22 @@ This is a consequence of Eq.~\ref{jfm:eq:c_q_i1_vec} and \ref{jfm:eq:c_q_im_vec}
 
 \begin{figure}[h!]
     \centering
-    \begin{minipage}[b]{0.32\textwidth}
+    \begin{minipage}[b]{0.355\textwidth}
         \includegraphics[width=\textwidth]{figs/A_sparsity_plot.pdf}
-        \caption{$\gls{sym-mathbf-A}$}
-        \label{jfm:fig:sparsityA}
+        % \caption{$\gls{sym-mathbf-A}$}
+        % \label{jfm:fig:sparsityA}
     \end{minipage}
     \hfill
-    \begin{minipage}[b]{0.05\textwidth}
+    \begin{minipage}[b]{0.055\textwidth}
         \includegraphics[width=\textwidth]{figs/B_sparsity_plot.pdf}
-        \caption{$\gls{sym-mathbf-B}$}
-        \label{jfm:fig:sparsityB}
+        % \caption{$\gls{sym-mathbf-B}$}
+        % \label{jfm:fig:sparsityB}
     \end{minipage}
     \hfill
-    \begin{minipage}[b]{0.05\textwidth}
+    \begin{minipage}[b]{0.055\textwidth}
         \includegraphics[width=\textwidth]{figs/C_sparsity_plot.pdf}
-        \caption{$\mathbf{C}^{\top}$}
-        \label{jfm:fig:sparsityC}
+        % \caption{$\mathbf{C}^{\top}$}
+        % \label{jfm:fig:sparsityC}
     \end{minipage}
     \caption{Sparsity pattern in the $\gls{sym-mathbf-A}$, $\gls{sym-mathbf-B}$, and $\gls{sym-mathbf-C}$ matrices.
 Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/notebooks?path=analysis\%2Fsparsity_plots.ipynb}{Calkit} and \href{https://cocalc.com/rmccabe/MEEM/meem}{CoCalc}.}
@@ -1157,7 +1154,7 @@ and the trade-offs between accuracy and computation time for \gls{acr-meem} and 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf}
+    \includegraphics[width=\linewidth]{figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf}
     \caption{Added mass, radiation damping, excitation magnitude, and excitation phase from \gls{acr-meem} and Capytaine for CorPower-like \gls{acr-wec} without slanted portions.
 Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/figures?path=pubs\%2FNumericalFluids\%FWileyDesign\%2FOptimal-Design-layout\%2Fimages\%2FMEEM_vs_Capytaine_Nonslant_Validation.pdf}{Calkit} and \href{https://cocalc.com/rmccabe/MEEM/meem}{CoCalc}.}
     \label{jfm:fig:hydro coeff validation}
@@ -1180,9 +1177,9 @@ Dependencies differ between the two hydrodynamic coefficients, so each is \model
 As the excitation force is a result of the radiation problem, due to the Haskind relation, convergence of the added mass and radiation damping is assumed to imply the convergence of the excitation force. 
 Convergence is faster for larger $\gls{sym-alpha-i-m}$ and smaller $\gls{sym-beta-i-m}$. 
 
-\begin{figure}
+\begin{figure} % TODO - hydro units?
     \centering
-    \includegraphics[width=0.9\linewidth]{figs/alpha-beta-explanation.pdf}
+    \includegraphics[width=\linewidth]{figs/alpha-beta-explanation.pdf}
     \caption{Left: Added mass and damping calculated for a three body region configuration at $\gls{sym-N-i-1} = \gls{sym-N-i-3} = \gls{sym-N-e} = 200$ with region $\gls{sym-i-2}$ heaving, for varying $\gls{sym-N-i-2}$. 
     Right: The data at left is transformed to the natural log of the associated error, 
     and fitted to obtain error envelope parameters $\gls{sym-alpha-convergence}, \gls{sym-beta-convergence}$ for each of added mass and damping.
@@ -1194,13 +1191,13 @@ After confirming these assumptions, the main objective of the convergence study 
 Once this analysis is complete, the number of terms needed in each region can be predicted by taking the maximum of the number required to converge added mass and radiation damping.
 This process is shown in Fig.~\ref{jfm:fig:nmk-predict-flowchart}.
 
-\begin{figure}
+\begin{figure*}
     \centering
-    \includegraphics[width=0.9\linewidth]{images/nmk-predict-flowchart.png}
+    \includegraphics[width=0.7\linewidth]{images/nmk-predict-flowchart.png}
     \caption{Flowchart of term count prediction.
 A geometry and desired error (green) are passed into the formula (blue) determined by the convergence study, producing a term count recommendation (orange).}
     \label{jfm:fig:nmk-predict-flowchart}
-\end{figure}
+\end{figure*}
 \subsection{Convergence Study Procedure} \label{jfm:sec:finding-dimensionless-parameters}
 % \begin{itemize}
 %     \item For cylindrical geometries without slants, discuss what dimensionless parameters have the most influence on the number of terms needed for the hydrodynamic coefficients to reach 1\% convergence. The dimensionless parameters are $\lambda_0^eh$, $d_i/h$, $(r_{i}-r_{i-1})/h$, where $i$ indicates the region number of a multi-region geometry. Written by \textcolor{orange}{Bimali}.
@@ -1244,30 +1241,39 @@ Finally, functions incorporating all relevant dimensionless parameters in a regi
 Functions explored have to remain positive on the domain of the dimensionless parameter, restricting their form. 
 For example, some relationships appear nearly linear with negative slope on the range of the dimensionless parameter they are observed at, but are expressed as decaying exponentials to avoid straying below zero.
 
-\begin{figure}
+\begin{figure*}
     \centering
-    \includegraphics[width=0.9\linewidth]{figs/alpha-beta-to-trend.pdf}
+    \includegraphics[width=0.8\linewidth]{figs/alpha-beta-to-trend.pdf}
     \caption{Process of choosing the fitting function for each dimensionless parameter (here $\frac{\gls{sym-h}-\gls{sym-d-2}}{\gls{sym-a-2} - \gls{sym-a-1}}$), once identified.
 Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/figures?path=pubs\%2FNumericalFluids\%FWileyDesign\%2FOptimal-Design-layout\%2Fimages\%2Falpha-beta-to-trend.pdf}{Calkit} and \href{https://cocalc.com/rmccabe/MEEM/meem}{CoCalc}.}
     \label{jfm:fig:choosing-fitting-functions}
-\end{figure}
+\end{figure*}
 
 \subsection{Final Models}
 %Cite table, explain spatial frequency of detail vs resolving frequency
-\begin{table}
-\centering \begin{tabular}{|c|c|c|c|}
-\hline
+\begin{table*}
+\centering
+\caption{Dependency trends on individual dimensionless parameter identified/used for fitting error predictions in body regions, based on the procedure in Fig.~\ref{jfm:fig:choosing-fitting-functions}. 
+The constants $\gls{sym-c-i} \geq 0$ in each box are placeholders and not intended have the same value between boxes. 
+Damping nearly always converges faster than added mass in the interior regions ($\gls{sym-m-region}<\gls{sym-M-regions}$), so the associated fit parameters ($\gls{sym-alpha-B-i-m}$, $\gls{sym-beta-B-i-m}$) were not \analysed{}. 
+The choice of the piecewise form of $\gls{sym-beta-B-i-M}(\gls{sym-lambda-0-e}\gls{sym-h})$ is out of practicality for fitting: 
+to capture the clear $\gls{sym-beta-B-i-M} \propto \sqrt{\gls{sym-lambda-0-e} \gls{sym-h}}$ relation at high $\gls{sym-lambda-0-e} \gls{sym-h}$ while approximating the different \behaviour{} near zero.
+% Table-like figure with images of dependencies. Differentiate between inapplicable (e.g. \neighbour{} required for formula doesn't exist) and independent (plottable but no relation) for unplotted boxes. Separate for added mass and damping (likely ignore damping in interior regions for time). Only some examples will actually be plotted, most dependencies will just be formulas (or independent/inapplicable).
+}
+\label{jfm:tab:final-fitting-functions}
+\begin{tabular}{cccc}
+\toprule
 &$\gls{sym-p-dof} = \frac{\gls{sym-h}-\gls{sym-d-m}}{\gls{sym-a-m} - \gls{sym-a-m-1-2}}$
 &$\gls{sym-p-dof} = \frac{\gls{sym-h}-\gls{sym-d-m-1}}{\gls{sym-h}-\gls{sym-d-m}}$
 &$\gls{sym-p-dof} = \frac{\gls{sym-h}-\gls{sym-d-m-1-2}}{\gls{sym-h}-\gls{sym-d-m}}$\\
-\hline
+\midrule
 $\gls{sym-alpha-A-i-m-1}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-dof} + \gls{sym-c-2}) + \gls{sym-c-3}$
 & $\begin{cases}
     c_1, & p < 1\\
     c_2, & p \geq 1
 \end{cases}$ & N/A\\
-\hline
+\midrule
 $\gls{sym-beta-A-i-m-1}$
 & $\gls{sym-c-1}\cdot \gls{sym-p-dof}$
 & $\begin{cases}
@@ -1275,7 +1281,7 @@ $\gls{sym-beta-A-i-m-1}$
     c_4, & p \geq 1
 \end{cases}$
 & N/A\\
-\hline
+\midrule
 $\gls{sym-alpha-A-i-2-leq-m-M}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-dof} + \gls{sym-c-2}) + \gls{sym-c-3}$
 & $\begin{cases}
@@ -1286,7 +1292,7 @@ $\gls{sym-alpha-A-i-2-leq-m-M}$
     c_1, &p < 1\\
     c_2, &p \geq 1
 \end{cases}$ \\
-\hline
+\midrule
 $\gls{sym-beta-A-i-2-leq-m-M}$\
 & $\gls{sym-c-1}\cdot \gls{sym-p-dof}$
 & $\begin{cases}
@@ -1297,15 +1303,16 @@ $\gls{sym-beta-A-i-2-leq-m-M}$\
     c_1, &p < 1\\
     c_2, &p \geq 1
 \end{cases}$\\
-\hline
+\bottomrule
 \end{tabular}\\
-\begin{tabular}{|c|c|c|c|c|c|}\hline
+\vspace{1.5em}
+\begin{tabular}{cccccc}\toprule
 &$\gls{sym-p-dof} = \frac{\gls{sym-h}-\gls{sym-d-M}}{\gls{sym-a-M} - \gls{sym-a-M-1}}$
 &$\gls{sym-p-dof} = \frac{\gls{sym-h}}{\gls{sym-h}-\gls{sym-d-M}}$
 &$\gls{sym-p-dof} = \frac{\gls{sym-h}-\gls{sym-d-M-1}}{\gls{sym-h}-\gls{sym-d-M}}$
 &$\gls{sym-p-dof} = \frac{\gls{sym-a-M} - \gls{sym-a-M-1}}{\gls{sym-a-M-1}}$
 &$\gls{sym-p-dof} = \gls{sym-lambda-0-e} \gls{sym-h}$\\
-\hline
+\midrule
 $\gls{sym-alpha-A-i-M}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-dof} + \gls{sym-c-2}) + \gls{sym-c-3}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-dof} + \gls{sym-c-2} - 1) + \gls{sym-c-3}$
@@ -1315,7 +1322,7 @@ $\gls{sym-alpha-A-i-M}$
 \end{cases}$
 & Independent
 & Independent\\
-\hline
+\midrule
 $\gls{sym-beta-A-i-M}$
 & $\gls{sym-c-1}\cdot \gls{sym-p-dof}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-dof} + \gls{sym-c-2} - 1) + \gls{sym-c-3}$
@@ -1325,14 +1332,14 @@ $\gls{sym-beta-A-i-M}$
 \end{cases}$
 & $\gls{sym-c-1}\cdot \gls{sym-p-dof} + \gls{sym-c-2}$
 & Independent\\
-\hline
+\midrule
 $\gls{sym-alpha-B-i-M}$
 & Independent
 & $\gls{sym-c-1}\ln(\gls{sym-p-dof} + \gls{sym-c-2} - 1) + \gls{sym-c-3}$
 & Independent
 & Independent
 & $\gls{sym-c-1}e^{-\gls{sym-c-2}\gls{sym-p-dof}} + \gls{sym-c-3}$\\
-\hline
+\midrule
 $\gls{sym-beta-B-i-M}$\
 & $\gls{sym-c-1}\cdot \gls{sym-p-dof} + \gls{sym-c-2}$
 & $\gls{sym-c-1}e^{-\gls{sym-c-2}\gls{sym-p-dof}}$
@@ -1342,16 +1349,9 @@ $\gls{sym-beta-B-i-M}$\
     c_1 \frac{p}{\sqrt 5}, & p < 5\\
     c_1 \sqrt p, & p \geq 5
 \end{cases}$\\
-\hline
+\bottomrule
 \end{tabular}
-    \caption{Dependency trends on individual dimensionless parameter identified/used for fitting error predictions in body regions, based on the procedure in Fig.~\ref{jfm:fig:choosing-fitting-functions}. 
-    The constants $\gls{sym-c-i} \geq 0$ in each box are placeholders and not intended have the same value between boxes. 
-    Damping nearly always converges faster than added mass in the interior regions ($\gls{sym-m-region}<\gls{sym-M-regions}$), so the associated fit parameters ($\gls{sym-alpha-B-i-m}$, $\gls{sym-beta-B-i-m}$) were not \analysed{}. 
-    The choice of the piecewise form of $\gls{sym-beta-B-i-M}(\gls{sym-lambda-0-e}\gls{sym-h})$ is out of practicality for fitting: 
-    to capture the clear $\gls{sym-beta-B-i-M} \propto \sqrt{\gls{sym-lambda-0-e} \gls{sym-h}}$ relation at high $\gls{sym-lambda-0-e} \gls{sym-h}$ while approximating the different \behaviour{} near zero.
-    % Table-like figure with images of dependencies. Differentiate between inapplicable (e.g. \neighbour{} required for formula doesn't exist) and independent (plottable but no relation) for unplotted boxes. Separate for added mass and damping (likely ignore damping in interior regions for time). Only some examples will actually be plotted, most dependencies will just be formulas (or independent/inapplicable).
-    }
-    \label{jfm:tab:final-fitting-functions}\end{table}
+\end{table*}
 Approximate dependencies between fit parameters and dimensionless parameters in the body regions are listed in Table~\ref{jfm:tab:final-fitting-functions}.
 In this section, we interpret some of the most influential dimensionless parameters.
 
@@ -1458,22 +1458,20 @@ A complicating factor is that regions with shallower slants can be represented m
 Another is that the hydrodynamic forces on the entire body can be thought of as a weighted sum of the forces on each region, where the radial width of each region determines the weights. 
 Since the forces applied to regions with smaller radial widths get weighted less, \gls{acr-meem} is able to accurately determine the hydrodynamic coefficients of bodies with poorly approximated slanted regions when the slanted regions have small radial widths.
 
-\begin{figure}[htbp]
+\begin{figure*}
     \centering
-    \includegraphics[width=0.95\linewidth]{images/slant_figures.pdf}
+    \includegraphics[width=0.8\linewidth]{images/slant_figures.pdf}
     \caption{Cross-sectional view of a slanted geometry and its equivalent discretized geometry.
 The close-up shown on the right-hand side shows how a slanted region can be approximated by a finite number of cylindrical rings.
 The unit vector normal to the horizontal part of all cylindrical rings is $\gls{sym-hat-n}$, while the unit vector normal to the true slanted body in the $\gls{sym-m-region}$th region is $\gls{sym-hat-n-zeta-m}$.}
+\vspace{0.5em}
     \label{jfm:fig:Discretization Diagram}
-\end{figure} 
-
-\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\linewidth]{images/discretization_scheme_diagrams.pdf}
+    \includegraphics[width=0.8\linewidth]{images/discretization_scheme_diagrams.pdf}
     \caption{Cross-sectional view of different discretization schemes for approximating a slanted geometry with cylindrical rings.
 The geometry of the cylindrical rings can be chosen such that their horizontal surfaces are a) within, b) partially within, or c) outside the true slanted body shape.}
     \label{jfm:fig:Discretization Schemes Diagram}
-\end{figure}
+\end{figure*}
 
 
 % \subsection{Standard Representations for Slanted Geometries} \label{jfm:subsection: slant intro}
@@ -1521,8 +1519,8 @@ While accurate hydrodynamic coefficients were obtained using the \gls{acr-meem} 
         \includegraphics[width=0.8\linewidth]{figs/Cross-Section-Potential-Slant.pdf}
         \includegraphics[width=0.7\linewidth]{figs/Along-Outline.pdf}
     \else    
-        \includegraphics[width=0.9\linewidth]{figs/Cross-Section-Potential-Slant.pdf}
-        \includegraphics[width=0.8\linewidth]{figs/Along-Outline.pdf}
+        \includegraphics[width=\linewidth]{figs/Cross-Section-Potential-Slant.pdf}
+        \includegraphics[width=\linewidth]{figs/Along-Outline.pdf}
     \fi
     \caption{Comparison of the radiated velocity potential computed from \gls{acr-meem} and Capytaine. (a) and (c) show the real part of the potential from \gls{acr-meem}, (b) and (d) show the error in the real potential from \gls{acr-meem} relative to Capytaine, and (e) and (f) show the error in the potential along the slanted and stepped outlines.
 Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/notebooks?path=analysis\%2Fslant_data_plots.ipynb}{Calkit} and \href{https://cocalc.com/rmccabe/MEEM/meem}{CoCalc}.} %In (b), points with $\mathrm{Re}(\Phi) < 0.2$ (near zero, creating large relative errors) are masked.
@@ -1563,7 +1561,7 @@ These results indicate that \gls{acr-meem} is an alternative method for accurate
 Furthermore, if the hydrodynamic coefficients converge for a small enough truncation order, \gls{acr-meem} can be a less computationally expensive alternative.
 In Sec.~\ref{jfm:sec:compute-time} we explore the computation costs of \gls{acr-meem}, and compare them to the \gls{acr-bem} solver Capytaine.
 
-\begin{figure}[htbp]
+\begin{figure}[htbp] % TODO consider titling each col with subdivisions = 30 or omega = 1 rad/s ?
     \centering
     \includegraphics[width=\linewidth]{figs/MEEM-CPT-Slant-Freq.pdf}
     \caption{Left: Computed hydrodynamic coefficients for the CorPower-like \gls{acr-wec} geometry with a slanted region (the slant intersects the vertical at $d=7.13$).
@@ -1724,17 +1722,15 @@ Additionally, a common use case for hydrodynamics solvers is evaluating multiple
 The $\gls{sym-lambda-n-e-e}$, which depend only on $\gls{sym-h}$ and $\gls{sym-omega}$, can be reused between such runs.
 
 \begin{table}
-\centering \begin{tabular}{|l|c|c|}
-\hline
+\centering \caption{Dependencies of various objects on $\gls{sym-omega}$ and which regions are heaving.
+Changes to $\gls{sym-mathbf-A}$ and $\gls{sym-vec-b-q}$ due to $\gls{sym-omega}$ only occur in rows corresponding to the boundary between regions $\gls{sym-i-M}$ and $e$.}
+\label{jfm:tab:reusable-dependence} \begin{tabular}{lcc}
+\toprule
 & Depends on $\gls{sym-omega}$ & Independent of $\gls{sym-omega}$\\
-\hline
+\midrule
 Depends on all $\gls{sym-eta-m}$ & $\gls{sym-vec-b-q}, \gls{sym-vec-x-q}$ & $\gls{sym-vec-c-p}$\\
-\hline
 Independent of all $\gls{sym-eta-m}$ & $\gls{sym-lambda-n-e-e}, \gls{sym-boldsymbol-mathcal-Z-i-M-e},\gls{sym-mathbf-A}$& -- \\
-\hline
-\end{tabular}
-\caption{Dependencies of various objects on $\gls{sym-omega}$ and which regions are heaving.
-Changes to $\gls{sym-mathbf-A}$ and $\gls{sym-vec-b-q}$ due to $\gls{sym-omega}$ only occur in rows corresponding to the boundary between regions $\gls{sym-i-M}$ and $e$.} \label{jfm:tab:reusable-dependence} \end{table}
+\bottomrule\end{tabular}\end{table}
 
 \subsection{Future Speed Enhancements}\label{jfm:sec:speedups}
 \paragraph{Matrix Solve}
@@ -1806,7 +1802,7 @@ Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/figures?
 \end{figure}
 %
 \subsection{Comparison With Capytaine}
-\label{jfm:sec:meem-cpt-timing}
+\label{jfm:sec:meem-cpt-timing} %TODO, regen MEEM to be monotonic times? Currently not, and should we fix this to not be rerun?
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figs/MEEM-CPT-Time-Matrix-Comparison.pdf}
@@ -2391,9 +2387,11 @@ is a
 $\gls{sym-N-i-m} \times \gls{sym-N-i-m}$
 identity matrix.
 %
-\begin{landscape}
-\begin{table}
+\begin{table*}
     \centering
+    \captionof{table}{\glsfmttext{acr-meem} $\gls{sym-mathbf-A-m-r}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
+    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+    \label{jfm:tab:MEEM-A_mr-matrix-case-1}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|}
     \hline
     & & 
@@ -2449,15 +2447,12 @@ identity matrix.
         $\mathbf{1}_{\gls{sym-N-i-m-1}1}  \frac{\partial}{\partial \gls{sym-r}} \gls{sym-vec-R-2-i-m-1}$ 
         \\ \hline
     \end{tabular}
-    \caption{\glsfmttext{acr-meem} $\gls{sym-mathbf-A-m-r}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
-    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
-    \label{jfm:tab:MEEM-A_mr-matrix-case-1}
-\end{table}
-\end{landscape}
-%
-\begin{landscape}
-\begin{table}
-    \centering
+  
+  \vspace{1.5em}
+  
+    \captionof{table}{\glsfmttext{acr-meem} $\gls{sym-mathbf-A-m-r}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$). 
+    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.
+    }\label{jfm:tab:MEEM-A_mr-matrix-case-2}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|}
     \hline
      & & 
@@ -2516,16 +2511,12 @@ identity matrix.
       $ \mathbf{1}_{\gls{sym-N-i-m}1} \gls{sym-vec-R-2-i-m-1}$ 
       \\ \hline
     \end{tabular}
-    \caption{\glsfmttext{acr-meem} $\gls{sym-mathbf-A-m-r}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$). 
-    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.
+  
+  \vspace{1.5em}
+  
+    \captionof{table}{\gls{acr-meem} $\gls{sym-mathbf-A-m-z}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
     }
-    \label{jfm:tab:MEEM-A_mr-matrix-case-2}
-\end{table}
-\end{landscape}
-%
-\begin{landscape}
-\begin{table}
-    \centering
+    \label{jfm:tab:MEEM-A_mz-matrix-case-1}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|}
     \hline
         &
@@ -2585,15 +2576,11 @@ identity matrix.
         $-(\gls{sym-h}-\gls{sym-d-m-1}) \gls{sym-mathbf-I}^{\gls{sym-N-i-m-1} \times \gls{sym-N-i-m-1}}$ 
         \\ \hline
     \end{tabular}
-    \caption{\gls{acr-meem} $\gls{sym-mathbf-A-m-z}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
-    }
-    \label{jfm:tab:MEEM-A_mz-matrix-case-1}
-\end{table}
-\end{landscape}
-%
-\begin{landscape}
-\begin{table}
-    \centering
+  
+  \vspace{1.5em}
+  
+    \captionof{table}{\glsfmttext{acr-meem} $\gls{sym-mathbf-A-m-z}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$).}
+    \label{jfm:tab:MEEM-A_mz-matrix-case-2}
     \begin{tabular}{|>{\centering\arraybackslash}p{0.18\linewidth}|c||c|c|c|c|c|}
     \hline
         & & 
@@ -2651,11 +2638,8 @@ identity matrix.
         $\gls{sym-boldsymbol-mathcal-Z-i-mi-m-1} $ 
         \\ \hline
     \end{tabular}
-    \caption{\glsfmttext{acr-meem} $\gls{sym-mathbf-A-m-z}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$).}
-    \label{jfm:tab:MEEM-A_mz-matrix-case-2}
-\end{table}
-\end{landscape}
-%
+\end{table*}
+
 \bmsection{Added Mass and Damping}\label{jfm:appC}
 We will define the velocity of the $\gls{sym-q-dof}$th body as 
 $\gls{sym-v-q}(\gls{sym-t}) = \mathrm{Re} \{ \gls{sym-hat-v-q} e^{- \gls{sym-imag} \gls{sym-omega} \gls{sym-t}}\}$ 

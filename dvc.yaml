@@ -161,6 +161,22 @@ stages:
       - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago.bib
       - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago.bst
       - .calkit/env-locks/tex
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-acronyms.tex
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-setup.tex
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-symbols-jfm.tex
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-symbols-shared.tex
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Facebook_Logo.eps
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/LinkedIn_Logo.eps
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Matching_Diagram.pdf
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Multi_MEEM_Diagram.pdf
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/ORCID_Logo.eps
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Twitter_Logo.eps
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/discretization_scheme_diagrams.pdf
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/nmk-predict-flowchart.png
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/openaccess.eps
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/slant_figures.pdf
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/jfm.bib
+      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/zotero-meem-refs.bib
     outs:
       - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.pdf
     desc: Automatically generated from the 'compile-wiley' stage in calkit.yaml.

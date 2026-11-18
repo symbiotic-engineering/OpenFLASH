@@ -306,8 +306,8 @@ stages:
     - path: 
         .calkit/notebooks/cleaned/analysis/validation_with_capytaine_plots.ipynb
       hash: md5
-      md5: e309f3dbb563b27c6c6b0b395758051e
-      size: 28836
+      md5: 95690d495a9e4a37312e57e0b63c5fbc
+      size: 30011
     - path: analysis/capytaine_generator.py
       hash: md5
       md5: 461ce31edab4ba2c8fd343997873dd16
@@ -339,8 +339,8 @@ stages:
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
       hash: md5
-      md5: 231ac27a2408f55705c0c341fd75a257
-      size: 167981
+      md5: 936f45c4fbe5222f3df2dd70f8b3006e
+      size: 172055
   low-m0-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/low_m0_plots.ipynb"
@@ -397,8 +397,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: 1a396502dbac503347653439d6fc50d7
-      size: 44400
+      md5: cb2b990f625d8014d6f7c492f1b75989
+      size: 45771
     - path: analysis/data/potential-slants.pkl
       hash: md5
       md5: 31cd3c8c05c5951db5f91ef631c166a0
@@ -432,23 +432,23 @@ stages:
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Along-Outline.pdf
       hash: md5
-      md5: 1e7c919f01311fbc88f5bbc33f26a8bd
-      size: 109529
+      md5: 2962b47670b75e58d199723de57e5f82
+      size: 75410
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
       hash: md5
-      md5: b83e3bb545a17d50420f2e9fd5ba4480
-      size: 362754
+      md5: 18fc3c288528955a61675e1385652037
+      size: 362290
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
       hash: md5
-      md5: 14ae91ef4fbf13fc7282982025521f4b
-      size: 137298
+      md5: e7f3c6b1b7fe0e5989524491a043611e
+      size: 166631
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Vary-Slopes.pdf
       hash: md5
-      md5: 817a1a278957f3520a6c432c5a657aa6
-      size: 178444
+      md5: 88af9ab33eb304d4be64d73ea6ccc8c6
+      size: 179672
   timing-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/timing_plots.ipynb"
@@ -460,8 +460,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/timing_plots.ipynb
       hash: md5
-      md5: f5544612a61bb38825feafdf262b3d72
-      size: 22250
+      md5: 1492575c6441ac3ded625085ebd43ad6
+      size: 22869
     - path: analysis/data/timing.pkl
       hash: md5
       md5: 7c63985f2d31b351b9890cc554cba53e
@@ -487,13 +487,13 @@ stages:
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
       hash: md5
-      md5: 72b6564528ee1c4367fbba25b1b6eabd
+      md5: 0939327f38838498de3006c132f3128d
       size: 136537
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
       hash: md5
-      md5: 32ecd14a2dfb233a06571298795a5068
-      size: 104583
+      md5: b28bd1ba954f69e5f51a002d6f2aae03
+      size: 135152
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
       hash: md5
@@ -510,8 +510,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
       hash: md5
-      md5: 8a11d72cd2d1060d84674f7e7d05ef4d
-      size: 55089
+      md5: 1522e155e40ba6edbe2368684873adc0
+      size: 55419
     - path: analysis/sea-lab-utils
       hash: md5
       md5: 3b6a1695933c1cbeadb167812effac26.dir
@@ -533,13 +533,13 @@ stages:
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
       hash: md5
-      md5: ae02a5612cab5922673942682d8fcf67
-      size: 380170
+      md5: a60c7eddc31b62a7b0c0527bc1487d7f
+      size: 248114
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
       hash: md5
-      md5: 3555cbed2029e2c6b2909abc02b9bc4f
-      size: 403019
+      md5: b8c028f63691ebf950f8fdf985059804
+      size: 434142
     - path: 
         pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
       hash: md5
