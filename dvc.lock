@@ -965,8 +965,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: 44e72a58b4e315a9833433ec876f5e5a
-      size: 182688
+      md5: 5cd6f22cd80b94f63926e021030c17b5
+      size: 182848
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: 3c186eafc5523bfaca542e040d306b68
@@ -982,8 +982,8 @@ stages:
       nfiles: 30
     - path: pubs/JFM/glossary-diff-filter.py
       hash: md5
-      md5: 00eeff3af17c1576845db353c7c73493
-      size: 10934
+      md5: 0238c5aacc9f5d742610213b39e61e00
+      size: 9907
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
       md5: c9fd84e9fb58e776e522da65209702d4
@@ -1023,5 +1023,5 @@ stages:
     outs:
     - path: .calkit/latex-diffs/main/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 5d0d8c2a12c535ba8bc36a2e61677f8d
-      size: 2018081
+      md5: 4c8ae0ac5c6bd0668728727ed5feaeb6
+      size: 2067591

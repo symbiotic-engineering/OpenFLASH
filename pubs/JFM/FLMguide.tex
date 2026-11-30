@@ -1076,8 +1076,27 @@ The accuracy of these forms depends solely on the product $\gls{sym-lambda-0-e} 
 \sqrt{2 \gls{sym-lambda-0-e} \gls{sym-h}} \left(e^{\gls{sym-lambda-0-e} \gls{sym-z}} + e^ {-\gls{sym-lambda-0-e}(\gls{sym-z} + 2\gls{sym-h})}\right)
 \end{equation}
 \begin{equation}
-	\lim_{\gls{sym-lambda-0-e} \gls{sym-h} \to \infty} \frac{\partial \gls{sym-Z-0-e}(\gls{sym-z})}{\partial \gls{sym-z}} = \lim_{\gls{sym-lambda-0-e} \gls{sym-h} \to \infty} \frac{\gls{sym-lambda-0-e}\sinh(\gls{sym-lambda-0-e}(\gls{sym-z} + \gls{sym-h}))}{\sqrt{\gls{sym-N-0}}} = \gls{sym-lambda-0-e}
-\sqrt{2 \gls{sym-lambda-0-e} \gls{sym-h}}  \left(e^{\gls{sym-lambda-0-e} \gls{sym-z}} - e^ {-\gls{sym-lambda-0-e}(\gls{sym-z} + 2\gls{sym-h})}\right)
+	\lim_{\gls{sym-lambda-0-e} \gls{sym-h} \to \infty} 
+    \frac{
+            \partial \gls{sym-Z-0-e}(\gls{sym-z})
+        }
+        {
+            \partial \gls{sym-z}
+        }
+    = \lim_{\gls{sym-lambda-0-e} \gls{sym-h} \to \infty}
+    \frac{
+            \gls{sym-lambda-0-e}\sinh(\gls{sym-lambda-0-e}(\gls{sym-z} + \gls{sym-h}))
+        }
+        {
+            \sqrt{\gls{sym-N-0}}
+        } 
+    = \gls{sym-lambda-0-e}
+    \sqrt{2 \gls{sym-lambda-0-e} \gls{sym-h}} 
+    \left(
+        e^{\gls{sym-lambda-0-e} \gls{sym-z}}
+        -
+        e^ {-\gls{sym-lambda-0-e}(\gls{sym-z}+2\gls{sym-h})}
+    \right)
 \end{equation}
 Empirically, the approximated expressions are less than a fraction of $10^{-10}$ off from their true values for $\gls{sym-lambda-0-e} \gls{sym-h} > 14$.
 This was encoded as the threshold for using the approximations.
