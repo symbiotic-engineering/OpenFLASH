@@ -12,10 +12,6 @@ NEWABBREVIATION_START_RE = re.compile(
     r"\\newabbreviation(?:\s*\[[^\]]*\])?\s*\{"
 )
 
-DIF_INLINE_RE = re.compile(
-    r"\\DIF(?:add|del)(?:FL)?\{([^{}]*)\}"
-)
-
 
 # ---------------------------------------------------------------------------
 # Balanced-brace parsing
@@ -69,25 +65,42 @@ def skip_whitespace(text, pos):
     while pos < len(text) and text[pos].isspace():
         pos += 1
     return pos
+def strip_diff_wrappers(text):
+    """Strip nested \\DIFadd{...} and \\DIFdel{...} wrappers."""
+    commands = (r"\DIFadd", r"\DIFdel", r"\DIFaddFL", r"\DIFdelFL")
+
+    output = []
+    pos = 0
+
+    while pos < len(text):
+        matched = False
+
+        for command in commands:
+            if not text.startswith(command, pos):
+                continue
+
+            command_end = pos + len(command)
+
+            # Only match a wrapper followed by a braced argument.
+            if command_end < len(text) and text[command_end] == "{":
+                content, end_pos = read_braced_argument(text, command_end)
+
+                # Recursively strip wrappers within the argument.
+                output.append(strip_diff_wrappers(content))
+                pos = end_pos
+                matched = True
+                break
+
+        if not matched:
+            output.append(text[pos])
+            pos += 1
+
+    return "".join(output)
+
+
 def comparison_normalize(text, glossary_map):
-    """
-    Normalize a diff hunk for equivalence testing.
-
-    Nested DIFadd/DIFdel wrappers are removed, glossary references are
-    expanded, and whitespace is ignored.
-
-    The original source is never modified by this function.
-    """
-
-    # Remove simple nested \DIFadd{...} / \DIFdel{...} wrappers.
-    while True:
-        new_text, count = DIF_INLINE_RE.subn(r"\1", text)
-
-        if count == 0:
-            break
-
-        text = new_text
-
+    """Normalize a diff hunk for equivalence testing."""
+    text = strip_diff_wrappers(text)
     text = normalize(text, glossary_map)
 
     # Ignore whitespace for equivalence testing.
@@ -254,45 +267,35 @@ def parse_diff_block(text, pos, kind, fl):
     pos = skip_whitespace(text, pos)
 
     # ---------------------------------------------------------------
-    # Explicit \DIFadd{...} / \DIFdel{...}
+    # Explicit \DIFadd{...} / \DIFdel{...} wrapper, possibly followed
+    # by unwrapped content within the begin/end block.
     # ---------------------------------------------------------------
 
     if text.startswith(command, pos):
         command_end = pos + len(command)
 
-        # Make sure this really is the command and not something like
-        # \DIFaddend.
         if command_end < len(text) and text[command_end] == "{":
             content, pos = read_braced_argument(text, command_end)
 
             pos = skip_whitespace(text, pos)
 
-            if not text.startswith(end, pos):
+            if text.startswith(end, pos):
+                pos += len(end)
+                return content, pos
+
+            # The explicit wrapper may cover only part of the block.
+            # Collect any remaining unwrapped content through the end
+            # marker, e.g. \DIFadd{2}\gls{sym-h}\DIFaddend.
+            end_match = re.search(re.escape(end), text[pos:])
+
+            if end_match is None:
                 return None
 
-            pos += len(end)
+            trailing = text[pos:pos + end_match.start()]
 
-            return content, pos
+            content += trailing
 
-    # ---------------------------------------------------------------
-    # Unwrapped form:
-    #
-    #   \DIFaddbegin WEC \DIFaddend
-    #
-    # Find the matching end marker. Since the content itself can contain
-    # braces, this does not use a naive closing-brace search.
-    # ---------------------------------------------------------------
-
-    end_match = re.search(re.escape(end), text[pos:])
-
-    if end_match is None:
-        return None
-
-    end_pos = pos + end_match.start()
-
-    content = text[pos:end_pos]
-
-    return content.rstrip(), end_pos + len(end)
+            return content.rstrip(), pos + end_match.end()
 
 
 def parse_diff_pair(text, start):
@@ -339,7 +342,7 @@ def parse_diff_pair(text, start):
 
     new, pos = result
 
-    return old, new, pos
+    return old, new, pos, fl
 # ---------------------------------------------------------------------------
 # Remove equivalent diffs
 # ---------------------------------------------------------------------------
@@ -388,20 +391,37 @@ def remove_equivalent_diffs(text, glossary_map):
             pos = start + 1
             continue
 
-        old, new, end_pos = parsed
+        old, new, end_pos, fl = parsed
+        print(f"END POS: {end_pos}", file=sys.stderr)
+        print(f"NEXT TEXT: {text[end_pos:end_pos+300]!r}", file=sys.stderr)
+        print(f"NEXT DEL: {text.find(r'\\DIFdelbegin', end_pos)}", file=sys.stderr)
 
         old_normalized = comparison_normalize(old, glossary_map)
         new_normalized = comparison_normalize(new, glossary_map)
 
+        print(f"OLD: {old!r}", file=sys.stderr)
+        print(f"NEW: {new!r}", file=sys.stderr)
+        print(f"OLD NORM: {old_normalized!r}", file=sys.stderr)
+        print(f"NEW NORM: {new_normalized!r}", file=sys.stderr)
+
         if old_normalized == new_normalized:
-            # The only difference was glossary markup.
-            #
-            # Return the normalized NEW source, so the output contains
-            # the literal symbol/abbreviation rather than \gls{...}.
-            output.append(new)
+            output.append(remove_equivalent_diffs(new, glossary_map))
         else:
-            # Keep the original diff unchanged.
-            output.append(text[start:end_pos])
+            # Preserve the outer diff, but recursively filter nested
+            # equivalent diffs inside both sides of the pair.
+            old = remove_equivalent_diffs(old, glossary_map)
+            new = remove_equivalent_diffs(new, glossary_map)
+
+            if fl:
+                output.append(
+                    rf"\DIFdelbeginFL\DIFdelFL{{{old}}}\DIFdelendFL"
+                    rf"\DIFaddbeginFL\DIFaddFL{{{new}}}\DIFaddendFL"
+                )
+            else:
+                output.append(
+                    rf"\DIFdelbegin\DIFdel{{{old}}}\DIFdelend"
+                    rf"\DIFaddbegin\DIFadd{{{new}}}\DIFaddend"
+                )
 
         pos = end_pos
 
