@@ -18,11 +18,11 @@
     }
   },
   "build-jfm-paper-diff-main": {
-    "start_time": "2026-11-30T17:21:25.276000",
-    "end_time": "2026-11-30T17:22:00.563000",
-    "git_rev": "b32d5a860422e67a814414554e6c275e129ecaee",
+    "start_time": "2026-11-30T23:03:52.272000",
+    "end_time": "2026-11-30T23:04:35.752000",
+    "git_rev": "e7c42dcc3892cbb15192e1b59b0407eb3fb8f25c",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:4ba7fb2a8cea65ab3ec365f0f2afb060e605a89d975a67ddc90a9cf96a012e99",
+    "dvc_lock_hash": "sha256:53e05cff98a994ecee935db4218d0551503faeb7f96702701d9c1b2315e1fda5",
     "calkit_version": "0.53.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",

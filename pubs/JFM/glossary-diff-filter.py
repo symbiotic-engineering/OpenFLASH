@@ -100,8 +100,11 @@ def strip_diff_wrappers(text):
 
 def comparison_normalize(text, glossary_map):
     """Normalize a diff hunk for equivalence testing."""
+    text = re.sub(r"(?m)^%DIFDELCMD < ?", "", text)
+    text = text.replace("%%%", "")
     text = strip_diff_wrappers(text)
     text = normalize(text, glossary_map)
+    text = text.replace(r"\ ", r"\,")
 
     # Ignore whitespace for equivalence testing.
     return re.sub(r"\s+", "", text)
@@ -297,6 +300,15 @@ def parse_diff_block(text, pos, kind, fl):
 
             return content.rstrip(), pos + end_match.end()
 
+    end_match = re.search(re.escape(end), text[pos:])
+
+    if end_match is None:
+        return None
+
+    end_pos = pos + end_match.start()
+    content = text[pos:end_pos]
+    return content.rstrip(), pos + end_match.end()
+
 
 def parse_diff_pair(text, start):
     """
@@ -342,7 +354,7 @@ def parse_diff_pair(text, start):
 
     new, pos = result
 
-    return old, new, pos, fl
+    return old, new, pos
 # ---------------------------------------------------------------------------
 # Remove equivalent diffs
 # ---------------------------------------------------------------------------
@@ -353,7 +365,7 @@ def remove_equivalent_diffs(text, glossary_map):
 
     If their contents become identical after replacing \\gls{...} with
     the corresponding literal symbol/abbreviation, remove the diff markup
-    and keep the normalized new text.
+    and keep the new content.
     """
 
     output = []
@@ -391,37 +403,16 @@ def remove_equivalent_diffs(text, glossary_map):
             pos = start + 1
             continue
 
-        old, new, end_pos, fl = parsed
-        print(f"END POS: {end_pos}", file=sys.stderr)
-        print(f"NEXT TEXT: {text[end_pos:end_pos+300]!r}", file=sys.stderr)
-        print(f"NEXT DEL: {text.find(r'\\DIFdelbegin', end_pos)}", file=sys.stderr)
+        old, new, end_pos = parsed
 
         old_normalized = comparison_normalize(old, glossary_map)
         new_normalized = comparison_normalize(new, glossary_map)
 
-        print(f"OLD: {old!r}", file=sys.stderr)
-        print(f"NEW: {new!r}", file=sys.stderr)
-        print(f"OLD NORM: {old_normalized!r}", file=sys.stderr)
-        print(f"NEW NORM: {new_normalized!r}", file=sys.stderr)
-
         if old_normalized == new_normalized:
-            output.append(remove_equivalent_diffs(new, glossary_map))
+            output.append(new)
         else:
-            # Preserve the outer diff, but recursively filter nested
-            # equivalent diffs inside both sides of the pair.
-            old = remove_equivalent_diffs(old, glossary_map)
-            new = remove_equivalent_diffs(new, glossary_map)
-
-            if fl:
-                output.append(
-                    rf"\DIFdelbeginFL\DIFdelFL{{{old}}}\DIFdelendFL"
-                    rf"\DIFaddbeginFL\DIFaddFL{{{new}}}\DIFaddendFL"
-                )
-            else:
-                output.append(
-                    rf"\DIFdelbegin\DIFdel{{{old}}}\DIFdelend"
-                    rf"\DIFaddbegin\DIFadd{{{new}}}\DIFaddend"
-                )
+            # Keep non-equivalent diff markup exactly as latexdiff emitted it.
+            output.append(text[start:end_pos])
 
         pos = end_pos
 
