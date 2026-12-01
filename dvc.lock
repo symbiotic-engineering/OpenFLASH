@@ -598,8 +598,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: 44e72a58b4e315a9833433ec876f5e5a
-      size: 182688
+      md5: 3b9ad3c0270eef5a0c9aac35ea316ceb
+      size: 182892
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: 3c186eafc5523bfaca542e040d306b68
@@ -652,8 +652,8 @@ stages:
     outs:
     - path: pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 82e9e55d4d2de3ab5bd3590561a48c6f
-      size: 1176824
+      md5: 7532b047339925a5d900068de6a1e516
+      size: 1171928
   slant-data-manual:
     cmd: calkit nb execute --environment openflash-on-branch --no-check 
       "analysis/slant_data_generation.ipynb"
@@ -965,8 +965,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: 5cd6f22cd80b94f63926e021030c17b5
-      size: 182848
+      md5: 3b9ad3c0270eef5a0c9aac35ea316ceb
+      size: 182892
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: 3c186eafc5523bfaca542e040d306b68
@@ -982,8 +982,8 @@ stages:
       nfiles: 30
     - path: pubs/JFM/glossary-diff-filter.py
       hash: md5
-      md5: 2a9cd32490cf02f8a8d68e720b936509
-      size: 11473
+      md5: 5680c84b6a4eb5ec160e77e46e2f4273
+      size: 22651
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
       md5: c9fd84e9fb58e776e522da65209702d4
@@ -1023,5 +1023,5 @@ stages:
     outs:
     - path: .calkit/latex-diffs/main/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 97668ef62c7f23410580e2b3f08e71f9
-      size: 2015776
+      md5: 686ccee36de90642da78245fe408fb9a
+      size: 2005571
