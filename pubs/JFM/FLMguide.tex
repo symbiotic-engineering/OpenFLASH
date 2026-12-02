@@ -953,7 +953,11 @@ The result is
 \begin{equation}\label{jfm:A_pq B_pq scalar form}
     \gls{sym-A-pq}(\gls{sym-omega}) + \frac{\mathrm{i}\gls{sym-B-pq}(\gls{sym-omega})}{\gls{sym-omega}}=2\gls{sym-pi} \gls{sym-rho-w} (\gls{sym-c-p}\gls{sym-delta}_{pq} + \gls{sym-vec-c-p} \, \gls{sym-vec-x-q}) =2\gls{sym-pi} \gls{sym-rho-w} (\gls{sym-c-p}\gls{sym-delta}_{pq} + \gls{sym-vec-c-p} \, \gls{sym-mathbf-A}^{-1} \gls{sym-vec-b-q})
 \end{equation}
-with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$
+with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$,
+and output row vector 
+$\gls{sym-vec-c-p} =[\gls{sym-vec-c-p-i-1}, \, \gls{sym-vec-c-p-i-2}, \dots,  \gls{sym-vec-c-p-i-M},  \gls{sym-vec-c-p-e}] \in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$.
+The symbol $\gls{sym-delta}_{pq}$ is the Kronecker delta.
+The output scalar is calculated as:
 \begin{equation}
      \gls{sym-c-p} =  \sum_{\gls{sym-m-region} \in \gls{sym-mathcal-M-p} } \frac{
      \left(
@@ -968,37 +972,43 @@ with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$
      \right)
      }, 
 \end{equation}
-where $\gls{sym-delta}_{pq}$ is the Kronecker delta symbol, and output row vector 
-$\gls{sym-vec-c-p} =[\gls{sym-vec-c-p-i-1}, \, \gls{sym-vec-c-p-i-2}, \dots,  \gls{sym-vec-c-p-i-M},  \gls{sym-vec-c-p-e}] \in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$, where
+and the components of output vector \gls{sym-vec-c-p} are given by:
 \begin{equation}\label{jfm:eq:c_q_i1_vec}
     \gls{sym-vec-c-p-i-1} =
     \begin{cases}
         \gls{sym-vec-Z-i-1}(-\gls{sym-d-1}) \odot\gls{sym-vec-mathcal-R-1-i-1}
         &
-        \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p}
+        \text{when} \, 1 \in \gls{sym-mathcal-M-p}
         \\
         \vec{0}_{\gls{sym-N-i-1}}
         &
-        \text{when} \, \gls{sym-m-region} \notin \gls{sym-mathcal-M-p}
+        \text{when} \, 1 \notin \gls{sym-mathcal-M-p}
     \end{cases},
 \end{equation}
 \begin{equation}\label{jfm:eq:c_q_im_vec}
     \gls{sym-vec-c-p-i-m} =
     \begin{cases}
         [
-            \gls{sym-vec-Z-i-m}(-\gls{sym-d-m}) \odot\gls{sym-vec-mathcal-R-1-i-m}, \,
-            \gls{sym-vec-Z-i-m}(-\gls{sym-d-m}) \odot\gls{sym-vec-mathcal-R-2-i-m}
+            \gls{sym-vec-Z-i-m}(-\gls{sym-d-m}), \,
+            \gls{sym-vec-Z-i-m}(-\gls{sym-d-m})
+        ]
+        \odot
+        [
+            \gls{sym-vec-mathcal-R-1-i-m}, \,
+            \gls{sym-vec-mathcal-R-2-i-m}
         ]
         &
-        \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p} \vspace{0.5em}
+        \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p}
+        \vspace{0.5em}
         \\
         \vec{0}_{2\gls{sym-N-i-m}}
         &
         \text{when} \, \gls{sym-m-region} \notin \gls{sym-mathcal-M-p}
     \end{cases},
+    2\le \gls{sym-m-region} \le \gls{sym-M-regions},
 \end{equation}
-for $2\le \gls{sym-m-region} \le \gls{sym-M-regions}$, and $\gls{sym-vec-c-p-e} = \vec{0}_{\gls{sym-N-e}}$.
-Note that $\vec{0}_{\gls{sym-k-generic-index}}$ denotes a $\gls{sym-k-generic-index}$-long row vector of zeros and \gls{sym-vec-mathcal-R-chi-j} is a vector of integrals of radial eigenfunctions for region $\gls{sym-j}$ with closed form solutions in Appendix~\ref{jfm:appC}. 
+and $\gls{sym-vec-c-p-e} = \vec{0}_{\gls{sym-N-e}}$.
+Note that $\vec{0}_{\gls{sym-k-generic-index}}$ denotes a $\gls{sym-k-generic-index}$-long row vector of zeros and \gls{sym-vec-mathcal-R-chi-j} is a row vector of integrals of radial eigenfunctions for region $\gls{sym-j}$ with closed form solutions in Appendix~\ref{jfm:appC}. 
 The vector $\gls{sym-vec-c-p}$ contains non-zero elements that are positioned so they multiply the corresponding eigencoefficients for the $\gls{sym-m-region}$th region in the $\gls{sym-vec-x-q}$ vector in Eq.~\ref{jfm:A_pq B_pq scalar form}.
 By applying Eq.~\ref{jfm:A_pq B_pq scalar form} for $\gls{sym-q-dof}=1,2,\dots, \gls{sym-Q-dof}$ and $\gls{sym-p-dof}=1,2,\dots, \gls{sym-Q-dof}$, we can express the added mass matrix $\gls{sym-mathbf-A-h}(\gls{sym-omega}) \in \gls{sym-mathbb-R}^{\gls{sym-Q-dof} \times \gls{sym-Q-dof}}$ and radiation damping matrix $\gls{sym-mathbf-B-h}(\gls{sym-omega}) \in \gls{sym-mathbb-R}^{\gls{sym-Q-dof} \times \gls{sym-Q-dof}}$ as
 \begin{equation}\label{jfm:A_pq B_pq matrix form}
@@ -1067,8 +1077,13 @@ Meanwhile, $\text{Im}(\gls{sym-C-1-n-m-i-m})$ and $\text{Im}(\gls{sym-C-2-n-m-i-
 Since $\gls{sym-vec-c-p}$ is frequency independent, the hydrodynamic coefficients vary with frequency only through their dependence on $\gls{sym-C-1-n-m-i-m}$ and $\gls{sym-C-2-n-m-i-m}$.
 From their forms, we can see that as $\gls{sym-omega} \to 0$, the behaviors of the $\gls{sym-n-m} = 0$ coefficients dominate the others.
 Consequently, $\gls{sym-A-h-11}(\gls{sym-omega})$ grows proportional to $\ln(\gls{sym-lambda-0-e} \gls{sym-h})$ (although the constant term is still significant for the frequency range in Fig.~\ref{jfm:fig: extreme-frequencies}) while $\gls{sym-B-h-11}(\gls{sym-omega})/\gls{sym-omega}$ approaches a constant.
-This is consistent with \behaviour{} of the analytical low frequency limits for a single heaving cylinder described in \citet{yeung_added_1981},
-$\lim_{\gls{sym-omega} \to 0} \gls{sym-A-h-11}(\gls{sym-omega}) = \gls{sym-K-added-mass} - \frac{2\gls{sym-B-h-11}(0)}{\gls{sym-pi}\gls{sym-omega}}\ln(\gls{sym-lambda-0-e} \gls{sym-h}) \approx - \frac{2\gls{sym-B-h-11}(0)}{\gls{sym-pi}\gls{sym-omega}}\ln(\gls{sym-lambda-0-e} \gls{sym-h})$, where $\gls{sym-K-added-mass}$ is a constant. 
+This is consistent with \behaviour{} of the analytical low frequency limits for a single heaving cylinder described in \citet{yeung_added_1981}:
+\begin{equation}
+    \lim_{\gls{sym-omega} \to 0} \gls{sym-A-h-11}(\gls{sym-omega}) 
+    = \gls{sym-K-added-mass} - \frac{2\gls{sym-B-h-11}(0)}{\gls{sym-pi}\gls{sym-omega}}\ln(\gls{sym-lambda-0-e} \gls{sym-h}) 
+    \approx - \frac{2\gls{sym-B-h-11}(0)}{\gls{sym-pi}\gls{sym-omega}}\ln(\gls{sym-lambda-0-e} \gls{sym-h})
+\end{equation}
+where $\gls{sym-K-added-mass}$ is a constant.
 
 %$A_{11}(\omega) \to K- \frac{\rho \pi a_1^4}{2h}\ln{(\lambda_0^e a_1)}$ for some constant $K$ and $B_{11}(\omega)/\omega \to \frac{\rho \pi^2 a^4}{4h}$
 
@@ -1120,7 +1135,7 @@ At $\gls{sym-lambda-0-e} = \infty$,
 % it is no longer a valid eigenvalue, and its eigenfunction is not valid either (has contribution 0) and 
 the solution is representable without the first exterior region eigenfunction.
 The rest of the exterior region eigenvalues must be finite and satisfy $\gls{sym-lambda-n-e-e} \tan (\gls{sym-lambda-n-e-e} \gls{sym-h}) = - \infty$, meaning $\gls{sym-lambda-n-e-e} \gls{sym-h} = (\gls{sym-n-e} - \frac{1}{2})\gls{sym-pi}$ and
-\begin{equation}
+\begin{equation}\label{jfm:eq:dispersion-inf-freq}
     \lim_{\gls{sym-lambda-0-e} \to \infty }
     \gls{sym-lambda-n-e-e} 
     = \frac{
@@ -1130,7 +1145,7 @@ The rest of the exterior region eigenvalues must be finite and satisfy $\gls{sym
                 \gls{sym-h}
             }.
 \end{equation}
-In general, that is the lower bound for $\gls{sym-lambda-n-e-e}$. 
+In general, \eqref{jfm:eq:dispersion-inf-freq} gives the lower bound for $\gls{sym-lambda-n-e-e}$ across all values of $\gls{sym-lambda-0-e}$.
 % For finite frequency, $(n - \frac{1}{2})\pi \le \lambda_{n_e}^e h \le n\pi$ can be passed into a root-finding solver as bounds for $\lambda_{n_e}^e$.
 %The sentence above is redundant since there is a section that discusses this
 
