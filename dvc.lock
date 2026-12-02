@@ -208,7 +208,7 @@ stages:
       md5: ad39553e20976529c6c86d8f05580d91
       size: 11811
   test-latex:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/test-latex.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
@@ -235,12 +235,12 @@ stages:
       md5: f558885a336a5d6fca72b80e07d9bf93
       size: 290613
   validate-w-capy:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/validation_with_capytaine_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 86dd24fb334e3ec84767872f42cd80a0.dir
+      md5: 4d6e1b8a0fea959895f1274d43dbd659.dir
       size: 1852
       nfiles: 1
     - path: 
@@ -259,30 +259,30 @@ stages:
       nfiles: 20
     - path: package/src/
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     outs:
     - path: 
         .calkit/notebooks/executed/analysis/validation_with_capytaine_plots.ipynb
       hash: md5
-      md5: 02fb084bb8cce56014490e8962bcf455
-      size: 920273
+      md5: 326f38996c4995a84e9839f27b052824
+      size: 920299
     - path: .calkit/notebooks/html/analysis/validation_with_capytaine_plots.html
       hash: md5
-      md5: 4690167ea99850075184c59f3180f4f7
-      size: 1244648
+      md5: 59f9778859df51e2f94ca78034a27186
+      size: 1244674
     - path: pubs/JFM/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
       hash: md5
-      md5: ea2f43be598c1301155672c3a79fd0dd
-      size: 56466
+      md5: 5824ae80c553df02e4415cef60bd98d8
+      size: 56447
   low-m0-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/low_m0_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 86dd24fb334e3ec84767872f42cd80a0.dir
+      md5: 4d6e1b8a0fea959895f1274d43dbd659.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/low_m0_plots.ipynb
@@ -300,29 +300,29 @@ stages:
       size: 5745
     - path: package/src/
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     outs:
     - path: .calkit/notebooks/executed/analysis/low_m0_plots.ipynb
       hash: md5
-      md5: b9158e4051bb2a12bd676a8f7ff2563d
+      md5: 68026c26f7273500801884f739f0a1c2
       size: 102897
     - path: .calkit/notebooks/html/analysis/low_m0_plots.html
       hash: md5
-      md5: 42006e71be096e5523400d9cd2af795a
+      md5: 660caec83a98438e5c9989378f64d065
       size: 415740
     - path: pubs/JFM/figs/MEEM-Low-Freq.pdf
       hash: md5
-      md5: 669f2aa12352855ab1abce1625467b07
-      size: 124156
+      md5: 1fcefc069a013d487a251f918792a99e
+      size: 124153
   slant-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/slant_data_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 86dd24fb334e3ec84767872f42cd80a0.dir
+      md5: 4d6e1b8a0fea959895f1274d43dbd659.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
@@ -348,47 +348,47 @@ stages:
       nfiles: 20
     - path: package/src/
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     outs:
     - path: .calkit/notebooks/executed/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: fe48c6c899f2d03e04ccb6326e6fba43
-      size: 541030
+      md5: ca2b71b2d06b7b92c71adfbb65540f73
+      size: 541033
     - path: .calkit/notebooks/html/analysis/slant_data_plots.html
       hash: md5
-      md5: 752f6d47c2dee58fa463ae88b72b007b
+      md5: b1a59a09ed6f2bb723fdc6fff72cc9bb
       size: 960577
     - path: pubs/JFM/figs/Along-Outline.pdf
       hash: md5
-      md5: e876229f3dc1b042a36410aa24c33c02
-      size: 50850
+      md5: 3af0bf2d1b35c652b3d7375331437fad
+      size: 50851
     - path: pubs/JFM/figs/Cross-Section-Potential-Slant.pdf
       hash: md5
-      md5: 9117f71a093092590b2b565c849abb1d
+      md5: 5a9932422616bb622e71b7a27592bf38
       size: 275578
     - path: pubs/JFM/figs/MEEM-CPT-Slant-Freq.pdf
       hash: md5
-      md5: 1568cf857faec1a212e037ad5e1ef9dc
-      size: 49632
+      md5: feb7b8122a79213b849907e63d223ae6
+      size: 49631
     - path: pubs/JFM/figs/Vary-Slopes.pdf
       hash: md5
-      md5: 174390880c1e6b15d2eed50ca4606898
+      md5: 346bbfb34ea24976ec5721e8b7072454
       size: 61957
   timing-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/timing_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 86dd24fb334e3ec84767872f42cd80a0.dir
+      md5: 4d6e1b8a0fea959895f1274d43dbd659.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/timing_plots.ipynb
       hash: md5
-      md5: e701ff4a73666bb2e46b9a92de9907dd
-      size: 22192
+      md5: 7f5a3429bea9d9fa7b81efafb41e2f70
+      size: 22301
     - path: analysis/data/timing.pkl
       hash: md5
       md5: df1a2d3fde5dcc31e6f0153b80f2fbfa
@@ -400,30 +400,30 @@ stages:
       nfiles: 20
     - path: package/src/
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     outs:
     - path: .calkit/notebooks/executed/analysis/timing_plots.ipynb
       hash: md5
-      md5: 69194019b4d7f586bdea8b78efff3aa3
-      size: 469676
+      md5: c5b663918eb7747370c2512d6154abcf
+      size: 476472
     - path: .calkit/notebooks/html/analysis/timing_plots.html
       hash: md5
-      md5: 38061609930a3df63d50f404f18abbfd
-      size: 817013
+      md5: 0654184983fb4010b7ebc1101d5f9c27
+      size: 823987
     - path: pubs/JFM/figs/MEEM-CPT-Speed-Comparison.pdf
       hash: md5
-      md5: 80e8e1cb047d0d2fbf7d14d35282224b
+      md5: 34d4f7910114ecbbbb33d6bf8badd974
       size: 47335
     - path: pubs/JFM/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
       hash: md5
-      md5: 7b1e6fa4b9c0019bea172df91b03d32f
-      size: 41732
+      md5: f7ff9b60d49edcf9a9b90ccfe9556906
+      size: 41735
     - path: pubs/JFM/figs/MEEM-Comp-Distribution.pdf
       hash: md5
-      md5: 34d62a184fed5af1f1150f147f3ba619
-      size: 75010
+      md5: 6be5df3452ef814cfa584e06b5414f2c
+      size: 75054
   sparsity-figs:
     cmd: calkit nb execute --environment openflash-on-main-tex --no-check --to 
       html "analysis/sparsity_plots.ipynb"
@@ -459,12 +459,12 @@ stages:
       md5: 85ca6d26863a6e424f935fe3b6d06cd0
       size: 8751
   convergence-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/convergence-results.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 86dd24fb334e3ec84767872f42cd80a0.dir
+      md5: 4d6e1b8a0fea959895f1274d43dbd659.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
@@ -493,13 +493,13 @@ stages:
       size: 20776735
     - path: package/src/
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     outs:
     - path: .calkit/notebooks/executed/analysis/convergence-results.ipynb
       hash: md5
-      md5: a88a1ccbc8e94667e58811c52d804496
+      md5: f54f356dfac4a23c08f6419a543dec28
       size: 309282
     - path: .calkit/notebooks/html/analysis/convergence-results.html
       hash: md5
@@ -507,19 +507,19 @@ stages:
       size: 726900
     - path: pubs/JFM/figs/alpha-beta-explanation.pdf
       hash: md5
-      md5: 455ddcfe9163fa96efe74ac3d9713e6b
-      size: 122048
+      md5: 908a9d37c7189eb6fcbe2dc058bbef15
+      size: 122044
     - path: pubs/JFM/figs/alpha-beta-to-trend.pdf
       hash: md5
-      md5: 1c8a196966acc9871d3753f00589ecf9
-      size: 127604
+      md5: 958f2708d70bb8d511fd59dbdca8c60d
+      size: 127605
     - path: pubs/JFM/figs/convergence-fit-assessment.pdf
       hash: md5
-      md5: 12d997d0881a31d4579f223a3e990185
-      size: 66299
+      md5: 6c4f9e9fd248f028e5d5bd27ff5086b0
+      size: 66295
   timing-data:
-    cmd: calkit nb execute --environment openflash-on-branch --no-check --to html 
-      "analysis/timing_data_generation.ipynb"
+    cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
+      html "analysis/timing_data_generation.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch
       hash: md5
@@ -888,7 +888,7 @@ stages:
       --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
       pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
-      pubs/JFM/glossary/glossary-setup.tex --output-dir .calkit/latex-diffs/main 
+      pubs/JFM/glossary/glossary-setup.tex --output-dir .calkit/latex-diffs/main
       pubs/JFM/FLMguide.tex
     deps:
     - path: .calkit/env-locks/tex
@@ -960,7 +960,7 @@ stages:
       size: 2012583
   build-jfm-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir pubs/JFM/tex-aux 
-      pubs/JFM/FLMguide.tex
+      --latexmk-arg -interaction=nonstopmode pubs/JFM/FLMguide.tex
     deps:
     - path: .calkit/env-locks/tex
       hash: md5
@@ -981,8 +981,8 @@ stages:
       size: 3942
     - path: pubs/JFM/figs/
       hash: md5
-      md5: 31775802732a519287cba80e73d2f99f.dir
-      size: 1394262
+      md5: bb12283ac81d713f463b2dfd4f047ca7.dir
+      size: 1394232
       nfiles: 30
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
@@ -1023,16 +1023,17 @@ stages:
     outs:
     - path: pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: e0accf3a9a8ff3e444f1bf9a36760109
-      size: 1171004
+      md5: 207289186a603e16893f68c2fbd63ddd
+      size: 1170975
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key 
-      c8bc20875477 --filter-script pubs/JFM/glossary-diff-filter.py --input 
-      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib 
-      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
-      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib --input
-      pubs/JFM/jfm-appendix.tex --input pubs/JFM/glossary/glossary-symbols-jfm.tex
-      --input pubs/JFM/glossary/glossary-symbols-shared.tex --input 
+      c8bc20875477 --latexmk-arg -interaction=nonstopmode --filter-script 
+      pubs/JFM/diff/glossary-diff-filter.py --input pubs/JFM/figs/ --input 
+      pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst 
+      --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib 
+      --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex 
+      --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
+      pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
       pubs/JFM/glossary/glossary-setup.tex --output-dir 
       .calkit/latex-diffs/jfm-for-diff pubs/JFM/FLMguide.tex
@@ -1054,15 +1055,15 @@ stages:
       hash: md5
       md5: ca032cb4dff2bd7bdd1e3b00011f132c
       size: 3942
-    - path: pubs/JFM/figs/
-      hash: md5
-      md5: 31775802732a519287cba80e73d2f99f.dir
-      size: 1394262
-      nfiles: 30
-    - path: pubs/JFM/glossary-diff-filter.py
+    - path: pubs/JFM/diff/glossary-diff-filter.py
       hash: md5
       md5: 7adebf38f47eb8245b92ba74fe26fc41
       size: 30113
+    - path: pubs/JFM/figs/
+      hash: md5
+      md5: bb12283ac81d713f463b2dfd4f047ca7.dir
+      size: 1394232
+      nfiles: 30
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
       md5: c9fd84e9fb58e776e522da65209702d4
@@ -1102,5 +1103,5 @@ stages:
     outs:
     - path: .calkit/latex-diffs/jfm-for-diff/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: b74716de2cd0301a1092668857fd23e0
-      size: 1999232
+      md5: 5496169da86f840450e1e9d24a493ba8
+      size: 1999219

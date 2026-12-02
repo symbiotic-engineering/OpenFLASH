@@ -278,7 +278,7 @@ stages:
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key
       c8bc20875477 --latexmk-arg -interaction=nonstopmode --filter-script
-      pubs/JFM/glossary-diff-filter.py --input pubs/JFM/figs/ --input
+      pubs/JFM/diff/glossary-diff-filter.py --input pubs/JFM/figs/ --input
       pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst
       --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib
       --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex
@@ -302,7 +302,7 @@ stages:
       - pubs/JFM/glossary/glossary-acronyms.tex
       - pubs/JFM/glossary/glossary-setup.tex
       - .calkit/env-locks/tex
-      - pubs/JFM/glossary-diff-filter.py
+      - pubs/JFM/diff/glossary-diff-filter.py
     outs:
       - .calkit/latex-diffs/jfm-for-diff/pubs/JFM/FLMguide.pdf
     desc: Automatically generated from the 'build-jfm-paper' stage in
