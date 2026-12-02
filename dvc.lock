@@ -598,8 +598,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: 87c04e578abeba2a319cdaaab9322684
-      size: 182546
+      md5: 31a64cc290726824d0123d89ad87696b
+      size: 183040
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: 3c186eafc5523bfaca542e040d306b68
@@ -627,8 +627,8 @@ stages:
       size: 48983
     - path: pubs/JFM/glossary/glossary-symbols-shared.tex
       hash: md5
-      md5: 7f65b6de09da7be1dd71a97d6f641348
-      size: 8281
+      md5: 66144e262ae4c019c93519f6da68b4b7
+      size: 8282
     - path: pubs/JFM/jfm-appendix.tex
       hash: md5
       md5: 8776bc145f0f73758ca2c28a00fd2f0e
@@ -652,8 +652,8 @@ stages:
     outs:
     - path: pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: b9b3b9c0b2c977afedd19f1599fc623b
-      size: 1171647
+      md5: 9dda2a5806ded274cfb980090bc92036
+      size: 1171590
   slant-data-manual:
     cmd: calkit nb execute --environment openflash-on-branch --no-check 
       "analysis/slant_data_generation.ipynb"
