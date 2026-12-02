@@ -24,7 +24,7 @@ jobs:
       tag:     ${{ steps.get-tag.outputs.tag }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Get latest tag to decide whether to publish
