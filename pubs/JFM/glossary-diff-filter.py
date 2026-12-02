@@ -12,6 +12,11 @@ NEWSYM_START_RE = re.compile(r"\\newsym\s*\{")
 NEWABBREVIATION_START_RE = re.compile(
     r"\\newabbreviation(?:\s*\[[^\]]*\])?\s*\{"
 )
+DIFF_BEGIN_RE = re.compile(r"\\DIF(?P<kind>add|del)begin(?P<fl>FL)?")
+DIFF_WRAPPER_RE = re.compile(r"\\DIF(?P<kind>add|del)(?P<fl>FL)?(?=\{)")
+DIFF_MARKER_RE = re.compile(
+    r"\\DIF(?P<kind>add|del)(?P<position>begin|end)(?P<fl>FL)?"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -42,6 +47,13 @@ def read_braced_argument(text, start):
 
     while i < len(text):
         char = text[i]
+
+        if char == "%":
+            newline = text.find("\n", i)
+            if newline == -1:
+                break
+            i = newline + 1
+            continue
 
         # Ignore escaped characters.
         if char == "\\":
@@ -246,6 +258,11 @@ def tex_tokens(text, glossary_map, group_ids=None, expanding=frozenset()):
     while pos < len(text):
         char = text[pos]
 
+        if char == "%":
+            newline = text.find("\n", pos)
+            pos = len(text) if newline == -1 else newline + 1
+            continue
+
         if char.isspace():
             pos += 1
             continue
@@ -352,10 +369,14 @@ def tex_tokens(text, glossary_map, group_ids=None, expanding=frozenset()):
             else:
                 end = atom_start + 1
 
+            atom_text = text[atom_start:end]
+            if text[atom_start] == "{":
+                atom_text = atom_text[1:-1]
+
             atom_values = tuple(
                 token[0]
                 for token in tex_tokens(
-                    text[atom_start:end],
+                    atom_text,
                     glossary_map,
                     group_ids,
                     expanding,
@@ -521,12 +542,24 @@ def partial_diff_markup(old, new, glossary_map, fl):
     for equal, old_start, old_end, new_start, new_end in opcodes:
         old_start_pos = token_start(old_tokens, old_start, len(old))
         new_start_pos = token_start(new_tokens, new_start, len(new))
-        old_end_pos = token_end(old_tokens, old_end)
-        new_end_pos = token_end(new_tokens, new_end)
+        old_end_pos = (
+            token_end(old_tokens, old_end)
+            if old_end > old_start
+            else old_start_pos
+        )
+        new_end_pos = (
+            token_end(new_tokens, new_end)
+            if new_end > new_start
+            else new_start_pos
+        )
 
         if equal:
             output.append(new[new_cursor:new_end_pos])
         else:
+            deletion_gap = ""
+            if old_end > old_start and new_end == new_start:
+                gap = new[new_cursor:new_start_pos]
+                deletion_gap = " " if "\n" in gap else gap
             output.append(new[new_cursor:new_start_pos])
             old_part = old[old_start_pos:old_end_pos]
             new_part = new[new_start_pos:new_end_pos]
@@ -545,6 +578,7 @@ def partial_diff_markup(old, new, glossary_map, fl):
                 output.append(
                     f"{add_begin}{add_cmd}{{{new_part}}}{add_end}"
                 )
+            output.append(deletion_gap)
 
         old_cursor = old_end_pos
         new_cursor = new_end_pos
@@ -556,6 +590,25 @@ def partial_diff_markup(old, new, glossary_map, fl):
 # ---------------------------------------------------------------------------
 # Parse one latexdiff deletion/addition pair
 # ---------------------------------------------------------------------------
+def find_diff_block_end(text, pos, kind, fl):
+    """Find a block's end marker while accounting for nested diff blocks."""
+    stack = [(kind, fl)]
+
+    for match in DIFF_MARKER_RE.finditer(text, pos):
+        marker = (
+            match.group("kind"),
+            match.group("fl") is not None,
+        )
+        if match.group("position") == "begin":
+            stack.append(marker)
+        elif marker == stack[-1]:
+            stack.pop()
+            if not stack:
+                return match.start(), match.end()
+
+    return None
+
+
 def parse_diff_block(text, pos, kind, fl):
     """
     Parse one latexdiff block.
@@ -580,11 +633,9 @@ def parse_diff_block(text, pos, kind, fl):
     if fl:
         begin = rf"\DIF{kind}beginFL"
         command = rf"\DIF{kind}FL"
-        end = rf"\DIF{kind}endFL"
     else:
         begin = rf"\DIF{kind}begin"
         command = rf"\DIF{kind}"
-        end = rf"\DIF{kind}end"
 
     if not text.startswith(begin, pos):
         return None
@@ -602,35 +653,18 @@ def parse_diff_block(text, pos, kind, fl):
 
         if command_end < len(text) and text[command_end] == "{":
             content, pos = read_braced_argument(text, command_end)
-
-            pos = skip_whitespace(text, pos)
-
-            if text.startswith(end, pos):
-                pos += len(end)
-                return content, pos
-
-            # The explicit wrapper may cover only part of the block.
-            # Collect any remaining unwrapped content through the end
-            # marker, e.g. \DIFadd{2}\gls{sym-h}\DIFaddend.
-            end_match = re.search(re.escape(end), text[pos:])
-
-            if end_match is None:
+            end_marker = find_diff_block_end(text, pos, kind, fl)
+            if end_marker is None:
                 return None
+            end_pos, after_end = end_marker
+            return content + text[pos:end_pos], after_end
 
-            trailing = text[pos:pos + end_match.start()]
-
-            content += trailing
-
-            return content.rstrip(), pos + end_match.end()
-
-    end_match = re.search(re.escape(end), text[pos:])
-
-    if end_match is None:
+    end_marker = find_diff_block_end(text, pos, kind, fl)
+    if end_marker is None:
         return None
 
-    end_pos = pos + end_match.start()
-    content = text[pos:end_pos]
-    return content.rstrip(), pos + end_match.end()
+    end_pos, after_end = end_marker
+    return text[pos:end_pos], after_end
 
 
 def parse_diff_pair(text, start):
@@ -678,6 +712,127 @@ def parse_diff_pair(text, start):
     new, pos = result
 
     return old, new, pos
+
+
+def diff_pair_content_spans(text, start):
+    """Return the raw content spans for a complete deletion/addition pair."""
+    if text.startswith(r"\DIFdelbeginFL", start):
+        fl = True
+    elif text.startswith(r"\DIFdelbegin", start):
+        fl = False
+    else:
+        return None
+
+    del_begin = r"\DIFdelbeginFL" if fl else r"\DIFdelbegin"
+    add_begin = r"\DIFaddbeginFL" if fl else r"\DIFaddbegin"
+    del_content_start = start + len(del_begin)
+    del_end_marker = find_diff_block_end(
+        text,
+        del_content_start,
+        "del",
+        fl,
+    )
+    if del_end_marker is None:
+        return None
+    del_end_start, del_end_after = del_end_marker
+
+    add_start = skip_whitespace(text, del_end_after)
+    if not text.startswith(add_begin, add_start):
+        return None
+    add_content_start = add_start + len(add_begin)
+    add_end_marker = find_diff_block_end(
+        text,
+        add_content_start,
+        "add",
+        fl,
+    )
+    if add_end_marker is None:
+        return None
+    add_end_start, add_end_after = add_end_marker
+
+    return (
+        del_content_start,
+        del_end_start,
+        add_content_start,
+        add_end_start,
+        add_end_after,
+    )
+
+
+def strip_diff_side(text, keep_kind):
+    """Keep one side of nested latexdiff markup and discard the other."""
+    output = []
+    pos = 0
+
+    while pos < len(text):
+        begin_match = DIFF_BEGIN_RE.search(text, pos)
+        wrapper_match = DIFF_WRAPPER_RE.search(text, pos)
+        matches = [
+            match
+            for match in (begin_match, wrapper_match)
+            if match is not None
+        ]
+
+        if not matches:
+            output.append(text[pos:])
+            break
+
+        match = min(matches, key=lambda candidate: candidate.start())
+        start = match.start()
+        output.append(text[pos:start])
+        kind = match.group("kind")
+
+        try:
+            if match.re is DIFF_BEGIN_RE:
+                parsed = parse_diff_block(
+                    text,
+                    start,
+                    kind,
+                    match.group("fl") is not None,
+                )
+                if parsed is None:
+                    output.append(text[start:match.end()])
+                    pos = match.end()
+                    continue
+                content, end_pos = parsed
+            else:
+                content, end_pos = read_braced_argument(text, match.end())
+        except ValueError as exc:
+            print(
+                f"WARNING: could not parse nested diff near position "
+                f"{start}: {exc}",
+                file=sys.stderr,
+            )
+            output.append(text[start:match.end()])
+            pos = match.end()
+            continue
+
+        if kind == keep_kind:
+            output.append(strip_diff_side(content, keep_kind))
+        pos = end_pos
+
+    return "".join(output)
+
+
+def comparison_tokens(text, glossary_map):
+    """Return TeX tokens used to compare diff sides semantically."""
+    text = re.sub(r"(?m)^%DIFDELCMD < ?", "", text)
+    text = text.replace("%%%", "")
+    values = []
+    for token in tex_tokens(text, glossary_map):
+        value = token[0]
+        if isinstance(value, str):
+            match = re.fullmatch(
+                r"(\d+)([A-Za-z]+)|([A-Za-z]+)(\d+)",
+                value,
+            )
+            if match is not None:
+                values.extend(part for part in match.groups() if part)
+                continue
+        values.append(value)
+    return tuple(values)
+
+
 # ---------------------------------------------------------------------------
 # Remove equivalent diffs
 # ---------------------------------------------------------------------------
@@ -728,40 +883,118 @@ def remove_equivalent_diffs(text, glossary_map):
 
         old, new, end_pos = parsed
 
-        old_normalized = comparison_normalize(old, glossary_map)
-        new_normalized = comparison_normalize(new, glossary_map)
+        old_side = strip_diff_side(old, "del")
+        new_side = strip_diff_side(new, "add")
+        if (
+            new_side
+            and new_side[-1].isspace()
+            and end_pos < len(text)
+            and text[end_pos].isspace()
+        ):
+            new_side = new_side.rstrip()
 
-        if old_normalized == new_normalized:
-            output.append(new)
+        equivalent = comparison_tokens(
+            old_side,
+            glossary_map,
+        ) == comparison_tokens(
+            new_side,
+            glossary_map,
+        )
+        if equivalent:
+            replacement = new_side
         else:
-            # Keep this diff, but still process equivalent diffs nested in it.
-            begin_end = start + len(r"\DIFdelbegin")
-            nested = re.search(
-                r"\\DIFdelbegin(?:FL)?",
-                text[begin_end:end_pos],
+            partial = partial_diff_markup(
+                old_side,
+                new_side,
+                glossary_map,
+                text.startswith(r"\DIFdelbeginFL", start),
             )
-            if nested is None:
-                partial = partial_diff_markup(
-                    old,
-                    new,
-                    glossary_map,
-                    text.startswith(r"\DIFdelbeginFL", start),
-                )
-                output.append(
-                    partial if partial is not None else text[start:end_pos]
-                )
-            else:
-                output.append(text[start:begin_end])
-                output.append(
-                    remove_equivalent_diffs(
-                        text[begin_end:end_pos],
-                        glossary_map,
-                    )
-                )
+            replacement = partial
 
-        pos = end_pos
+        if replacement is None:
+            spans = diff_pair_content_spans(text, start)
+            if spans is None:
+                output.append(text[start:end_pos])
+            else:
+                (
+                    del_content_start,
+                    del_end_start,
+                    add_content_start,
+                    add_end_start,
+                    add_end_after,
+                ) = spans
+                old_content = text[del_content_start:del_end_start]
+                new_content = text[add_content_start:add_end_start]
+                has_nested_diffs = (
+                    DIFF_BEGIN_RE.search(old_content) is not None
+                    or DIFF_BEGIN_RE.search(new_content) is not None
+                )
+                if not has_nested_diffs:
+                    output.append(text[start:end_pos])
+                else:
+                    output.append(text[start:del_content_start])
+                    output.append(
+                        remove_equivalent_diffs(old_content, glossary_map)
+                    )
+                    output.append(text[del_end_start:add_content_start])
+                    output.append(
+                        remove_equivalent_diffs(new_content, glossary_map)
+                    )
+                    output.append(text[add_end_start:add_end_after])
+            pos = end_pos
+            continue
+
+        punctuation = re.match(
+            r"(?P<leading>\s*)(?P<closers>[\)\]\}]+)?"
+            r"(?P<between>\s*)(?P<punct>[.,;:!?])",
+            text[end_pos:],
+        )
+        if punctuation is not None and (
+            punctuation.group("leading")
+            or punctuation.group("between")
+            or (new_side and new_side[-1].isspace())
+        ):
+            output.append(replacement.rstrip())
+            output.append(
+                (punctuation.group("closers") or "")
+                + punctuation.group("punct")
+            )
+            pos = end_pos + punctuation.end()
+        else:
+            output.append(replacement)
+            pos = end_pos
 
     return "".join(output)
+
+
+def ensure_difauxcmd_line_ends(text):
+    """Keep content after inline %DIFAUXCMD markers outside the comment."""
+    return re.sub(r"%DIFAUXCMD(?=[^\r\n])", "%DIFAUXCMD\n", text)
+
+
+def ensure_diff_word_spacing(text):
+    """Preserve a space after diff markup before following prose words."""
+    addends_with_trailing_space = set()
+    for match in re.finditer(r"\\DIFadd(?:FL)?(?=\{)", text):
+        try:
+            content, end = read_braced_argument(text, match.end())
+        except ValueError:
+            continue
+        if content and content[-1].isspace():
+            end_marker = re.match(r"\\DIFaddend(?:FL)?", text[end:])
+            if end_marker is not None:
+                addends_with_trailing_space.add(end + end_marker.end())
+
+    def preserve_word_boundary(match):
+        if match.end(1) in addends_with_trailing_space:
+            return match.group(0)
+        return match.group(1) + r"\ "
+
+    return re.sub(
+        r"(\\DIFaddend(?:FL)?)[ \t]+(?=[A-Za-z])",
+        preserve_word_boundary,
+        text,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -774,6 +1007,8 @@ def main():
     glossary_map = extract_glossary_map(text)
 
     text = remove_equivalent_diffs(text, glossary_map)
+    text = ensure_diff_word_spacing(text)
+    text = ensure_difauxcmd_line_ends(text)
 
     sys.stdout.write(text)
 
