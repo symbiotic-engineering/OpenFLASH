@@ -9,7 +9,7 @@ dependencies:
   - numpy
   - scipy
   - matplotlib
-  - pandas<3.0
+  - pandas
   - h5netcdf
   - xarray
   - streamlit
