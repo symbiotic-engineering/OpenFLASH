@@ -585,7 +585,7 @@ stages:
     outs:
     - path: pubs/joss/paper.pdf
       hash: md5
-      md5: 7ddfcf9d698ecb5ee731dc8bedc9d363
+      md5: c1f16cf4c8ba23e9658eac37605742ed
       size: 2409560
   build-jfm-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir pubs/JFM/tex-aux 
@@ -598,8 +598,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: ecf7e419bbfa54dab850539e68d10b22
-      size: 183317
+      md5: 47ebf5e26d9172e81f080ec6db464441
+      size: 183321
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: 3c186eafc5523bfaca542e040d306b68
@@ -652,8 +652,8 @@ stages:
     outs:
     - path: pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 06de8b8a838fe473a50f897f3a3c641e
-      size: 1171008
+      md5: e0accf3a9a8ff3e444f1bf9a36760109
+      size: 1171004
   slant-data-manual:
     cmd: calkit nb execute --environment openflash-on-branch --no-check 
       "analysis/slant_data_generation.ipynb"
@@ -1045,8 +1045,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: ecf7e419bbfa54dab850539e68d10b22
-      size: 183317
+      md5: 47ebf5e26d9172e81f080ec6db464441
+      size: 183321
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: 3c186eafc5523bfaca542e040d306b68
@@ -1103,5 +1103,5 @@ stages:
     outs:
     - path: .calkit/latex-diffs/jfm-for-diff/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 9d4e2b88e2cd78ae44995757351cead1
-      size: 1999215
+      md5: b74716de2cd0301a1092668857fd23e0
+      size: 1999232

@@ -1,11 +1,11 @@
 {
   "build-jfm-paper": {
-    "start_time": "2026-12-02T18:09:33.848000",
-    "end_time": "2026-12-02T18:09:41.846000",
+    "start_time": "2026-12-02T19:44:26.164000",
+    "end_time": "2026-12-02T19:44:34.794000",
     "environment": "tex",
-    "git_rev": "0656153890a8c5fae487b9b840ecc65eebd9434d",
+    "git_rev": "1d8ff046020e3679efe03fc36f1fbd33713ac752",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:57005a43522b5d5c108204460d8c7fd02a26bb59697d3e6cb3ad385ca58c4181",
+    "dvc_lock_hash": "sha256:77bef32893845945c17160b633bb4db192bdb8ad509fe64ee92296b8f5883e9a",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
@@ -18,11 +18,11 @@
     }
   },
   "build-jfm-paper-diff-jfm-for-diff": {
-    "start_time": "2026-12-02T18:09:41.846000",
-    "end_time": "2026-12-02T18:10:14.883000",
-    "git_rev": "0656153890a8c5fae487b9b840ecc65eebd9434d",
+    "start_time": "2026-12-02T19:43:49.887000",
+    "end_time": "2026-12-02T19:44:26.126000",
+    "git_rev": "1d8ff046020e3679efe03fc36f1fbd33713ac752",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:7a0739e953492e599e205cb6954c50d06a2fe6eff005db5743f6e534991f1282",
+    "dvc_lock_hash": "sha256:7465035f7a9832ffe68dc5206f0ec7edf0c45c13b13e84c827e4bd29e2b41432",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
@@ -52,21 +52,21 @@
     }
   },
   "build-joss-paper": {
-    "start_time": "2026-11-04T20:44:25.366000",
-    "end_time": "2026-11-04T20:45:04.596000",
+    "start_time": "2026-12-02T19:08:49.199000",
+    "end_time": "2026-12-02T19:09:25.581000",
     "environment": "joss-docker",
-    "git_rev": "7674c0ced91d7eae5c150a0829b067e45616e862",
+    "git_rev": "1d8ff046020e3679efe03fc36f1fbd33713ac752",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:e2759cac006b7ee5ef89d437eb3c4b2e4f2fcf9a7a0e861559a1ce7c6e567e73",
-    "calkit_version": "0.50.5",
+    "dvc_lock_hash": "sha256:8b16e62ac9e920cf2ceb6e2ea4cc5fd1ad49fa16165be0bb743a4cfe93e0d163",
+    "calkit_version": "0.54.1",
     "system": {
-      "machine_id": "fde0897e-2656-40e3-bf8c-c653c0999ca4",
-      "os": "Windows",
-      "os_version": "11",
-      "machine": "AMD64",
-      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "os": "Linux",
+      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "processor": "",
       "cpu_count": 20,
-      "memory_gb": 63.7
+      "memory_gb": 31.2
     }
   },
   "compile-overleaf": {
