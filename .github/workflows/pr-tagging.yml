@@ -9,7 +9,7 @@ name: PR Tagging and RC Tag Management
 # The tag for merged pull requests is of the form vX.Y.Z with no additions.
 
 on:
-  pull_request_target:
+  pull_request_target: # this only works for allowed users, go to repo settings > actions > policies to adjust permissions
     types: [opened, reopened, synchronize, closed]
     branches:
       - main
