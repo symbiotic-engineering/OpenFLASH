@@ -255,7 +255,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-jfm-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir pubs/JFM/tex-aux
-      pubs/JFM/FLMguide.tex
+      --latexmk-arg -interaction=nonstopmode pubs/JFM/FLMguide.tex
     deps:
       - pubs/JFM/FLMguide.tex
       - pubs/JFM/figs/
@@ -277,12 +277,12 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key
-      c8bc20875477 --filter-script pubs/JFM/glossary-diff-filter.py --input
-      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib
-      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input
-      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib
-      --input pubs/JFM/jfm-appendix.tex --input
-      pubs/JFM/glossary/glossary-symbols-jfm.tex --input
+      c8bc20875477 --latexmk-arg -interaction=nonstopmode --filter-script
+      pubs/JFM/glossary-diff-filter.py --input pubs/JFM/figs/ --input
+      pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst
+      --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib
+      --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex
+      --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input
       pubs/JFM/glossary/glossary-symbols-shared.tex --input
       pubs/JFM/glossary/glossary-acronyms.tex --input
       pubs/JFM/glossary/glossary-setup.tex --output-dir
