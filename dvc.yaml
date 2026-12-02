@@ -35,6 +35,27 @@ stages:
           cache: true
     desc: Automatically generated from the 'low-m0-figs' stage in calkit.yaml.
       Changes made here will be overwritten.
+  slant-data-manual:
+    cmd: calkit nb execute --environment openflash-on-branch --no-check --to
+      html "analysis/slant_data_generation.ipynb"
+    deps:
+      - .calkit/notebooks/cleaned/analysis/slant_data_generation.ipynb
+      - package/src/
+      - dev/python/
+      - analysis/sea-lab-utils
+      - pyproject.toml
+      - .calkit/env-locks/openflash-on-branch
+    outs:
+      - analysis/data/slants.pkl
+      - analysis/data/slope-slants.pkl
+      - analysis/data/potential-slants.pkl
+      - .calkit/notebooks/executed/analysis/slant_data_generation.ipynb:
+          cache: true
+      - .calkit/notebooks/html/analysis/slant_data_generation.html:
+          cache: true
+    frozen: true
+    desc: Automatically generated from the 'slant-data-manual' stage in
+      calkit.yaml. Changes made here will be overwritten.
   slant-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to
       html "analysis/slant_data_plots.ipynb"
@@ -72,6 +93,7 @@ stages:
           cache: false
       - .calkit/notebooks/html/analysis/timing_data_generation.html:
           cache: false
+    frozen: true
     desc: Automatically generated from the 'timing-data' stage in calkit.yaml.
       Changes made here will be overwritten.
   timing-figs:

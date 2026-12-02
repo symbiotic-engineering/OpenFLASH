@@ -945,10 +945,11 @@ As $\gls{sym-omega} \to 0$, the components of $\gls{sym-vec-x}$ exhibit the foll
 Meanwhile, $\text{Im}(\gls{sym-C-1-n-m-i-m})$ and $\text{Im}(\gls{sym-C-2-n-m-i-m})$ approach nonzero constants for $\gls{sym-n-m}=0$ and zero for $\gls{sym-n-m}>0$, as shown in Fig.~\ref{jfm:fig: extreme-frequencies}.
 
 Since $\gls{sym-vec-c-p}$ is frequency independent, the hydrodynamic coefficients vary with frequency only through their dependence on $\gls{sym-C-1-n-m-i-m}$ and $\gls{sym-C-2-n-m-i-m}$.
-From their forms, we can see that as $\gls{sym-omega} \to 0$, the behaviors of the $\gls{sym-n-m} = 0$ coefficients dominate the others.
+From their asymptotic forms, we can see that as $\gls{sym-omega} \to 0$, the behaviors of the $\gls{sym-n-m} = 0$ coefficients dominate the others.
 Consequently, $\gls{sym-A-h-11}(\gls{sym-omega})$ grows proportional to $\ln(\gls{sym-lambda-0-e} \gls{sym-h})$ (although the constant term is still significant for the frequency range in Fig.~\ref{jfm:fig: extreme-frequencies}) while $\gls{sym-B-h-11}(\gls{sym-omega})/\gls{sym-omega}$ approaches a constant.
 This is consistent with \behaviour{} of the analytical low frequency limits for a single heaving cylinder described in \citet{yeung_added_1981},
 $\lim_{\gls{sym-omega} \to 0} \gls{sym-A-h-11}(\gls{sym-omega}) = \gls{sym-K-added-mass} - \frac{2\gls{sym-B-h-11}(0)}{\gls{sym-pi}\gls{sym-omega}}\ln(\gls{sym-lambda-0-e} \gls{sym-h}) \approx - \frac{2\gls{sym-B-h-11}(0)}{\gls{sym-pi}\gls{sym-omega}}\ln(\gls{sym-lambda-0-e} \gls{sym-h})$, where $\gls{sym-K-added-mass}$ is a constant. 
+There, the limit is derived through the Kramers-Kronig relations, and $K$ includes $\gls{sym-A-h-11}(\infty)$.
 
 %$A_{11}(\omega) \to K- \frac{\rho \pi a_1^4}{2h}\ln{(\lambda_0^e a_1)}$ for some constant $K$ and $B_{11}(\omega)/\omega \to \frac{\rho \pi^2 a^4}{4h}$
 
@@ -957,6 +958,9 @@ For the body regions, this is equivalent to keeping only the $\gls{sym-n-m}=0$ e
 For the exterior region, the only characteristic lengths are $1/\gls{sym-lambda-0-e}$ and $\gls{sym-h}$, so low frequency is equivalent to shallow water.
 However, as the ratio of body radius to water depth ($\gls{sym-a-M}/\gls{sym-h}$) increases, the approximation becomes less accurate \citep{yeung_added_1981}.
 This can be interpreted as the $\gls{sym-n-m} = 0$ terms dominating faster for shallower water.
+
+The unknown coefficients for this depth-averaged potential representation are then solved for as in standard MEEM: potential and velocity matching.
+The hydrodynamic coefficients are computed as in the unapproximated case (just restricted to the $\gls{sym-n-m}=0$ cases), and the constant $\gls{sym-A-h-11}(\infty)$ added to the computed added mass to better approximate $\gls{sym-A-h-11}(\gls{sym-omega})$.
 
 \subsubsection{High Frequency}\label{jfm:sec:high-freq-limit}
 The $\sinh$ component of $\gls{sym-N-0}$ (and therefore $\gls{sym-N-0}$) increases exponentially with high $\gls{sym-lambda-0-e} \gls{sym-h}$. $\gls{sym-N-0}$ appears in the denominator of the first exterior region vertical eigenfunction $\gls{sym-Z-0-e}$ and its derivative, and anywhere else it appears is a specific case of one of these expressions.
