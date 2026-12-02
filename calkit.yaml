@@ -27,7 +27,7 @@ environments:
     kind: conda
   openflash-on-branch-tex:
     kind: docker
-    path: .Dockerfile
+    path: analysis/.Dockerfile
     image: openflash-on-branch-tex
     registry: ghcr.io
     description: openflash-on-branch conda environment with TinyTeX via Docker.
@@ -36,7 +36,7 @@ environments:
       - pyproject.toml
   openflash-on-main-tex:
     kind: docker
-    path: main.Dockerfile
+    path: analysis/main.Dockerfile
     image: openflash-on-main-tex
     registry: ghcr.io
     description: openflash-on-main conda environment with TinyTeX via Docker.
@@ -253,7 +253,6 @@ pipeline:
       target_path: pubs/JFM/FLMguide.tex
       environment: tex
       aux_dir: pubs/JFM/tex-aux
-      latexmk_args: [-interaction=nonstopmode]
       inputs:
         - pubs/JFM/FLMguide.tex
         - pubs/JFM/figs/

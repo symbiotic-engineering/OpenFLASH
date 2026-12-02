@@ -589,7 +589,7 @@ stages:
       size: 2409560
   build-jfm-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir pubs/JFM/tex-aux 
-      --latexmk-arg -interaction=nonstopmode pubs/JFM/FLMguide.tex
+      pubs/JFM/FLMguide.tex
     deps:
     - path: .calkit/env-locks/tex
       hash: md5
@@ -1027,12 +1027,12 @@ stages:
       size: 2012583
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key 
-      c8bc20875477 --latexmk-arg -interaction=nonstopmode --filter-script 
-      pubs/JFM/glossary-diff-filter.py --input pubs/JFM/figs/ --input 
-      pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst 
-      --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib 
-      --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex 
-      --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
+      c8bc20875477 --filter-script pubs/JFM/glossary-diff-filter.py --input 
+      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib 
+      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
+      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib 
+      --input pubs/JFM/jfm-appendix.tex --input 
+      pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
       pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
       pubs/JFM/glossary/glossary-setup.tex --output-dir 
@@ -1103,5 +1103,5 @@ stages:
     outs:
     - path: .calkit/latex-diffs/jfm-for-diff/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 00e29fe658f6ca79c88325408a610e7d
+      md5: 9d4e2b88e2cd78ae44995757351cead1
       size: 1999215
