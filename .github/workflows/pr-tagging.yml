@@ -32,7 +32,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
-          allow-unsafe-pr-checkout: true
+          allow-unsafe-pr-checkout: true # required for pull_request_target, ok since no code is run
 
       - name: Compute base version (bump patch/minor/major from PR title)
         id: compute_base
