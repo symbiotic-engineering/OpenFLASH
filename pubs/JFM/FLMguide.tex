@@ -722,11 +722,11 @@ Potential can then be integrated to find the hydrodynamic forces.
         \\ 
         at $\gls{sym-r}=\gls{sym-a-m}$} 
         & 
-        \gls{sym-N-i-m}
+        \gls{sym-N-i-m-1}
         & 
-        $-\gls{sym-boldsymbol-mathcal-Z-i-m-1-i-m} \odot \mathbf{1}_{N^{i_{m}}1} \gls{sym-vec-R-1-i-m}$ 
+        $-\gls{sym-boldsymbol-mathcal-Z-i-m-1-i-m} \odot \mathbf{1}_{\gls{sym-N-i-m-1}1} \gls{sym-vec-R-1-i-m}$ 
         & 
-        $-\gls{sym-boldsymbol-mathcal-Z-i-m-1-i-m} \odot \mathbf{1}_{\gls{sym-N-i-m}1} \gls{sym-vec-R-2-i-m}$ 
+        $-\gls{sym-boldsymbol-mathcal-Z-i-m-1-i-m} \odot \mathbf{1}_{\gls{sym-N-i-m-1}1} \gls{sym-vec-R-2-i-m}$ 
         & 
         $(\gls{sym-h}-\gls{sym-d-m-1}) \mathrm{diag}\left( \gls{sym-vec-R-1-i-m-1}\right)$ 
         & 
@@ -766,7 +766,7 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
       \shortstack{$\gls{sym-phi-i-m}=\gls{sym-phi-i-m-1}$ \\ at $\gls{sym-r}=\gls{sym-a-m}$} & $\gls{sym-N-i-m}$ & $\int_{-\gls{sym-h}}^{-\gls{sym-d-m}}\left( \gls{sym-phi-mathrm-p-i-m-1} - \gls{sym-phi-mathrm-p-i-m} \right) \gls{sym-vec-Z-i-m} \mathrm{d}\gls{sym-z}$\\ \hline
       
       % Row 2
-      \shortstack{$\frac{\partial}{\partial \gls{sym-r}}\gls{sym-phi-i-m}=\frac{\partial}{\partial \gls{sym-r}}\gls{sym-phi-i-m-1}$ \\ at $\gls{sym-r}=\gls{sym-a-m}$} & \gls{sym-N-i-m}
+      \shortstack{$\frac{\partial}{\partial \gls{sym-r}}\gls{sym-phi-i-m}=\frac{\partial}{\partial \gls{sym-r}}\gls{sym-phi-i-m-1}$ \\ at $\gls{sym-r}=\gls{sym-a-m}$} & \gls{sym-N-i-m-1}
         & $\int_{-\gls{sym-h}}^{-\gls{sym-d-m-1}}
         \frac{
                 \partial \gls{sym-phi-mathrm-p-i-m-1}
@@ -803,7 +803,7 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
         $\gls{sym-r}=\gls{sym-a-m}$
         }
         &
-        \gls{sym-N-i-m}
+        \gls{sym-N-i-m-1}
         & $\int_{-\gls{sym-h}}^{-\gls{sym-d-m-1}}\left(
                                                     \gls{sym-phi-mathrm-p-i-m} - \gls{sym-phi-mathrm-p-i-m-1}
                                                 \right)
@@ -967,17 +967,33 @@ with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$
 where $\gls{sym-delta}_{pq}$ is the Kronecker delta symbol, and output row vector 
 $\gls{sym-vec-c-p} =[\gls{sym-vec-c-p-i-1}, \, \gls{sym-vec-c-p-i-2}, \dots,  \gls{sym-vec-c-p-i-M},  \gls{sym-vec-c-p-e}] \in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$, where
 \begin{equation}\label{jfm:eq:c_q_i1_vec}
-    \gls{sym-vec-c-p-i-1} = \left\{\begin{matrix} \gls{sym-vec-Z-i-1}(-\gls{sym-d-1}) \odot\gls{sym-vec-mathcal-R-1-i-1} & \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p} \\
-    \vec{0}_{\gls{sym-N-i-1}} & \text{when} \, \gls{sym-m-region} \notin \gls{sym-mathcal-M-p}
-    \end{matrix}\right. ,
+    \gls{sym-vec-c-p-i-1} =
+    \begin{cases}
+        \gls{sym-vec-Z-i-1}(-\gls{sym-d-1}) \odot\gls{sym-vec-mathcal-R-1-i-1}
+        &
+        \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p}
+        \\
+        \vec{0}_{\gls{sym-N-i-1}}
+        &
+        \text{when} \, \gls{sym-m-region} \notin \gls{sym-mathcal-M-p}
+    \end{cases},
 \end{equation}
 \begin{equation}\label{jfm:eq:c_q_im_vec}
-    \gls{sym-vec-c-p-i-m} = \left\{\begin{matrix} [\gls{sym-vec-Z-i-m}(-\gls{sym-d-m}) \odot\gls{sym-vec-mathcal-R-1-i-m}, \, \gls{sym-vec-Z-i-m}(-\gls{sym-d-m}) \odot\gls{sym-vec-mathcal-R-2-i-m}] & \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p} \vspace{0.5em} \\
-    
-    \vec{0}_{2\gls{sym-N-i-m}} & \text{when} \, \gls{sym-m-region} \notin \gls{sym-mathcal-M-p}
-    \end{matrix}\right. ,
+    \gls{sym-vec-c-p-i-m} =
+    \begin{cases}
+        [
+            \gls{sym-vec-Z-i-m}(-\gls{sym-d-m}) \odot\gls{sym-vec-mathcal-R-1-i-m}, \,
+            \gls{sym-vec-Z-i-m}(-\gls{sym-d-m}) \odot\gls{sym-vec-mathcal-R-2-i-m}
+        ]
+        &
+        \text{when} \, \gls{sym-m-region} \in \gls{sym-mathcal-M-p} \vspace{0.5em}
+        \\
+        \vec{0}_{2\gls{sym-N-i-m}}
+        &
+        \text{when} \, \gls{sym-m-region} \notin \gls{sym-mathcal-M-p}
+    \end{cases},
 \end{equation}
-for $2\le \gls{sym-m-region} \le \gls{sym-M-regions}$, and $\gls{sym-vec-c-p-e} = \vec{0}_{\gls{sym-N-e}}$. 
+for $2\le \gls{sym-m-region} \le \gls{sym-M-regions}$, and $\gls{sym-vec-c-p-e} = \vec{0}_{\gls{sym-N-e}}$.
 Note that $\vec{0}_{\gls{sym-k-generic-index}}$ denotes a $\gls{sym-k-generic-index}$-long row vector of zeros and \gls{sym-vec-mathcal-R-chi-j} is a vector of integrals of radial eigenfunctions for region $\gls{sym-j}$ with closed form solutions in Appendix~\ref{jfm:appC}. 
 The vector $\gls{sym-vec-c-p}$ contains non-zero elements that are positioned so they multiply the corresponding eigencoefficients for the $\gls{sym-m-region}$th region in the $\gls{sym-vec-x-q}$ vector in Eq.~\ref{jfm:A_pq B_pq scalar form}.
 By applying Eq.~\ref{jfm:A_pq B_pq scalar form} for $\gls{sym-q-dof}=1,2,\dots, \gls{sym-Q-dof}$ and $\gls{sym-p-dof}=1,2,\dots, \gls{sym-Q-dof}$, we can express the added mass matrix $\gls{sym-mathbf-A-h}(\gls{sym-omega}) \in \gls{sym-mathbb-R}^{\gls{sym-Q-dof} \times \gls{sym-Q-dof}}$ and radiation damping matrix $\gls{sym-mathbf-B-h}(\gls{sym-omega}) \in \gls{sym-mathbb-R}^{\gls{sym-Q-dof} \times \gls{sym-Q-dof}}$ as
@@ -1264,7 +1280,7 @@ Note that the geometry is simplified in the \gls{acr-meem} and Capytaine models 
 In reality, the CorPower \gls{acr-wec} geometry also consists of a slanted section. 
 This will be accounted for later in Sec.~\ref{jfm:sec:slant}. 
 The geometry settings of this comparison were set as follows: 
-\gls{sym-a-1}=1.25 m, \gls{sym-a-2}=4.2 m, \gls{sym-d-1}=14.45 m, \gls{sym-d-2}=2.05 m, and \gls{sym-h}=50 m.
+\gls{sym-a-1} = 1.25 m, \gls{sym-a-2} = 4.2 m, \gls{sym-d-1} = 14.45 m, \gls{sym-d-2} = 2.05 m, and \gls{sym-h} = 50 m.
 The series in each region was truncated to 150 for \gls{acr-meem} ($\gls{sym-N-i-1}=\gls{sym-N-i-2}=\gls{sym-N-e}=150$) and 1060 panels were used in Capytaine. 
 The hydrodynamic coefficients from \gls{acr-meem} and Capytaine are on average within 1\% of one another. 
 Small discrepancies can be attributed to Capytaine needing more panels to be completely converged, a consequence of Capytaine's slow convergence with the number of panels. 
@@ -1379,14 +1395,17 @@ Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/figures?
 \hline
 $\gls{sym-alpha-A-i-m-1}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-param} + \gls{sym-c-2}) + \gls{sym-c-3}$
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1}, & \gls{sym-p-param} < 1\\
     \gls{sym-c-2}, & \gls{sym-p-param} \geq 1
-\end{cases}$ & N/A\\
+\end{cases}$
+& N/A\\
 \hline
 $\gls{sym-beta-A-i-m-1}$
 & $\gls{sym-c-1}\cdot \gls{sym-p-param}$
-& $\begin{cases}
+&
+$\begin{cases}
     \frac{\gls{sym-c-1}}{1 + e^{-\gls{sym-c-2}(\gls{sym-p-param}-1)}} + \gls{sym-c-3}, & \gls{sym-p-param} < 1\\
     \gls{sym-c-4}, & \gls{sym-p-param} \geq 1
 \end{cases}$
@@ -1394,25 +1413,31 @@ $\gls{sym-beta-A-i-m-1}$
 \hline
 $\gls{sym-alpha-A-i-2-leq-m-M}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-param} + \gls{sym-c-2}) + \gls{sym-c-3}$
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1}, &\gls{sym-p-param} < 1\\
     \gls{sym-c-2}, &\gls{sym-p-param} \geq 1
 \end{cases}$
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1}, &\gls{sym-p-param} < 1\\
     \gls{sym-c-2}, &\gls{sym-p-param} \geq 1
-\end{cases}$ \\
+\end{cases}$
+\\
 \hline
 $\gls{sym-beta-A-i-2-leq-m-M}$\
 & $\gls{sym-c-1}\cdot \gls{sym-p-param}$
-& $\begin{cases}
+&
+$\begin{cases}
     \frac{\gls{sym-c-1}}{1 + e^{-\gls{sym-c-2}(\gls{sym-p-param}-1)}} + \gls{sym-c-3}, & \gls{sym-p-param} < 1\\
     \gls{sym-c-4}, & \gls{sym-p-param} \geq 1
 \end{cases}$
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1}, &\gls{sym-p-param} < 1\\
     \gls{sym-c-2}, &\gls{sym-p-param} \geq 1
-\end{cases}$\\
+\end{cases}$
+\\
 \hline
 \end{tabular}\\
 \begin{tabular}{|c|c|c|c|c|c|}\hline
@@ -1425,7 +1450,8 @@ $\gls{sym-beta-A-i-2-leq-m-M}$\
 $\gls{sym-alpha-A-i-M}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-param} + \gls{sym-c-2}) + \gls{sym-c-3}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-param} + \gls{sym-c-2} - 1) + \gls{sym-c-3}$
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1}, & \gls{sym-p-param} < 1\\
     \gls{sym-c-2}, & \gls{sym-p-param} \geq 1
 \end{cases}$
@@ -1435,7 +1461,8 @@ $\gls{sym-alpha-A-i-M}$
 $\gls{sym-beta-A-i-M}$
 & $\gls{sym-c-1}\cdot \gls{sym-p-param}$
 & $\gls{sym-c-1}\ln(\gls{sym-p-param} + \gls{sym-c-2} - 1) + \gls{sym-c-3}$
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1}, & \gls{sym-p-param} < 1\\
     \gls{sym-c-2}, & \gls{sym-p-param} \geq 1
 \end{cases}$
@@ -1454,13 +1481,15 @@ $\gls{sym-beta-B-i-M}$\
 & $\gls{sym-c-1}e^{-\gls{sym-c-2}\gls{sym-p-param}}$
 & Independent
 & Independent
-& $\begin{cases}
+&
+$\begin{cases}
     \gls{sym-c-1} \frac{\gls{sym-p-param}}{\sqrt 5}, & \gls{sym-p-param} < 5\\
     \gls{sym-c-1} \sqrt{\gls{sym-p-param}}, & \gls{sym-p-param} \geq 5
-\end{cases}$\\
+\end{cases}$
+\\
 \hline
 \end{tabular}
-    \caption{Dependency trends on individual dimensionless parameter identified/used for fitting error predictions in body regions, based on the procedure in Fig.~\ref{jfm:fig:choosing-fitting-functions}. 
+    \caption{Dependence of convergence parameters \gls{sym-alpha-convergence} and \gls{sym-beta-convergence} on individual dimensionless parameters of the problem geometry \gls{sym-p-param}. These trends are identified and used to predict error in body regions using the procedure in Fig.~\ref{jfm:fig:choosing-fitting-functions}. 
     The constants $\gls{sym-c-i} \geq 0$ in each box are placeholders and not intended have the same value between boxes. 
     Damping nearly always converges faster than added mass in the interior regions ($\gls{sym-m-region}<\gls{sym-M-regions}$), so the associated fit parameters ($\gls{sym-alpha-B-i-m}$, $\gls{sym-beta-B-i-m}$) were not \analysed{}. 
     The choice of the piecewise form of $\gls{sym-beta-B-i-M}(\gls{sym-lambda-0-e}\gls{sym-h})$ is out of practicality for fitting: 
@@ -1482,7 +1511,7 @@ In the exterior region, the analogous relationship between the two major charact
 Convergence slows as $\gls{sym-lambda-0-e}\gls{sym-h}$ increases, particularly in the case of damping.
 This trend is consistent with Sec.~\ref{jfm:sec:low-freq}, which shows that only one term per region (exterior or otherwise) is needed when $\gls{sym-lambda-0-e}$ is near zero.
 
-In the body regions, another notable local parameter is the ratio of a region's \neighbour{}s' fluid heights to that of its own.
+In the body regions, another notable local parameter is the ratio of a region's \neighbour{}'s fluid height to that of its own.
 We observed that convergence is significantly faster for region $\gls{sym-i-m}$ when $\frac{\gls{sym-h}-\gls{sym-d-m-1-2}}{\gls{sym-h}-\gls{sym-d-m}} < 1$ than when it's greater than $1$.
 The convergence speed changes quickly (almost step-like) near $1$.
 The trend is the same for $\frac{\gls{sym-h}-\gls{sym-d-m-1}}{\gls{sym-h}-\gls{sym-d-m}}$.
@@ -1683,7 +1712,7 @@ In Sec.~\ref{jfm:sec:compute-time} we explore the computation costs of \gls{acr-
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figs/MEEM-CPT-Slant-Freq.pdf}
-    \caption{Left: Computed hydrodynamic coefficients for the CorPower-like \glsxtrshort{acr-wec} geometry with a slanted region (the slant intersects the vertical at $d=7.13$).
+    \caption{Left: Computed hydrodynamic coefficients for the CorPower-like \glsxtrshort{acr-wec} geometry with a slanted region (the slant intersects the vertical at $\gls{sym-z}=-7.13$). % this is not d_2=7.13 because we're using discretization scheme b, so d_2 is a little less
 \glsxtrshort{acr-meem} approximates the slanted region using 30 subdivisions.
 Right: Geometry from left plots at $\gls{sym-omega} = 1$.
 In both cases, \glsxtrshort{acr-meem} uses $\gls{sym-N-i-m} = \gls{sym-N-e} = 400$ and Capytaine has $5940$ panels.

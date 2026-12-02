@@ -271,7 +271,7 @@ pipeline:
       outputs:
         - pubs/JFM/FLMguide.pdf
       diffs:
-        - main
+        - jfm-for-diff
       diff_filter:
         kind: python-script
         script_path: pubs/JFM/glossary-diff-filter.py
