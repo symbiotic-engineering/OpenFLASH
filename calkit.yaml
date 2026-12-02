@@ -272,7 +272,7 @@ pipeline:
         - jfm-for-diff
       diff_filter:
         kind: python-script
-        script_path: pubs/JFM/glossary-diff-filter.py
+        script_path: pubs/JFM/diff/glossary-diff-filter.py
 
     build-joss-paper:
       kind: command
