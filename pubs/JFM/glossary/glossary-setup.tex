@@ -314,6 +314,17 @@
 }
 \makeatother
 
+% patch to fix quoting of makeindex command from glossaries automake when auxdir is used
+  \makeatletter
+  \ExplSyntaxOn
+  \cs_set:Npn \@gls@run@output@file #1
+    {
+      \glsquote
+        { \l_glossaries_output_dir_tl / #1 }
+    }
+  \ExplSyntaxOff
+  \makeatother
+
 \input{glossary/glossary-acronyms.tex}
 \makeglossaries
 \input{glossary/glossary-symbols-shared.tex}
