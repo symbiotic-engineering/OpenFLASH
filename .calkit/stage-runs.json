@@ -17,6 +17,23 @@
       "memory_gb": 31.2
     }
   },
+  "build-jfm-paper-diff-jfm-for-diff": {
+    "start_time": "2026-12-02T17:35:58.447000",
+    "end_time": "2026-12-02T17:36:31.442000",
+    "git_rev": "975459f82faf023c4eed05e57d058faf4d7d0376",
+    "git_dirty": true,
+    "dvc_lock_hash": "sha256:112d2707fddf18584fde5af863ac65b5ce72918126bef02a94a35a3794bda25b",
+    "calkit_version": "0.54.1",
+    "system": {
+      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "os": "Linux",
+      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "processor": "",
+      "cpu_count": 20,
+      "memory_gb": 31.2
+    }
+  },
   "build-jfm-paper-diff-main": {
     "start_time": "2026-12-02T03:56:10.795000",
     "end_time": "2026-12-02T03:56:57.330000",
