@@ -880,12 +880,13 @@ stages:
       size: 9401539
   build-jfm-paper-diff-main:
     cmd: calkit latex diff -e tex --no-check --from main --revision-key 
-      71fb61869edb --latexmk-arg -interaction=nonstopmode --filter-script 
-      pubs/JFM/glossary-diff-filter.py --input pubs/JFM/figs/ --input 
-      pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst 
-      --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib 
-      --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex 
-      --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
+      71fb61869edb --latexmk-arg -interaction=nonstopmode --keep-tex 
+      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input 
+      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib 
+      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
+      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib 
+      --input pubs/JFM/jfm-appendix.tex --input 
+      pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
       pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
       pubs/JFM/glossary/glossary-setup.tex --output-dir .calkit/latex-diffs/main
@@ -898,37 +899,37 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: 554656af088689e08f8f6cdc43e14927
-      size: 182648
+      md5: b7bd14bae91c43df0af61f3fafef3aca
+      size: 183078
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
-      md5: 3c186eafc5523bfaca542e040d306b68
-      size: 77883
+      md5: b95adadadc586a00376dad00f1c78193
+      size: 77890
     - path: pubs/JFM/becca-zotero-refs.bib
       hash: md5
       md5: ca032cb4dff2bd7bdd1e3b00011f132c
       size: 3942
+    - path: pubs/JFM/diff/glossary-diff-filter.py
+      hash: md5
+      md5: 7adebf38f47eb8245b92ba74fe26fc41
+      size: 30113
     - path: pubs/JFM/figs/
       hash: md5
-      md5: 31775802732a519287cba80e73d2f99f.dir
-      size: 1394262
+      md5: fca3bb33928eb9d0690dd425c74f64fc.dir
+      size: 1394305
       nfiles: 30
-    - path: pubs/JFM/glossary-diff-filter.py
-      hash: md5
-      md5: 2283c43429246c6e9e62bf034cb5f98f
-      size: 26473
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
-      md5: c9fd84e9fb58e776e522da65209702d4
-      size: 11391
+      md5: 01fb73996e9c2a528e3d25574a8774cf
+      size: 13603
     - path: pubs/JFM/glossary/glossary-setup.tex
       hash: md5
-      md5: 7e3d37c2a6c5583bef0e52489d64e253
-      size: 9839
+      md5: 8e5f5e2644d50e40e3bc323364cc7dd5
+      size: 10105
     - path: pubs/JFM/glossary/glossary-symbols-jfm.tex
       hash: md5
-      md5: d30799150dc010cbfebf8e77b3dda9ef
-      size: 48983
+      md5: 0d1536999ff32a4bb903d70cd397c312
+      size: 48903
     - path: pubs/JFM/glossary/glossary-symbols-shared.tex
       hash: md5
       md5: 66144e262ae4c019c93519f6da68b4b7
@@ -956,8 +957,8 @@ stages:
     outs:
     - path: .calkit/latex-diffs/main/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: c3bfce8305ff067aa664b31c2ea8d4e5
-      size: 2012583
+      md5: 9724c28fa96af209c8580ce4a7d6dd62
+      size: 2096318
   build-jfm-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir pubs/JFM/tex-aux 
       --latexmk-arg -interaction=nonstopmode pubs/JFM/FLMguide.tex
@@ -1027,12 +1028,13 @@ stages:
       size: 1269437
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key 
-      c8bc20875477 --latexmk-arg -interaction=nonstopmode --filter-script 
-      pubs/JFM/diff/glossary-diff-filter.py --input pubs/JFM/figs/ --input 
-      pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst 
-      --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib 
-      --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex 
-      --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
+      c8bc20875477 --latexmk-arg -interaction=nonstopmode --keep-tex 
+      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input 
+      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib 
+      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
+      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib 
+      --input pubs/JFM/jfm-appendix.tex --input 
+      pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
       pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
       pubs/JFM/glossary/glossary-setup.tex --output-dir 
@@ -1103,5 +1105,5 @@ stages:
     outs:
     - path: .calkit/latex-diffs/jfm-for-diff/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 9df5ccb9f0c396a0c6bb21157e7cc20d
-      size: 2098302
+      md5: 5dff889b5473b14a32b8d4dbf0352659
+      size: 2096094

@@ -18,11 +18,11 @@
     }
   },
   "build-jfm-paper-diff-jfm-for-diff": {
-    "start_time": "2026-12-02T22:36:26.142000",
-    "end_time": "2026-12-02T22:37:56.583000",
-    "git_rev": "637e6683f99464ca18a17f84e9b82204574a198b",
+    "start_time": "2026-12-02T22:45:57.644000",
+    "end_time": "2026-12-02T22:47:26.221000",
+    "git_rev": "71de6afbadceed1cf625903517f1bce35817ef69",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:4bef7a92fd53e75a972998cdc731994f334d4e5b772fa91199eb9d82388e5343",
+    "dvc_lock_hash": "sha256:ba661c30f8374f99fc4fbbff254e0d2601c5c77184e24691e1a4fecb0ef162fd",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
@@ -35,11 +35,11 @@
     }
   },
   "build-jfm-paper-diff-main": {
-    "start_time": "2026-12-02T03:56:10.795000",
-    "end_time": "2026-12-02T03:56:57.330000",
-    "git_rev": "939fd3172214a5a8c32cae57febefd8d10dd683a",
+    "start_time": "2026-12-02T22:48:56.527000",
+    "end_time": "2026-12-02T22:50:24.705000",
+    "git_rev": "71de6afbadceed1cf625903517f1bce35817ef69",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:2b19d5e6fafcbf22c79cd7251d1ce2a2149481bef5bacf71c896477911dca3fc",
+    "dvc_lock_hash": "sha256:14d32a45909a819e811d8beb8d4c4732e6c835d61fb066587b6f5f6ee11ebcb5",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
