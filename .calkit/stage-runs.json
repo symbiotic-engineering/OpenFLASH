@@ -1,11 +1,11 @@
 {
   "build-jfm-paper": {
-    "start_time": "2026-12-02T23:49:50.639000",
-    "end_time": "2026-12-02T23:50:11.750000",
+    "start_time": "2026-12-03T05:32:40.490000",
+    "end_time": "2026-12-03T05:33:12.158000",
     "environment": "tex",
-    "git_rev": "d32cb7a9489e23849c9c24818f0e56cd91d7315e",
+    "git_rev": "b8694694ce2644a07dcbc89426c28029c09ced3d",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:fd598e6e672532ec6de810ad0414f845521db9ca068e4e4973e5618016261920",
+    "dvc_lock_hash": "sha256:1299c801d9e07fd3bd324dd11bbadd63845d7ca342f6138e9e772fb2359f1c9d",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
@@ -35,11 +35,11 @@
     }
   },
   "build-jfm-paper-diff-main": {
-    "start_time": "2026-12-02T23:50:11.750000",
-    "end_time": "2026-12-02T23:51:35.398000",
-    "git_rev": "d32cb7a9489e23849c9c24818f0e56cd91d7315e",
+    "start_time": "2026-12-03T05:33:12.158000",
+    "end_time": "2026-12-03T05:35:23.794000",
+    "git_rev": "b8694694ce2644a07dcbc89426c28029c09ced3d",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:f38adfab3c4cfd9696f03e537296935cf394eb725e705610da1cc3d3b4252a5c",
+    "dvc_lock_hash": "sha256:e02a3d0660079e7379fe081d691179f5fc62643092309a3adde9154de23a74e7",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
@@ -179,12 +179,12 @@
     }
   },
   "timing-data": {
-    "start_time": "2026-12-02T23:55:15.231000",
-    "end_time": "2026-12-02T23:55:47.071000",
+    "start_time": "2026-12-03T05:20:15.998000",
+    "end_time": "2026-12-03T05:20:43.373000",
     "environment": "openflash-on-branch",
-    "git_rev": "d32cb7a9489e23849c9c24818f0e56cd91d7315e",
-    "git_dirty": true,
-    "dvc_lock_hash": "sha256:08cb6792853d0718701c745a93f93e3e98464c231c8591fcbfed01ebb7ee38ed",
+    "git_rev": "b8694694ce2644a07dcbc89426c28029c09ced3d",
+    "git_dirty": false,
+    "dvc_lock_hash": "sha256:ba2a705e662e4eda12e25a6d52f5f4e92c64546b12515c6a059f20dd438612a6",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
@@ -197,12 +197,12 @@
     }
   },
   "timing-figs": {
-    "start_time": "2026-12-02T23:55:47.071000",
-    "end_time": "2026-12-02T23:56:08.712000",
+    "start_time": "2026-12-03T05:32:06.520000",
+    "end_time": "2026-12-03T05:32:40.327000",
     "environment": "openflash-on-branch-tex",
-    "git_rev": "d32cb7a9489e23849c9c24818f0e56cd91d7315e",
+    "git_rev": "b8694694ce2644a07dcbc89426c28029c09ced3d",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:6824075025c3ae94cadd6e9425cc596319d10509f08891ee3c5494fdfb1c5fe9",
+    "dvc_lock_hash": "sha256:1fb6bf36e294e68e665943dbb2ba1bb1f7fb2218510fd6a6d6d57538adb7d9e6",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",

@@ -391,7 +391,7 @@ stages:
       size: 22301
     - path: analysis/data/timing.pkl
       hash: md5
-      md5: 3fef5ebe0237558b05c03a6e30238e6e
+      md5: a3224e77fa74e2b6e276c2a11f65b6e2
       size: 4034
     - path: analysis/sea-lab-utils
       hash: md5
@@ -406,24 +406,24 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/timing_plots.ipynb
       hash: md5
-      md5: de4ea2f01940a8a0a31a63474dfcb126
-      size: 459882
+      md5: dd8580e4a1e3dbf54e216687ddbc0683
+      size: 471675
     - path: .calkit/notebooks/html/analysis/timing_plots.html
       hash: md5
-      md5: 8c7cfd08620ba297914e402c7970702c
-      size: 807397
+      md5: 34ee15169c94d1afe42706c51ae62bd7
+      size: 819188
     - path: pubs/JFM/figs/MEEM-CPT-Speed-Comparison.pdf
       hash: md5
-      md5: 6c61be7aa6441d1862cf4e3b2a92dbbe
-      size: 46929
+      md5: 27b5d031278018e1a7ef41d22683bb6a
+      size: 46943
     - path: pubs/JFM/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
       hash: md5
-      md5: 85dd42032becb162232b639f4b890f6d
-      size: 41755
+      md5: 0ed0fc200547db95bed091096fd5f18e
+      size: 41725
     - path: pubs/JFM/figs/MEEM-Comp-Distribution.pdf
       hash: md5
-      md5: 6e2959ea14a4ee4024d38e4b1894ee94
-      size: 74821
+      md5: 4095d3e7df345e1c177d6a636c2f872b
+      size: 74854
   sparsity-figs:
     cmd: calkit nb execute --environment openflash-on-main-tex --no-check --to 
       html "analysis/sparsity_plots.ipynb"
@@ -551,15 +551,15 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/timing_data_generation.ipynb
       hash: md5
-      md5: 2867f6fcd7954f503da42342b7014704
-      size: 35684
+      md5: 4671efc0a9d1ad3aaeb34b75cec2937f
+      size: 35774
     - path: .calkit/notebooks/html/analysis/timing_data_generation.html
       hash: md5
-      md5: 302aa53b34dd1c9a9666df604bf0cca0
-      size: 392436
+      md5: 435e77c41ffe85b1745e185af2b44faa
+      size: 392644
     - path: analysis/data/timing.pkl
       hash: md5
-      md5: 3fef5ebe0237558b05c03a6e30238e6e
+      md5: a3224e77fa74e2b6e276c2a11f65b6e2
       size: 4034
   build-joss-paper:
     cmd: calkit xenv -n joss-docker --no-check -- -o pdf pubs/joss/paper.md
@@ -915,8 +915,8 @@ stages:
       size: 30113
     - path: pubs/JFM/figs/
       hash: md5
-      md5: 3f8c393c972d76cfa803f1635ce65332.dir
-      size: 1393677
+      md5: 0ac3142bc122601ad2c71c2002b2952e.dir
+      size: 1393702
       nfiles: 30
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
@@ -957,8 +957,8 @@ stages:
     outs:
     - path: .calkit/latex-diffs/main/pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: a79db7a5009198901cb34076ff00417b
-      size: 2095791
+      md5: 218a1de0c6f491efd68a665adc19f6ba
+      size: 2096066
   build-jfm-paper:
     cmd: calkit latex build -e tex --no-check --aux-dir pubs/JFM/tex-aux 
       --latexmk-arg -interaction=nonstopmode pubs/JFM/FLMguide.tex
@@ -982,8 +982,8 @@ stages:
       size: 3942
     - path: pubs/JFM/figs/
       hash: md5
-      md5: 3f8c393c972d76cfa803f1635ce65332.dir
-      size: 1393677
+      md5: 0ac3142bc122601ad2c71c2002b2952e.dir
+      size: 1393702
       nfiles: 30
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
@@ -1024,8 +1024,8 @@ stages:
     outs:
     - path: pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 155c76bcf9436e855c9a88eb16b36a20
-      size: 1268952
+      md5: 275321e129d196c46f14807901dc18ba
+      size: 1269223
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key 
       c8bc20875477 --latexmk-arg -interaction=nonstopmode --keep-tex 
