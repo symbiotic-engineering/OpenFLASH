@@ -115,7 +115,6 @@ pipeline:
         - package/src/
       outputs:
         - analysis/data/timing.pkl
-      frozen: true
 
     timing-figs:
       kind: jupyter-notebook
@@ -270,7 +269,8 @@ pipeline:
       outputs:
         - pubs/JFM/FLMguide.pdf
       diffs:
-        - jfm-for-diff
+        - main
+      keep_diff_tex: true
       diff_filter:
         kind: python-script
         script_path: pubs/JFM/diff/glossary-diff-filter.py

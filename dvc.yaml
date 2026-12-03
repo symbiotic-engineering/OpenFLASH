@@ -89,7 +89,6 @@ stages:
           cache: true
       - .calkit/notebooks/html/analysis/timing_data_generation.html:
           cache: true
-    frozen: true
     desc: Automatically generated from the 'timing-data' stage in calkit.yaml.
       Changes made here will be overwritten.
   timing-figs:
@@ -275,18 +274,19 @@ stages:
       - pubs/JFM/FLMguide.pdf
     desc: Automatically generated from the 'build-jfm-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
-  build-jfm-paper-diff-jfm-for-diff:
-    cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key
-      c8bc20875477 --latexmk-arg -interaction=nonstopmode --filter-script
-      pubs/JFM/diff/glossary-diff-filter.py --input pubs/JFM/figs/ --input
-      pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input pubs/JFM/jfm.bst
-      --input pubs/JFM/lineno-FLM.sty --input pubs/JFM/zotero-meem-refs.bib
-      --input pubs/JFM/becca-zotero-refs.bib --input pubs/JFM/jfm-appendix.tex
-      --input pubs/JFM/glossary/glossary-symbols-jfm.tex --input
+  build-jfm-paper-diff-main:
+    cmd: calkit latex diff -e tex --no-check --from main --revision-key
+      71fb61869edb --latexmk-arg -interaction=nonstopmode --keep-tex
+      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input
+      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib
+      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input
+      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib
+      --input pubs/JFM/jfm-appendix.tex --input
+      pubs/JFM/glossary/glossary-symbols-jfm.tex --input
       pubs/JFM/glossary/glossary-symbols-shared.tex --input
       pubs/JFM/glossary/glossary-acronyms.tex --input
-      pubs/JFM/glossary/glossary-setup.tex --output-dir
-      .calkit/latex-diffs/jfm-for-diff pubs/JFM/FLMguide.tex
+      pubs/JFM/glossary/glossary-setup.tex --output-dir .calkit/latex-diffs/main
+      pubs/JFM/FLMguide.tex
     deps:
       - pubs/JFM/FLMguide.tex
       - pubs/JFM/figs/
@@ -304,7 +304,7 @@ stages:
       - .calkit/env-locks/tex
       - pubs/JFM/diff/glossary-diff-filter.py
     outs:
-      - .calkit/latex-diffs/jfm-for-diff/pubs/JFM/FLMguide.pdf
+      - .calkit/latex-diffs/main/pubs/JFM/FLMguide.pdf
     desc: Automatically generated from the 'build-jfm-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
   build-joss-paper:
