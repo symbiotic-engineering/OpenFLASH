@@ -215,3 +215,8 @@ html/
 .calkit/logs/
 .calkit/notebooks/executed/
 .calkit/notebooks/cleaned/
+
+# Generated debugging artifacts
+debug_plots/
+debug_results/
+debug_log.txt
