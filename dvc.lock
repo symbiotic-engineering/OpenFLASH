@@ -598,8 +598,8 @@ stages:
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/slant_data_generation.ipynb
       hash: md5
-      md5: 712d604a7cda016fe02c96c2371e7a5b
-      size: 23186
+      md5: 3719442fddda82f852df7bb929cb69f1
+      size: 24504
     - path: analysis/sea-lab-utils
       hash: md5
       md5: 3b6a1695933c1cbeadb167812effac26.dir
@@ -607,9 +607,9 @@ stages:
       nfiles: 20
     - path: dev/python/
       hash: md5
-      md5: 269bbf74c424a7854aabe371606aad53.dir
-      size: 491608237
-      nfiles: 305
+      md5: 83f7b57ff44c5d565e8aeb0bec25a02d.dir
+      size: 416090761
+      nfiles: 301
     - path: package/src
       hash: md5
       md5: 6f6a29739bb41a7bda1178c752161636.dir
@@ -631,8 +631,8 @@ stages:
       size: 1495536
     - path: analysis/data/slants.pkl
       hash: md5
-      md5: 2495180582d27e330f770df844d50e22
-      size: 5451
+      md5: effceb9ec92ff06b42f8e98555550e65
+      size: 6466
     - path: analysis/data/slope-slants.pkl
       hash: md5
       md5: c7dd68710311edcee9b4d5e52320b02c
