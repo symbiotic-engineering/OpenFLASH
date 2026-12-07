@@ -34,7 +34,11 @@ class SProblem(Problem):
   def get_angles(self):
     def arccot(x):
       if x == 0: return np.pi/2
-      else: return np.atan(1/x)
+      else:
+        if int(np.__version__[0]) >= 2:
+            return np.atan(1/x)
+        else:
+            return np.arctan(1/x)
     return [arccot(slope) for slope in self.slopes]
 
   def det_region(self, r):

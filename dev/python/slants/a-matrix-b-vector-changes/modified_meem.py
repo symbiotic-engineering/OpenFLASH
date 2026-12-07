@@ -1,9 +1,9 @@
 import sys
 from pathlib import Path
 
-HERE = Path.cwd().resolve()
-dir_path_str_1 = str((HERE / ".." ).resolve())
-dir_path_str_2 = str((HERE / ".." / "..").resolve())
+HERE = Path(__file__).parent.resolve() # a-matrix-b-vector-changes folder
+dir_path_str_1 = str((HERE / ".." ).resolve()) # slants folder
+dir_path_str_2 = str((HERE / ".." / "..").resolve()) # python folder
 for dir_path_str in [dir_path_str_1, dir_path_str_2]:
   if dir_path_str not in sys.path:
     sys.path.insert(0, dir_path_str)
@@ -41,7 +41,11 @@ class SProblem(Problem):
     def get_angles(self):
         def arccot(x):
             if x == 0: return np.pi/2
-            else: return np.atan(1/x)
+            else:
+                if int(np.__version__[0]) >= 2:
+                    return np.atan(1/x)
+                else:
+                    return np.arctan(1/x)
         return [arccot(slope) for slope in self.slopes]
 
     def det_region(self, r):

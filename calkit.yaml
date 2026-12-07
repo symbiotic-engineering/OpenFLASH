@@ -1,7 +1,7 @@
 title: OpenFLASH
 name: openflash
 owner: symbiotic-engineering
-description: Open Source Flexible Library for Analytical and 
+description: Open Source Flexible Library for Analytical and
   Semi-analytical Hydrodynamics
 git_repo_url: https://github.com/symbiotic-engineering/OpenFLASH
 
@@ -19,7 +19,7 @@ environments:
   openflash-on-branch:
     path: analysis/environment-branch.yml
     kind: conda
-    inputs: 
+    inputs:
       - package/src
       - pyproject.toml
   openflash-on-main:
@@ -59,7 +59,7 @@ pipeline:
         - analysis/sea-lab-utils
       outputs:
         - pubs/JFM/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
-    
+
     #################################### LOW FREQUENCY ####################################
     low-m0-figs:
       kind: jupyter-notebook
@@ -85,9 +85,8 @@ pipeline:
         - analysis/data/slants.pkl
         - analysis/data/slope-slants.pkl
         - analysis/data/potential-slants.pkl
-      frozen: true
-      executed_ipynb_storage: null
-      html_storage: null
+      executed_ipynb_storage:
+      html_storage:
 
     slant-figs:
       kind: jupyter-notebook
@@ -140,9 +139,8 @@ pipeline:
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-1.pkl
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-1.pkl
-      frozen: true
-      executed_ipynb_storage: null
-      html_storage: null
+      executed_ipynb_storage:
+      html_storage:
 
     convergence-data-deps-4:
       kind: jupyter-notebook
@@ -154,10 +152,9 @@ pipeline:
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-2.pkl
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-2.pkl
-      frozen: true
-      executed_ipynb_storage: null
-      html_storage: null
-    
+      executed_ipynb_storage:
+      html_storage:
+
     convergence-data-deps-5:
       kind: jupyter-notebook
       notebook_path: dev/python/convergence-study/i-region-convergence/middle-region/5_dependencies.ipynb
@@ -167,22 +164,21 @@ pipeline:
         - dev/python/multi_condensed.py
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-3.pkl
-      frozen: true
-      executed_ipynb_storage: null
-      html_storage: null
-    
+      executed_ipynb_storage:
+      html_storage:
+
     convergence-data-added-mass-indep-m0-h:
-        kind: jupyter-notebook
-        notebook_path: dev/python/convergence-study/i-region-convergence/middle-region/am_m0_h.ipynb
-        environment: openflash-on-branch
-        inputs:
-          - dev/python/convergence-study/helpers.py
-          - dev/python/multi_condensed.py
-        outputs:
-          - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-3.pkl
-        frozen: true
-        executed_ipynb_storage: null
-        html_storage: null
+      kind: jupyter-notebook
+      notebook_path: dev/python/convergence-study/i-region-convergence/middle-region/am_m0_h.ipynb
+      environment: openflash-on-branch
+      inputs:
+        - dev/python/convergence-study/helpers.py
+        - dev/python/multi_condensed.py
+      outputs:
+        - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-3.pkl
+      frozen: true
+      executed_ipynb_storage:
+      html_storage:
 
     convergence-data-envelope:
       kind: jupyter-notebook
@@ -194,8 +190,8 @@ pipeline:
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-4.pkl
       frozen: true
-      executed_ipynb_storage: null
-      html_storage: null
+      executed_ipynb_storage:
+      html_storage:
 
     convergence-data-prediction:
       kind: jupyter-notebook
@@ -209,8 +205,8 @@ pipeline:
         - dev/python/convergence-study/prediction/data/random-three-body-regions.pkl
         - dev/python/convergence-study/prediction/data/random-four-body-regions.pkl
       frozen: true
-      executed_ipynb_storage: null
-      html_storage: null
+      executed_ipynb_storage:
+      html_storage:
 
     convergence-figs:
       kind: jupyter-notebook
@@ -226,7 +222,7 @@ pipeline:
         - pubs/JFM/figs/alpha-beta-explanation.pdf
         - pubs/JFM/figs/alpha-beta-to-trend.pdf
         - pubs/JFM/figs/convergence-fit-assessment.pdf
-    
+
     #################################### SPARSITY ####################################
     sparsity-figs:
       kind: jupyter-notebook
@@ -288,7 +284,7 @@ pipeline:
 
 publications:
   - path: pubs/JFM/FLMguide.pdf
-    title: Numerics of the matched eigenfunction method for computing 
+    title: Numerics of the matched eigenfunction method for computing
       wave forces on concentric bodies
     description: Paper on MEEM numerics, submitted to Journal of Fluid Mechanics
     kind: journal-article

@@ -327,20 +327,20 @@ stages:
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: fefda3d8977b62b94012bc11827f3bf7
-      size: 44168
+      md5: d8cb78b2f7863e35a03d55ea1b1a14af
+      size: 44170
     - path: analysis/data/potential-slants.pkl
       hash: md5
-      md5: 31cd3c8c05c5951db5f91ef631c166a0
-      size: 1495603
+      md5: 86e9ad2bc5e12fff1bb63fcde0394a32
+      size: 1495536
     - path: analysis/data/slants.pkl
       hash: md5
-      md5: 085a3f3953c7423cd8a47d5ef6271453
-      size: 6715
+      md5: e53368f212da7c280a51572b5256b476
+      size: 5942
     - path: analysis/data/slope-slants.pkl
       hash: md5
-      md5: 3cb581a4d2a2774c678c1ab000b5bcdc
-      size: 6664
+      md5: c7dd68710311edcee9b4d5e52320b02c
+      size: 6663
     - path: analysis/sea-lab-utils
       hash: md5
       md5: 3b6a1695933c1cbeadb167812effac26.dir
@@ -354,28 +354,28 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: e10d1f874d3f127c386e3c9d8656b290
-      size: 541033
+      md5: c76e5808467b641de42fe6ac2d92aa14
+      size: 508082
     - path: .calkit/notebooks/html/analysis/slant_data_plots.html
       hash: md5
-      md5: 94d32a3de45d0a8c8dcc2e5be7f63efb
-      size: 960577
+      md5: e4e3e1aa81488aa0c637754b3066a5d4
+      size: 927355
     - path: pubs/JFM/figs/Along-Outline.pdf
       hash: md5
-      md5: d06e63af0f69da4f550bd5d7a41e613c
-      size: 50850
+      md5: 4e57e4d79fe55fb6d20c4544f35abf56
+      size: 50851
     - path: pubs/JFM/figs/Cross-Section-Potential-Slant.pdf
       hash: md5
-      md5: 7b4bfcee6f00a8991592500f86008d5d
-      size: 275577
+      md5: 19685b254bbe61c6e4a494b3e686bf3e
+      size: 274609
     - path: pubs/JFM/figs/MEEM-CPT-Slant-Freq.pdf
       hash: md5
-      md5: 9f26d5b8043c4d95fa2afcfc1b095d93
-      size: 49632
+      md5: c831276ecd31718373fc58ebe27508f0
+      size: 45819
     - path: pubs/JFM/figs/Vary-Slopes.pdf
       hash: md5
-      md5: 14749605d7be48528da0d2c531ed1948
-      size: 61958
+      md5: 80cc48abf8d470ed43603302d398500d
+      size: 61934
   timing-figs:
     cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/timing_plots.ipynb"
@@ -593,50 +593,50 @@ stages:
     deps:
     - path: .calkit/env-locks/openflash-on-branch
       hash: md5
-      md5: dea3d1b2cea67738d990be0b4c3e21eb.dir
-      size: 20574
-      nfiles: 2
+      md5: 944c7962e0c10842df5bf5e139d9be9c.dir
+      size: 11225
+      nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/slant_data_generation.ipynb
       hash: md5
-      md5: 7f8ae802ddd0cf5e5e4dc6db28a7eeb6
-      size: 23415
+      md5: 712d604a7cda016fe02c96c2371e7a5b
+      size: 23186
     - path: analysis/sea-lab-utils
       hash: md5
-      md5: 2f5861633eb175984c67f748edb3d79d.dir
-      size: 15530
+      md5: 3b6a1695933c1cbeadb167812effac26.dir
+      size: 14988
       nfiles: 20
     - path: dev/python/
       hash: md5
-      md5: 217483200718998b6554b27ce9b518d9.dir
-      size: 375930306
-      nfiles: 292
+      md5: 269bbf74c424a7854aabe371606aad53.dir
+      size: 491608237
+      nfiles: 305
     - path: package/src
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     - path: package/src/
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     - path: pyproject.toml
       hash: md5
-      md5: ab3c33fe9a53029dac3a1afd11e02097
-      size: 2115
+      md5: d16a5d26ff4491c126c978107eca0aae
+      size: 2283
     outs:
     - path: analysis/data/potential-slants.pkl
       hash: md5
-      md5: 31cd3c8c05c5951db5f91ef631c166a0
-      size: 1495603
+      md5: 86e9ad2bc5e12fff1bb63fcde0394a32
+      size: 1495536
     - path: analysis/data/slants.pkl
       hash: md5
-      md5: 085a3f3953c7423cd8a47d5ef6271453
-      size: 6715
+      md5: 2495180582d27e330f770df844d50e22
+      size: 5451
     - path: analysis/data/slope-slants.pkl
       hash: md5
-      md5: 3cb581a4d2a2774c678c1ab000b5bcdc
-      size: 6664
+      md5: c7dd68710311edcee9b4d5e52320b02c
+      size: 6663
   convergence-data-prediction:
     cmd: calkit nb execute --environment openflash-on-branch --no-check 
       "dev/python/convergence-study/prediction/all-random-generator.ipynb"

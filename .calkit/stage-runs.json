@@ -142,13 +142,31 @@
       "memory_gb": 31.2
     }
   },
-  "slant-figs": {
-    "start_time": "2026-12-02T21:26:58.624000",
-    "end_time": "2026-12-02T21:27:58.112000",
-    "environment": "openflash-on-branch-tex",
-    "git_rev": "c2ea3ea68ef22a4070c0367412e285f95bdbc12b",
+  "slant-data-manual": {
+    "start_time": "2026-12-03T22:18:21.026000",
+    "end_time": "2026-12-04T04:57:24.305000",
+    "environment": "openflash-on-branch",
+    "git_rev": "604ef925212d2209e7a4ba51411932e1337d3f4d",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:43325c519c768aee5750b29b0ab1aee95590118f838529da76165bd92dc8b2b2",
+    "dvc_lock_hash": "sha256:d4f95d04876654124d69e92f0357e76b38b1a50650bb7a4e666608c8dae8c3c5",
+    "calkit_version": "0.54.1",
+    "system": {
+      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "os": "Linux",
+      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "processor": "",
+      "cpu_count": 20,
+      "memory_gb": 31.2
+    }
+  },
+  "slant-figs": {
+    "start_time": "2026-12-04T19:22:26.020000",
+    "end_time": "2026-12-04T19:23:53.369000",
+    "environment": "openflash-on-branch-tex",
+    "git_rev": "c4eaf854b452c357e439f87fcc67402c920bc769",
+    "git_dirty": true,
+    "dvc_lock_hash": "sha256:a06f32729d92256828754c81dd50e3b79d2389577c94cf36981bb5e5f7376e8b",
     "calkit_version": "0.54.1",
     "system": {
       "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
