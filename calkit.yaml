@@ -87,6 +87,7 @@ pipeline:
         - analysis/data/potential-slants.pkl
       executed_ipynb_storage:
       html_storage:
+      frozen: true
 
     slant-figs:
       kind: jupyter-notebook
@@ -139,6 +140,7 @@ pipeline:
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-1.pkl
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-1.pkl
+      frozen: true
       executed_ipynb_storage:
       html_storage:
 
@@ -152,6 +154,7 @@ pipeline:
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-2.pkl
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-2.pkl
+      frozen: true
       executed_ipynb_storage:
       html_storage:
 
@@ -166,6 +169,7 @@ pipeline:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-3.pkl
       executed_ipynb_storage:
       html_storage:
+      frozen: true
 
     convergence-data-added-mass-indep-m0-h:
       kind: jupyter-notebook

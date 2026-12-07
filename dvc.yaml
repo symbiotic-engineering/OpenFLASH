@@ -48,6 +48,7 @@ stages:
       - analysis/data/slants.pkl
       - analysis/data/slope-slants.pkl
       - analysis/data/potential-slants.pkl
+    frozen: true
     desc: Automatically generated from the 'slant-data-manual' stage in
       calkit.yaml. Changes made here will be overwritten.
   slant-figs:
@@ -122,6 +123,7 @@ stages:
     outs:
       - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-1.pkl
       - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-1.pkl
+    frozen: true
     desc: Automatically generated from the 'convergence-data-deps-3' stage in
       calkit.yaml. Changes made here will be overwritten.
   convergence-data-deps-4:
@@ -137,6 +139,7 @@ stages:
     outs:
       - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-2.pkl
       - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-2.pkl
+    frozen: true
     desc: Automatically generated from the 'convergence-data-deps-4' stage in
       calkit.yaml. Changes made here will be overwritten.
   convergence-data-deps-5:
