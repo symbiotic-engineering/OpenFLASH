@@ -123,7 +123,6 @@ stages:
     outs:
       - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-1.pkl
       - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-1.pkl
-    frozen: true
     desc: Automatically generated from the 'convergence-data-deps-3' stage in
       calkit.yaml. Changes made here will be overwritten.
   convergence-data-deps-4:
@@ -276,7 +275,7 @@ stages:
       calkit.yaml. Changes made here will be overwritten.
   build-jfm-paper-diff-main:
     cmd: calkit latex diff -e tex --no-check --from main --revision-key
-      e3b0c44298fc --latexmk-arg -interaction=nonstopmode --keep-tex
+      71fb61869edb --latexmk-arg -interaction=nonstopmode --keep-tex
       --filter-script pubs/JFM/diff/glossary-diff-filter.py --input
       pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib
       --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input
