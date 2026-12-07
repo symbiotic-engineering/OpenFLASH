@@ -202,3 +202,8 @@ pubs/**/*.slo
 !.calkit/notebooks/html/
 !.calkit/notebooks/html/analysis/
 .calkit/notebooks/html/analysis/slant_data_generation.html
+
+# Generated debugging artifacts
+debug_plots/
+debug_results/
+debug_log.txt
