@@ -208,7 +208,7 @@ stages:
       md5: ad39553e20976529c6c86d8f05580d91
       size: 11811
   test-latex:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/test-latex.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
@@ -235,7 +235,7 @@ stages:
       md5: f558885a336a5d6fca72b80e07d9bf93
       size: 290613
   validate-w-capy:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/validation_with_capytaine_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
@@ -277,7 +277,7 @@ stages:
       md5: b65a29cbb3cc3ddb768443d3340d83f3
       size: 56467
   low-m0-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/low_m0_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
@@ -317,26 +317,26 @@ stages:
       md5: 3db4b7915fbee17be2d8491b9ad5563b
       size: 124157
   slant-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/slant_data_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 1c97a4edf4f9a4cea7555a9e7fa9b66b.dir
+      md5: adf6769d3a0bf6c162cc233dbe7675e4.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: d8cb78b2f7863e35a03d55ea1b1a14af
-      size: 44170
+      md5: fefda3d8977b62b94012bc11827f3bf7
+      size: 44168
     - path: analysis/data/potential-slants.pkl
       hash: md5
       md5: 86e9ad2bc5e12fff1bb63fcde0394a32
       size: 1495536
     - path: analysis/data/slants.pkl
       hash: md5
-      md5: e53368f212da7c280a51572b5256b476
-      size: 5942
+      md5: effceb9ec92ff06b42f8e98555550e65
+      size: 6466
     - path: analysis/data/slope-slants.pkl
       hash: md5
       md5: c7dd68710311edcee9b4d5e52320b02c
@@ -354,30 +354,30 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: c76e5808467b641de42fe6ac2d92aa14
-      size: 508082
+      md5: ebdeb15ab59a79b0e087d724c533d935
+      size: 546522
     - path: .calkit/notebooks/html/analysis/slant_data_plots.html
       hash: md5
-      md5: e4e3e1aa81488aa0c637754b3066a5d4
-      size: 927355
+      md5: 720ccdceeca9f441251ea446d533a782
+      size: 966069
     - path: pubs/JFM/figs/Along-Outline.pdf
       hash: md5
-      md5: 4e57e4d79fe55fb6d20c4544f35abf56
-      size: 50851
+      md5: 9c3d93176b3fd3a29f8d025c7012da02
+      size: 50849
     - path: pubs/JFM/figs/Cross-Section-Potential-Slant.pdf
       hash: md5
-      md5: 19685b254bbe61c6e4a494b3e686bf3e
-      size: 274609
+      md5: fe68785f331899ba13fdf07e41d3c551
+      size: 274608
     - path: pubs/JFM/figs/MEEM-CPT-Slant-Freq.pdf
       hash: md5
-      md5: c831276ecd31718373fc58ebe27508f0
-      size: 45819
+      md5: f2e15526be95e7b341bf8d41565ce6c1
+      size: 49641
     - path: pubs/JFM/figs/Vary-Slopes.pdf
       hash: md5
-      md5: 80cc48abf8d470ed43603302d398500d
+      md5: acf85d0f1eb2201340606ee9f64dfe91
       size: 61934
   timing-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/timing_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
@@ -459,7 +459,7 @@ stages:
       md5: 85ca6d26863a6e424f935fe3b6d06cd0
       size: 8751
   convergence-figs:
-    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to 
+    cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/convergence-results.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
@@ -518,8 +518,8 @@ stages:
       md5: 83eec1ff3518b7cb36eff244b12f13a9
       size: 66300
   timing-data:
-    cmd: calkit nb execute --environment openflash-on-branch --no-check --to html 
-      "analysis/timing_data_generation.ipynb"
+    cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
+      html "analysis/timing_data_generation.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch
       hash: md5
@@ -881,14 +881,15 @@ stages:
   build-jfm-paper-diff-main:
     cmd: calkit latex diff -e tex --no-check --from main --revision-key 
       71fb61869edb --latexmk-arg -interaction=nonstopmode --keep-tex 
-      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input pubs/JFM/figs/
-      --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input 
-      pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
-      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib --input
-      pubs/JFM/jfm-appendix.tex --input pubs/JFM/glossary/glossary-symbols-jfm.tex
-      --input pubs/JFM/glossary/glossary-symbols-shared.tex --input 
+      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input 
+      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib 
+      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
+      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib 
+      --input pubs/JFM/jfm-appendix.tex --input 
+      pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
+      pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
-      pubs/JFM/glossary/glossary-setup.tex --output-dir .calkit/latex-diffs/main 
+      pubs/JFM/glossary/glossary-setup.tex --output-dir .calkit/latex-diffs/main
       pubs/JFM/FLMguide.tex
     deps:
     - path: .calkit/env-locks/tex
@@ -1028,12 +1029,13 @@ stages:
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key 
       c8bc20875477 --latexmk-arg -interaction=nonstopmode --keep-tex 
-      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input pubs/JFM/figs/
-      --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib --input 
-      pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
-      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib --input
-      pubs/JFM/jfm-appendix.tex --input pubs/JFM/glossary/glossary-symbols-jfm.tex
-      --input pubs/JFM/glossary/glossary-symbols-shared.tex --input 
+      --filter-script pubs/JFM/diff/glossary-diff-filter.py --input 
+      pubs/JFM/figs/ --input pubs/JFM/JFM-FLM_Au.cls --input pubs/JFM/jfm.bib 
+      --input pubs/JFM/jfm.bst --input pubs/JFM/lineno-FLM.sty --input 
+      pubs/JFM/zotero-meem-refs.bib --input pubs/JFM/becca-zotero-refs.bib 
+      --input pubs/JFM/jfm-appendix.tex --input 
+      pubs/JFM/glossary/glossary-symbols-jfm.tex --input 
+      pubs/JFM/glossary/glossary-symbols-shared.tex --input 
       pubs/JFM/glossary/glossary-acronyms.tex --input 
       pubs/JFM/glossary/glossary-setup.tex --output-dir 
       .calkit/latex-diffs/jfm-for-diff pubs/JFM/FLMguide.tex
