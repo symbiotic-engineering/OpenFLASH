@@ -88,21 +88,21 @@
     }
   },
   "convergence-figs": {
-    "start_time": "2026-12-02T21:27:58.160000",
-    "end_time": "2026-12-02T21:29:15.614000",
+    "start_time": "2026-12-07T18:29:56.268000",
+    "end_time": "2026-12-07T18:30:27.759000",
     "environment": "openflash-on-branch-tex",
-    "git_rev": "c2ea3ea68ef22a4070c0367412e285f95bdbc12b",
+    "git_rev": "2cff279275c27894abe7135f0b2f76d2577b89c3",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:afc7460029f13f034a725d8eb2a8176acf94afc1c57b070fa9f99b5b4f3e1c8c",
-    "calkit_version": "0.54.1",
+    "dvc_lock_hash": "sha256:f73a78fec308982129869318ab51725a004ad418dd28903301e6c63d4346906a",
+    "calkit_version": "0.50.6.dev64+g4e5ebbd7",
     "system": {
-      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "machine_id": "88bf76acbc8c4b1db5b59f7a17812259",
       "os": "Linux",
-      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "os_version": "7.0.0-1020-azure",
       "machine": "x86_64",
       "processor": "",
-      "cpu_count": 20,
-      "memory_gb": 31.2
+      "cpu_count": 4,
+      "memory_gb": 15.6
     }
   },
   "graphical-abstract": {
@@ -125,21 +125,21 @@
     }
   },
   "low-m0-figs": {
-    "start_time": "2026-12-02T21:26:24.395000",
-    "end_time": "2026-12-02T21:26:58.578000",
+    "start_time": "2026-12-07T18:29:16.287000",
+    "end_time": "2026-12-07T18:29:38.653000",
     "environment": "openflash-on-branch-tex",
-    "git_rev": "c2ea3ea68ef22a4070c0367412e285f95bdbc12b",
+    "git_rev": "2cff279275c27894abe7135f0b2f76d2577b89c3",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:ba3a60eb4c4230d8c9d36f5a1bdf0bd7cb9d7a0a681335d57a350a0da9b13976",
-    "calkit_version": "0.54.1",
+    "dvc_lock_hash": "sha256:144d9a21791a74d9cd4f755ee6dc211d28b8eeb4caeced7a6f9490349bed3fde",
+    "calkit_version": "0.50.6.dev64+g4e5ebbd7",
     "system": {
-      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "machine_id": "88bf76acbc8c4b1db5b59f7a17812259",
       "os": "Linux",
-      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "os_version": "7.0.0-1020-azure",
       "machine": "x86_64",
       "processor": "",
-      "cpu_count": 20,
-      "memory_gb": 31.2
+      "cpu_count": 4,
+      "memory_gb": 15.6
     }
   },
   "slant-data-manual": {
@@ -215,39 +215,39 @@
     }
   },
   "timing-figs": {
-    "start_time": "2026-12-03T05:56:36.403000",
-    "end_time": "2026-12-03T05:57:06.618000",
+    "start_time": "2026-12-07T18:29:38.671000",
+    "end_time": "2026-12-07T18:29:56.268000",
     "environment": "openflash-on-branch-tex",
-    "git_rev": "a34efac23119fc3674cde18520b7c8c9d250bc29",
+    "git_rev": "2cff279275c27894abe7135f0b2f76d2577b89c3",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:1fb08912dbc2eb12098165dc65fe7c4169f0eae920a7b10ffad10e725c7821e3",
-    "calkit_version": "0.54.1",
+    "dvc_lock_hash": "sha256:a1bc534322cc1334ac434c99aa7497368e2d43b5ac648616e348faffb6b9ac5b",
+    "calkit_version": "0.50.6.dev64+g4e5ebbd7",
     "system": {
-      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "machine_id": "88bf76acbc8c4b1db5b59f7a17812259",
       "os": "Linux",
-      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "os_version": "7.0.0-1020-azure",
       "machine": "x86_64",
       "processor": "",
-      "cpu_count": 20,
-      "memory_gb": 31.2
+      "cpu_count": 4,
+      "memory_gb": 15.6
     }
   },
   "validate-w-capy": {
-    "start_time": "2026-12-02T21:25:23.925000",
-    "end_time": "2026-12-02T21:26:02.108000",
+    "start_time": "2026-12-07T18:28:35.728000",
+    "end_time": "2026-12-07T18:29:16.287000",
     "environment": "openflash-on-branch-tex",
-    "git_rev": "c2ea3ea68ef22a4070c0367412e285f95bdbc12b",
+    "git_rev": "2cff279275c27894abe7135f0b2f76d2577b89c3",
     "git_dirty": true,
-    "dvc_lock_hash": "sha256:ab8abe4f0a034f7631d490c5fed8cf21335e48cfe3fbb0e06435216c7ed4f9c2",
-    "calkit_version": "0.54.1",
+    "dvc_lock_hash": "sha256:cc8c886390c7b2afad5563cecd622673abdf2a880127692d6cd5bc35fcbff7ec",
+    "calkit_version": "0.50.6.dev64+g4e5ebbd7",
     "system": {
-      "machine_id": "88e1f2357b8f477a9b0205b33b10ecdc",
+      "machine_id": "88bf76acbc8c4b1db5b59f7a17812259",
       "os": "Linux",
-      "os_version": "6.18.33.2-microsoft-standard-WSL2",
+      "os_version": "7.0.0-1020-azure",
       "machine": "x86_64",
       "processor": "",
-      "cpu_count": 20,
-      "memory_gb": 31.2
+      "cpu_count": 4,
+      "memory_gb": 15.6
     }
   }
 }

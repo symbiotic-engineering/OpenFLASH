@@ -240,7 +240,7 @@ stages:
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 1c97a4edf4f9a4cea7555a9e7fa9b66b.dir
+      md5: adf6769d3a0bf6c162cc233dbe7675e4.dir
       size: 1852
       nfiles: 1
     - path: 
@@ -266,23 +266,23 @@ stages:
     - path: 
         .calkit/notebooks/executed/analysis/validation_with_capytaine_plots.ipynb
       hash: md5
-      md5: b43c0b5bf2e9f8338b9a090d44f85723
-      size: 920212
+      md5: 003833789129c77b3e83d30da086ad4b
+      size: 920246
     - path: .calkit/notebooks/html/analysis/validation_with_capytaine_plots.html
       hash: md5
-      md5: 6380c8961f74eb73f5b18d398de418ea
-      size: 1244434
+      md5: c3874be484201eb01ea2beb546f108c4
+      size: 1244468
     - path: pubs/JFM/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
       hash: md5
-      md5: bce7495b971cb91ab9658c0e2f804274
-      size: 56461
+      md5: b65a29cbb3cc3ddb768443d3340d83f3
+      size: 56467
   low-m0-figs:
     cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/low_m0_plots.ipynb"
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 1c97a4edf4f9a4cea7555a9e7fa9b66b.dir
+      md5: adf6769d3a0bf6c162cc233dbe7675e4.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/low_m0_plots.ipynb
@@ -306,16 +306,16 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/low_m0_plots.ipynb
       hash: md5
-      md5: c9adbe44faee30ea0cd2106c85600a8e
-      size: 102895
+      md5: 0efcb5c64fdfd1f0c49d8c42c4a473b8
+      size: 102896
     - path: .calkit/notebooks/html/analysis/low_m0_plots.html
       hash: md5
-      md5: 835dbca8009a0ff1dbf96c6699c07d60
+      md5: d13ec0eb698f51465d0f6b0ddd482fb4
       size: 415740
     - path: pubs/JFM/figs/MEEM-Low-Freq.pdf
       hash: md5
-      md5: b1646e8aac0ff1580ef93454e5e3e050
-      size: 124158
+      md5: 3db4b7915fbee17be2d8491b9ad5563b
+      size: 124157
   slant-figs:
     cmd: calkit nb execute --environment openflash-on-branch-tex --no-check --to
       html "analysis/slant_data_plots.ipynb"
@@ -382,7 +382,7 @@ stages:
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 1c97a4edf4f9a4cea7555a9e7fa9b66b.dir
+      md5: adf6769d3a0bf6c162cc233dbe7675e4.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/timing_plots.ipynb
@@ -406,23 +406,23 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/timing_plots.ipynb
       hash: md5
-      md5: 11ed0ca28d1a58d4a34f87d4ab529aa4
-      size: 476765
+      md5: 379e3efae628fb0203c43c75dc329eab
+      size: 476749
     - path: .calkit/notebooks/html/analysis/timing_plots.html
       hash: md5
-      md5: 55359534925b348baa5d5a76c258ddf0
-      size: 824279
+      md5: db70170a49e3a7d4726f8a3928b35d26
+      size: 824263
     - path: pubs/JFM/figs/MEEM-CPT-Speed-Comparison.pdf
       hash: md5
-      md5: 3a149d92f61b8efa5203b56877280d8f
+      md5: e71c942f1f5253a094bad9a81f837567
       size: 46921
     - path: pubs/JFM/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
       hash: md5
-      md5: 56be05504a73e2d88d79bde5031d8301
-      size: 41726
+      md5: e3ba03ec7783c9863f19b73d208d2828
+      size: 41725
     - path: pubs/JFM/figs/MEEM-Comp-Distribution.pdf
       hash: md5
-      md5: e20674185e675e43511f23706db84145
+      md5: 3ca5eff53a0e0543027f88e9ca34deb2
       size: 74957
   sparsity-figs:
     cmd: calkit nb execute --environment openflash-on-main-tex --no-check --to 
@@ -464,7 +464,7 @@ stages:
     deps:
     - path: .calkit/env-locks/openflash-on-branch-tex
       hash: md5
-      md5: 1c97a4edf4f9a4cea7555a9e7fa9b66b.dir
+      md5: adf6769d3a0bf6c162cc233dbe7675e4.dir
       size: 1852
       nfiles: 1
     - path: .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
@@ -499,24 +499,24 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/convergence-results.ipynb
       hash: md5
-      md5: 530acc0ff6d6cdb1c450fe95b2985204
-      size: 309282
+      md5: f4425204e5d8b66817565e354814dc5a
+      size: 309293
     - path: .calkit/notebooks/html/analysis/convergence-results.html
       hash: md5
-      md5: 1ec84675a918b2995cb000fa2d068f55
-      size: 726900
+      md5: 03486c09af1335fc21b39412a7f3acc4
+      size: 726912
     - path: pubs/JFM/figs/alpha-beta-explanation.pdf
       hash: md5
-      md5: 38cd06ce55f1e918d4ab1b77d8179b12
-      size: 122046
+      md5: b551b557d8a7c31d852b39c08e7ac1f1
+      size: 122045
     - path: pubs/JFM/figs/alpha-beta-to-trend.pdf
       hash: md5
-      md5: c7cf14fd936d0b156884298b5ac5738b
-      size: 127605
+      md5: 8b800d294227185697a14b9d949cbdfb
+      size: 127619
     - path: pubs/JFM/figs/convergence-fit-assessment.pdf
       hash: md5
-      md5: 3a5cf2531f98681d896c55d53db6c834
-      size: 66298
+      md5: 83eec1ff3518b7cb36eff244b12f13a9
+      size: 66300
   timing-data:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/timing_data_generation.ipynb"
