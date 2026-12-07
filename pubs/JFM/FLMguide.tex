@@ -372,7 +372,7 @@ The corresponding functions for the velocity potential, eigenfunctions, and eige
 are summarized in Table~\ref{jfm:tab:MEEM-eigenfunctions}. 
 These solutions are chosen since they satisfy the boundary conditions (Eq.~\ref{jfm:eq:Laplace equation interior region}-\ref{jfm:eq:R-ODE}) for their corresponding region. 
 Note that, when \modelling{} a set of cylindrical rings heaving while all other rings are fixed, 
-$\gls{sym-phi-mathrm-p-i-m}$ will only be non-zero in the heaving regions. 
+$\gls{sym-phi-mathrm-p-i-m}$ is nonzero in only the heaving regions. 
 This is indicated by the separate cases of the particular potentials shown in Table~\ref{jfm:tab:MEEM-eigenfunctions}. 
 $\gls{sym-mathrm-I-0}$, $\gls{sym-mathrm-K-0}$, and $\gls{sym-mathrm-H-0-1}$
 are the zeroth-order modified Bessel function of the first kind, modified Bessel function of the second kind, and Hankel function of the first kind, respectively. 
@@ -448,7 +448,7 @@ as shown in Fig.~\ref{jfm:fig:Matching Diagram}.
     \caption{Side view of taller and shorter region.}
     \label{jfm:fig:Matching Diagram}
 \end{figure} 
-The two fluid regions will be defined as the taller $\gls{sym-mathrm-t}$ and shorter $\gls{sym-mathrm-s}$ fluid regions. 
+The two fluid regions are defined as the taller $\gls{sym-mathrm-t}$ and shorter $\gls{sym-mathrm-s}$ fluid regions. 
 When considering the vertical boundary dividing the two regions at $\gls{sym-r}=\gls{sym-a-generic-radius}$, 
 there are three different conditions to enforce: 
 1) the value of the velocity potentials at fluid-fluid boundaries are equal
@@ -483,7 +483,7 @@ $\gls{sym-mathbf-A} \in
 is a block bi-diagonal matrix composed of sub-matrices 
 $\gls{sym-mathbf-A-1},\gls{sym-mathbf-A-2},\dots, \gls{sym-mathbf-A-M}$ and zero matrices, 
 as shown in Table~\ref{jfm:tab:MEEM-A-matrix}. 
-The vector of unknowns has the form 
+The vector of unknown eigencoefficients has the form 
 $\gls{sym-vec-x}=[\gls{sym-vec-C-1-i-1}, \gls{sym-vec-C-1-i-2}, \gls{sym-vec-C-2-i-2},\dots, \gls{sym-vec-C-1-i-M}, \gls{sym-vec-C-2-i-M}, \gls{sym-vec-C-1-e}]^{\top} \in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$, 
 where $\vec{C}_{\chi}^{j} = [\gls{sym-C-chi-1-j}, \gls{sym-C-chi-2-j}, ..., \gls{sym-C-chi-N-j-1-j}]$.
 Index $\gls{sym-j}\in\{\gls{sym-i-1},\gls{sym-i-2},...,\gls{sym-i-M},e\}$ specifies the region and $\gls{sym-chi-1-2}\in\{1,2\}$ specifies the eigenfunction type. 
@@ -491,15 +491,16 @@ Column vector $\gls{sym-vec-b} \in \gls{sym-mathbb-R}^{\gls{sym-N-T}}$ consists 
 $\gls{sym-vec-b}=[\gls{sym-vec-b-1},\gls{sym-vec-b-2},\dots, \gls{sym-vec-b-M}]^{\top}$. 
 Each sub-matrix $\gls{sym-mathbf-A-m}$ and sub-vector $\gls{sym-vec-b-m}$ contains information about the matching of the potential and velocity at $\gls{sym-r}=\gls{sym-a-m}$. 
 
+The derivations in Appendix~\ref{jfm:appB} result in the following forms of the sub-matrix $\gls{sym-mathbf-A-m}$ and sub-vector $\gls{sym-vec-b-m}$.
 Depending on which fluid region is taller, there are two cases of $\gls{sym-mathbf-A-m}$: 
-1) when $\gls{sym-d-m}>\gls{sym-d-m-1}$, which is shown in Table~\ref{jfm:tab:MEEM-A_m-matrix-case-1},  and 
+1) when $\gls{sym-d-m}>\gls{sym-d-m-1}$, which is shown in Table~\ref{jfm:tab:MEEM-A_m-matrix-case-1}, and 
 2) when $\gls{sym-d-m}<\gls{sym-d-m-1}$, which is shown in Table~\ref{jfm:tab:MEEM-A_m-matrix-case-2}.
 The first case is more common, although the second case can occur for non-convex bodies.
 Corresponding right-hand-side vectors $\gls{sym-vec-b-m}$ are shown in 
 Table~\ref{jfm:tab:MEEM-b_m-vector-case-1} and~\ref{jfm:tab:MEEM-b_m-vector-case-2}, respectively. 
-The matrix $\gls{sym-boldsymbol-mathcal-Z-i-j}$ has size $\gls{sym-N-i} \times \gls{sym-N-j}$ 
+The matrix $\gls{sym-boldsymbol-mathcal-Z-i-j}$ has size $\gls{sym-N-i} \times \gls{sym-N-j}$
 and contains the integrals of the products of vertical eigenfunctions in regions \gls{sym-i} and \gls{sym-j}.
-Closed form expressions for $\gls{sym-boldsymbol-mathcal-Z-i-j}$ are shown in Appendix~\ref{jfm:appB}. 
+Closed form expressions for $\gls{sym-boldsymbol-mathcal-Z-i-j}$ are shown in Appendix~\ref{jfm:appB}.
 The vector
 $\gls{sym-vec-R-chi-j}(\gls{sym-r}) = [
     \gls{sym-R-chi0-j}(\gls{sym-r}),
@@ -516,12 +517,13 @@ since the only unknowns associated with $\gls{sym-phi-i1}$ are $\gls{sym-vec-C-1
 Similarly, when $\gls{sym-m-region}=\gls{sym-M-regions}$, all $\gls{sym-i-m-1}$ indices should be replaced with $e$, 
 $\gls{sym-d-m-1}$ should be set to zero, and the $\gls{sym-vec-C-2-i-m-1}$ column should be excluded from $\gls{sym-mathbf-A-M}$.
 Consequently,
-$\mathbf{A}_m \in
+$\gls{sym-mathbf-A-m} \in
 \gls{sym-mathbb-R}^{
                     (N^{i_m} + N^{i_{m+1}})
                     \times
                     (2N^{i_m} + 2N^{i_{m+1}})
-                    }$, 
+                    }$
+for $2 \leq \gls{sym-m-region} \leq \gls{sym-M-regions}-1$,
 while
 $\gls{sym-mathbf-A-1} \in
 \gls{sym-mathbb-R}^{
@@ -552,7 +554,7 @@ After constructing the $\gls{sym-mathbf-A}$ matrix and $\gls{sym-vec-b}$ vector
 that correspond to the problem's geometry and wave conditions, 
 numerically solving the $\gls{sym-mathbf-A} \gls{sym-vec-x}=\gls{sym-vec-b}$ 
 equation yields the unknown eigencoefficients $\gls{sym-vec-x}$.
-Substituting into the expressions of Table~\ref{jfm:tab:MEEM-eigenfunctions} 
+Substituting the eigencoefficients into the expressions of Table~\ref{jfm:tab:MEEM-eigenfunctions} 
 yields the velocity potential everywhere in the fluid.
 Potential can then be integrated to find the hydrodynamic forces.
 % \begin{landscape}
@@ -688,7 +690,7 @@ Potential can then be integrated to find the hydrodynamic forces.
         \\ \hline
     \end{tabular}
     \caption{\gls{acr-meem} $\gls{sym-mathbf-A-m}$ sub-matrix when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$). 
-    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+    Note that all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
     \label{jfm:tab:MEEM-A_m-matrix-case-1}
 \end{table}
 \end{landscape}
@@ -753,7 +755,7 @@ Potential can then be integrated to find the hydrodynamic forces.
         \\ \hline
     \end{tabular}
     \caption{\gls{acr-meem} $\gls{sym-mathbf-A-m}$ sub-matrix when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-t}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-s}$).
-Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+Note that all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
     \label{jfm:tab:MEEM-A_m-matrix-case-2}
 \end{table}
 \end{landscape}
@@ -789,7 +791,7 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
         \gls{sym-vec-Z-i-m-1}{} \mathrm{d}\gls{sym-z}$ \\ \hline
     \end{tabular}
     \caption{\glsfmttext{acr-meem} $\gls{sym-vec-b-m}$ vector when $\gls{sym-d-m}>\gls{sym-d-m-1}$ ($\gls{sym-i-m} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m-1} = \gls{sym-mathrm-t}$).
-Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+Note that all particular potentials and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
     \label{jfm:tab:MEEM-b_m-vector-case-1}
 \end{table}
 
@@ -832,7 +834,7 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
     \\ \hline
     \end{tabular}
     \caption{\glsxtrshort{acr-meem} $\gls{sym-vec-b-m}$ vector when $\gls{sym-d-m}<\gls{sym-d-m-1}$ ($\gls{sym-i-m-1} = \gls{sym-mathrm-s}$ and $\gls{sym-i-m} = \gls{sym-mathrm-t}$). 
-    Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
+    Note that all particular potentials and their derivatives are evaluated at $\gls{sym-r}=\gls{sym-a-m}$.}
     \label{jfm:tab:MEEM-b_m-vector-case-2}
 \end{table}
 
@@ -914,35 +916,40 @@ Note all radial eigenfunctions and their derivatives are evaluated at $\gls{sym-
 
 
 \subsection{Hydrodynamic and Hydrostatic Forces}\label{jfm:sec:Hydrodynamic Forces}
-In this section, we will characterize the radiation, excitation, and hydrostatic forces of a system with $\gls{sym-M-regions}$ interior regions and $\gls{sym-Q-dof}$ heave degrees of freedom.
-Also, while there are $\gls{sym-M-regions}$ interior regions, multiple regions may form a single body if the regions are rigidly fixed to one another.
-Thus, for a system with a total of $\gls{sym-M-regions}$ interior regions and $\gls{sym-Q-dof}$ heave degrees of freedom (\glspl{acr-dof}), $\gls{sym-Q-dof} \le \gls{sym-M-regions}$. 
+This section characterizes the radiation, excitation, and hydrostatic forces of a system with $\gls{sym-M-regions}$ interior regions and $\gls{sym-Q-dof}$ heave degrees of freedom.
+While there are $\gls{sym-M-regions}$ interior regions, multiple regions may form a single body if the regions are rigidly fixed to one another.
+Thus, for a system with a total of $\gls{sym-M-regions}$ interior regions and $\gls{sym-Q-dof}$ heave \glspl{acr-dof}, $\gls{sym-Q-dof} \le \gls{sym-M-regions}$. 
 
-Moving forward, $\gls{sym-mathbf-A} \gls{sym-vec-x-q} = \gls{sym-vec-b-q}$ will indicate the system of equations associated with the motion of only the $\gls{sym-q-dof}$th body (and \gls{acr-dof}) of the system, while all other bodies are fixed.
+Moving forward, $\gls{sym-mathbf-A} \gls{sym-vec-x-q} = \gls{sym-vec-b-q}$ indicates the system of equations associated with the motion of only the $\gls{sym-q-dof}$th body (and \gls{acr-dof}) of the system, with all other bodies fixed.
 Thus, $\gls{sym-vec-b-q}=[\gls{sym-vec-b-q-1},\gls{sym-vec-b-q-2},...,\gls{sym-vec-b-q-M}]^{\top}$. Note that the matrix $\gls{sym-mathbf-A}$ does not depend on which body is moving.
 Meanwhile, $\gls{sym-vec-b-q}$, and hence the solution $\gls{sym-vec-x-q}$, does.
-This is because $\gls{sym-vec-b-q}$ contains integrals of particular potentials, which are zero for stationary regions and non-zero for moving regions.
+This is because $\gls{sym-vec-b-q}$ contains integrals of particular potentials, which are zero for regions below a stationary body and nonzero for regions below a moving body.
 
-First, we will find the total radiation force $\gls{sym-vec-f-pq}(\gls{sym-t})$ on the $\gls{sym-p-dof}$th body due to the $\gls{sym-q-dof}$th \gls{acr-dof}. 
+The total radiation force $\gls{sym-vec-f-pq}(\gls{sym-t})$ on the $\gls{sym-p-dof}$th body due to the $\gls{sym-q-dof}$th \gls{acr-dof}
 % In the time domain, this is 
 % \begin{equation}
 %     \vec{f}_{pq}(t) = \iint_{S_p}P_q(t) \hat{n}_p dS = - \rho \iint_{S_p}\frac{\partial  \, {}^{q}\Phi(\mathbf{x},t)}{\partial t} \hat{n}_p dS
 % \end{equation}
 % where $S_p$ is the wetted surface of body $p$, $P_q(t)$ is the pressure in the fluid due to motion of the $q$th DOF, $\hat{n}_p$ is the unit vector normal to the wetted surface of body $p$ pointing outward from the fluid, $\rho$ is the density of the fluid, and $^{q}\Phi(\mathbf{x},t)$ is the potential due to motion of the $q$th DOF.
-This can be written in the frequency domain as 
+can be written in the frequency domain as 
 \begin{equation}\label{jfm:eq:freq domain vector of rad force}
     \gls{sym-vec-hat-f-pq}(\gls{sym-omega}) = \gls{sym-imag} \gls{sym-omega} \gls{sym-rho-w} \iint_{\gls{sym-S-p}} \, {}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) \, \gls{sym-hat-n-p} dS
 \end{equation}
-where $\gls{sym-rho-w}$ is the density of the fluid, $\gls{sym-S-p}$ is the wetted surface of body $\gls{sym-p-dof}$, $\gls{sym-hat-n-p}$ is the unit vector normal to the wetted surface of body $\gls{sym-p-dof}$ pointing outward from the fluid, $\gls{sym-vec-f-pq}(\gls{sym-t}) = \mathrm{Re} \{ \gls{sym-vec-hat-f-pq} e^{- \gls{sym-imag} \gls{sym-omega} \gls{sym-t}} \}$, and $^{\gls{sym-q-dof}}\gls{sym-Phi}(\gls{sym-mathbf-x-coords},\gls{sym-t}) = \mathrm{Re} \{ {}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) e^{- \gls{sym-imag} \gls{sym-omega} \gls{sym-t}} \}$.
+where $\gls{sym-rho-w}$ is the density of the fluid,
+$\gls{sym-S-p}$ is the wetted surface of body $\gls{sym-p-dof}$,
+$\gls{sym-hat-n-p}$ is the unit vector normal to the wetted surface of body $\gls{sym-p-dof}$ pointing outward from the fluid,
+$\gls{sym-vec-f-pq}(\gls{sym-t}) = \mathrm{Re} \{ \gls{sym-vec-hat-f-pq} e^{- \gls{sym-imag} \gls{sym-omega} \gls{sym-t}} \}$,
+and $^{\gls{sym-q-dof}}\gls{sym-Phi}(\gls{sym-mathbf-x-coords},\gls{sym-t}) = \mathrm{Re} \{ {}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) e^{- \gls{sym-imag} \gls{sym-omega} \gls{sym-t}} \}$.
 The left superscript of $\gls{sym-q-dof}$ is added to distinguish the velocity potentials for different radiation problems.
 Taking the dot product of Eq.~\ref{jfm:eq:freq domain vector of rad force} with the unit vector $\gls{sym-hat-e-z}$ yields the complex heave force on body $\gls{sym-p-dof}$ due to the motion of body $\gls{sym-q-dof}$ 
 \begin{equation}\label{jfm:eq:freq domain scalar rad force}
-    \gls{sym-hat-f-pq} = \gls{sym-vec-hat-f-pq} \cdot \gls{sym-hat-e-z} = \gls{sym-imag} \gls{sym-omega} \gls{sym-rho-w} \iint_{\gls{sym-S-p}} \, {}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) \, (\gls{sym-hat-n-p} \cdot \gls{sym-hat-e-z} ) \,  dS.
+    \gls{sym-hat-f-pq} = \gls{sym-vec-hat-f-pq} \cdot \gls{sym-hat-e-z}
+    = \gls{sym-imag} \gls{sym-omega} \gls{sym-rho-w} \iint_{\gls{sym-S-p}} \, {}^{\gls{sym-q-dof}}\gls{sym-phi}(\gls{sym-r},\gls{sym-z}) \, (\gls{sym-hat-n-p} \cdot \gls{sym-hat-e-z} ) \,  dS.
 \end{equation}
 Since $\gls{sym-hat-n-p}=\gls{sym-hat-e-z}$ at the horizontal portions of $\gls{sym-S-p}$ and $\gls{sym-hat-n-p}=\gls{sym-hat-e-r}$ at any vertical portions of $\gls{sym-S-p}$, integration on only the bottom surface of each region contributes to forces in heave. 
 % Note that this will not be the case in Sec.~\ref{jfm:sec:slant} when we use a finite number of cylindrical regions to approximate an axisymmetric body with a slanted surface that is not purely vertical or horizontal. 
-Proceeding with integration along the bottom body boundaries, the total heave force on body $\gls{sym-p-dof}$ will be due to integrating the potential on the bottom boundaries of all cylindrical rings belonging to body $\gls{sym-p-dof}$.
-We will define $\gls{sym-mathcal-M-p}$ as the set of all indices that correspond to regions which form the $\gls{sym-p-dof}$th body.
+Proceeding with integration along the bottom body boundaries, the total heave force on body $\gls{sym-p-dof}$ is due to integrating the potential on the bottom boundaries of all cylindrical rings belonging to body $\gls{sym-p-dof}$.
+We define $\gls{sym-mathcal-M-p}$ as the set of all indices that correspond to regions which form the $\gls{sym-p-dof}$th body.
 For example, if body 1 consists of the volume above regions $\gls{sym-i-1}$, $\gls{sym-i-3}$ and $\gls{sym-i-4}$, then $\gls{sym-mathcal-M-1} = \{1, 3, 4\}$.
 Eq.~\ref{jfm:eq:freq domain scalar rad force} can be written in terms of the potential at each region by
 \begin{equation}\label{jfm:eq:freq domain scalar rad force in terms of regions}
@@ -956,7 +963,7 @@ The result is
 with output scalar $\gls{sym-c-p} \in \gls{sym-mathbb-R}$,
 and output row vector 
 $\gls{sym-vec-c-p} =[\gls{sym-vec-c-p-i-1}, \, \gls{sym-vec-c-p-i-2}, \dots,  \gls{sym-vec-c-p-i-M},  \gls{sym-vec-c-p-e}] \in \gls{sym-mathbb-C}^{\gls{sym-N-T}}$.
-The symbol $\gls{sym-delta}_{pq}$ is the Kronecker delta.
+The symbol $\gls{sym-delta}_{\gls{sym-p-dof}\gls{sym-q-dof}}$ is the Kronecker delta.
 The output scalar is calculated as:
 \begin{equation}
      \gls{sym-c-p} =  \sum_{\gls{sym-m-region} \in \gls{sym-mathcal-M-p} } \frac{
@@ -1009,7 +1016,7 @@ and the components of output vector \gls{sym-vec-c-p} are given by:
 \end{equation}
 and $\gls{sym-vec-c-p-e} = \vec{0}_{\gls{sym-N-e}}$.
 Note that $\vec{0}_{\gls{sym-k-generic-index}}$ denotes a $\gls{sym-k-generic-index}$-long row vector of zeros and \gls{sym-vec-mathcal-R-chi-j} is a row vector of integrals of radial eigenfunctions for region $\gls{sym-j}$ with closed form solutions in Appendix~\ref{jfm:appC}. 
-The vector $\gls{sym-vec-c-p}$ contains non-zero elements that are positioned so they multiply the corresponding eigencoefficients for the $\gls{sym-m-region}$th region in the $\gls{sym-vec-x-q}$ vector in Eq.~\ref{jfm:A_pq B_pq scalar form}.
+The vector $\gls{sym-vec-c-p}$ contains nonzero elements that are positioned so they multiply the corresponding eigencoefficients for the $\gls{sym-m-region}$th region in the $\gls{sym-vec-x-q}$ vector in Eq.~\ref{jfm:A_pq B_pq scalar form}.
 By applying Eq.~\ref{jfm:A_pq B_pq scalar form} for $\gls{sym-q-dof}=1,2,\dots, \gls{sym-Q-dof}$ and $\gls{sym-p-dof}=1,2,\dots, \gls{sym-Q-dof}$, we can express the added mass matrix $\gls{sym-mathbf-A-h}(\gls{sym-omega}) \in \gls{sym-mathbb-R}^{\gls{sym-Q-dof} \times \gls{sym-Q-dof}}$ and radiation damping matrix $\gls{sym-mathbf-B-h}(\gls{sym-omega}) \in \gls{sym-mathbb-R}^{\gls{sym-Q-dof} \times \gls{sym-Q-dof}}$ as
 \begin{equation}\label{jfm:A_pq B_pq matrix form}
     \gls{sym-mathbf-A-h}(\gls{sym-omega}) + \frac{\gls{sym-imag}\gls{sym-mathbf-B-h}(\gls{sym-omega})}{\gls{sym-omega}}
@@ -1175,11 +1182,11 @@ In the following subsections, we denote the maximum representable float before o
 % All discussion of numerical overflow uses the standard Python float type, which has a maximum representable finite value of around $1.8 \times 10^{308}$, and minimum positive nonzero value near $2.2 \times 10^{-308}$.
 
 \subsubsection{Overflow in Radial Eigenfunctions}
-Without using exponentially scaled Bessel functions (Table~\ref{jfm:tab:exp-bessels}), the radial eigenfunctions overflow at arguments near $\gls{sym-lambda} \gls{sym-r} \text{ (and/or $\lambda a$)}\geq \gls{sym-c-mathrm-overflow} \approx \ln(\gls{sym-f-max})$ due to overflow in the numerator or denominator individually, where $\gls{sym-lambda}$ can be $\gls{sym-lambda-n-e-e}$ or $\gls{sym-lambda-n-m-i-m}$.
-Meanwhile, the radial eigenfunctions computed using exponentially scaled Bessel functions will only overflow after $|\gls{sym-lambda} (\gls{sym-r} - \gls{sym-a-generic-radius})|\geq \gls{sym-c-mathrm-overflow}$.
+Without using exponentially scaled Bessel functions (Table~\ref{jfm:tab:exp-bessels}), the radial eigenfunctions would overflow at arguments near $\gls{sym-lambda} \gls{sym-r} \text{ (and/or $\lambda \gls{sym-a-generic-radius}$)}\geq \gls{sym-c-mathrm-overflow} \approx \ln(\gls{sym-f-max})$ due to overflow in the numerator or denominator individually, where $\gls{sym-lambda}$ can be $\gls{sym-lambda-n-e-e}$ or $\gls{sym-lambda-n-m-i-m}$.
+Meanwhile, the radial eigenfunctions computed using exponentially scaled Bessel functions only overflow when $|\gls{sym-lambda} (\gls{sym-r} - \gls{sym-a-generic-radius})|\geq \gls{sym-c-mathrm-overflow}$.
 This allows larger values of $\gls{sym-lambda} \gls{sym-a-generic-radius}$ as long as $\gls{sym-r}$ is near $\gls{sym-a-generic-radius}$, extending the dimensions of geometries and terms per region allowed.
 Due to the relationship for $\gls{sym-lambda-n-m-i-m}$ in Table~\ref{jfm:tab:MEEM-eigenfunctions}, the use of the exponentially scaled Bessel functions alleviates the restriction on the maximum allowable truncation order of the series in region $\gls{sym-i-m}$ from $\gls{sym-N-i-m} < \gls{sym-c-mathrm-overflow}(\gls{sym-h}-\gls{sym-d-m}) / (\gls{sym-pi} \gls{sym-a-m})$ to $\gls{sym-N-i-m} < \gls{sym-c-mathrm-overflow}(\gls{sym-h}-\gls{sym-d-m}) / (\gls{sym-pi}(\gls{sym-a-m-1} - \gls{sym-a-m}))$.
-Notice how this new restriction depends on the difference in radial dimensions rather than the radial dimension itself.
+This new restriction depends on the difference in radial dimensions rather than the radial dimension itself.
 Since this permits the use of larger truncation orders, more accurate solutions are achievable.
 
 \begin{table}
@@ -1196,7 +1203,8 @@ $\displaystyle\frac{\gls{sym-K-nu}(\gls{sym-lambda} \gls{sym-r})}{\gls{sym-K-nu}
 \end{tabular}
 \caption{Typical Bessel functions ($\gls{sym-I-nu}(\gls{sym-z}), \gls{sym-K-nu}(\gls{sym-z})$) exhibit approximately exponential growth or decay.
 Exponentially scaled Bessel functions counteract this and span only a few orders of magnitude for the reasonable range of inputs.
-Examples of the new form of the radial eigenfunctions are shown here.} \label{jfm:tab:exp-bessels} \end{table}
+Examples of the new form of the radial eigenfunctions are shown here.}
+\label{jfm:tab:exp-bessels} \end{table}
 
 \subsubsection{Overflow in Vertical Eigenfunctions}
 The vertical eigenfunction $\gls{sym-Z-n-e-e}$ for $\gls{sym-n-e}=0$ contains the $\cosh$ and $\sinh$ functions, which diverge for large values of $\gls{sym-lambda-0-e}\gls{sym-h}$ (high frequencies or deep water).
@@ -1207,10 +1215,13 @@ To prevent overflow, we use the analytical limit derived in section~\ref{jfm:sec
 % \begin{equation}
 %     \lim_{\lambda_0^eh\rightarrow\infty} Z_0^e(z)= \frac{\cosh^2(\lambda_0^eh)}{\sqrt{2\lambda_0^eh}}\exp\left(1+\frac{z}{h}\right)
 % \end{equation}
-Substituting this into the first element of the bottom block of the b-vector results in 
+Substituting this into the first element of the bottom block of the b-vector, $[\gls{sym-vec-b-M}]_0$, results in 
 \begin{equation}
-    \lim_{\gls{sym-lambda-0-e}\gls{sym-h}\rightarrow\infty}[\gls{sym-vec-b-M}]_0=\frac{-\gls{sym-a-M}}{\gls{sym-h}-\gls{sym-d-M}} \sqrt{\frac{\gls{sym-h}}{2\gls{sym-lambda-0-e}}}\exp(-\gls{sym-d-M}\gls{sym-lambda-0-e})
-\end{equation}
+    \lim_{\gls{sym-lambda-0-e}\gls{sym-h}\rightarrow\infty}[\gls{sym-vec-b-M}]_0
+    =\frac{-\gls{sym-a-M}}{\gls{sym-h}-\gls{sym-d-M}}
+    \sqrt{\frac{\gls{sym-h}}{2\gls{sym-lambda-0-e}}}
+    \exp(-\gls{sym-d-M}\gls{sym-lambda-0-e})
+\end{equation}.
 
 % \begin{figure}
 %     \centering
@@ -1221,13 +1232,29 @@ Substituting this into the first element of the bottom block of the b-vector res
 
 %\hl{Todo: add sentence describing this figure and what it tells us}
 
-and the corresponding limit for the vertical coupling integral
+The corresponding limit for the vertical coupling integral is
 \begin{equation}
 \begin{aligned}
     \lim_{\gls{sym-lambda-0-e}\gls{sym-h}\rightarrow\infty}[\gls{sym-boldsymbol-mathcal-Z-i-M-e}]_{\gls{sym-n-M} 0} &
     %= \int_{-h}^{-d_2} \vec{Z}_m^{i2 ~T}\vec{Z}_0^{e} dz 
-    = \gls{sym-h}~\frac{\cosh^2(\gls{sym-lambda-0-e}\gls{sym-h})}{\sqrt{2\gls{sym-lambda-0-e}\gls{sym-h}}}\cdot \frac{-1+(-1)^{\gls{sym-n-M}}\exp(1-\frac{\gls{sym-d-M}}{\gls{sym-h}})}{\gls{sym-f-n-M}} \\
-    \text{where}~~\gls{sym-f-n-M}&= \begin{cases}
+    = \gls{sym-h}~\frac{
+            \cosh^2(\gls{sym-lambda-0-e}\gls{sym-h})
+        }
+        {
+            \sqrt{2\gls{sym-lambda-0-e}\gls{sym-h}}
+        }
+        \cdot
+        \frac{
+                -1+(-1)^{\gls{sym-n-M}}
+                \exp(
+                        1-\frac{\gls{sym-d-M}}{\gls{sym-h}}
+                    )
+            }
+            {
+                \gls{sym-f-n-M}
+            } \\
+    \text{where}~~\gls{sym-f-n-M}&=
+    \begin{cases}
         1, & \gls{sym-n-M}=0 \\
         \gls{sym-h}^2{(\gls{sym-lambda-n-M-i-M})}^2+1, & \gls{sym-n-M} \geq 1
     \end{cases}
@@ -1246,7 +1273,7 @@ This arises because of the large range of the radial eigenfunction across values
 More specifically, using the exponentially scaled modified bessel function of the first kind from Table~\ref{jfm:tab:exp-bessels}, 
 the ratio of the $\gls{sym-n-m}=1$ term to the $\gls{sym-n-m}=\gls{sym-N-i-m}-1$ term of the $\gls{sym-vec-R-1-i-m}$ vector in a given block of the $\gls{sym-mathbf-A-m}$ sub-matrix scales approximately with $\exp(2\gls{sym-pi} (\gls{sym-N-i-m}-2) \gls{sym-a-m}/(\gls{sym-h}-\gls{sym-d-m}))$.
 This means that the condition number of $\gls{sym-mathbf-A}$ grows roughly exponentially with the maximum truncation order of the series, and more rapidly for geometries in which large radii co-occur with large drafts.
-In principle, a high condition number means that the $\gls{sym-mathbf-A}$ matrix will amplify small deviations or numerical errors in the $\gls{sym-vec-b}$ vector to produce large errors in the $\gls{sym-vec-x}$ vector, or equivalently that the $\gls{sym-vec-x}$ vector is close to non-unique.
+In principle, a high condition number means that the $\gls{sym-mathbf-A}$ matrix amplifies small deviations or numerical errors in the $\gls{sym-vec-b}$ vector to produce large errors in the $\gls{sym-vec-x}$ vector, or equivalently that the $\gls{sym-vec-x}$ vector is close to non-unique.
 However, the validation in section~\ref{jfm:sec:validation} will show that these high condition numbers do not appear to interfere with the accuracy or convergence of the solution, even when the linear algebra solver produces warnings about ill-conditioned inputs.
 In their review of a related method, \citet[Section 4.3]{hiptmair_survey_2016} explain the high condition number as a consequence of the eigenfunctions becoming nearly linearly dependent at large truncation orders.
 They reference some studies which likewise find no issue with the high condition number and others which choose the number of terms per region to balance truncation error and conditioning.
@@ -1262,7 +1289,7 @@ Although a standard linear solver is used in this work (\texttt{scipy}'s LU deco
 the computational complexity of \gls{acr-meem} may be reduced further by exploiting the sparsity of $\gls{sym-mathbf-A}$. 
 This is discussed further in Section~\ref{jfm:sec:compute-time}.
 
-The $\gls{sym-mathbf-B}$ matrix features a sparsity pattern that is dependent on the degrees of freedom prescribed to each cylindrical ring. 
+The sparsity pattern of the $\gls{sym-mathbf-B}$ matrix depends on the degrees of freedom prescribed to each cylindrical ring. 
 Finally, the sparsity pattern in the $\gls{sym-mathbf-C}$ matrix depends on which cylindrical rings are influenced. 
 This is a consequence of Eq.~\ref{jfm:eq:c_q_i1_vec} and \ref{jfm:eq:c_q_im_vec}.
 
@@ -1298,7 +1325,7 @@ This is shown in Fig.~\ref{jfm:fig:hydro coeff validation}.
 Note that the geometry is simplified in the \gls{acr-meem} and Capytaine models so that it consists of two heaving surface-piercing compound annual cylinders that are rigidly fixed to one another. 
 In reality, the CorPower \gls{acr-wec} geometry also consists of a slanted section. 
 This will be accounted for later in Sec.~\ref{jfm:sec:slant}. 
-The geometry settings of this comparison were set as follows: 
+The geometry of this comparison was set as follows: 
 \gls{sym-a-1} = 1.25 m, \gls{sym-a-2} = 4.2 m, \gls{sym-d-1} = 14.45 m, \gls{sym-d-2} = 2.05 m, and \gls{sym-h} = 50 m.
 The series in each region was truncated to 150 for \gls{acr-meem} ($\gls{sym-N-i-1}=\gls{sym-N-i-2}=\gls{sym-N-e}=150$) and 1060 panels were used in Capytaine. 
 The hydrodynamic coefficients from \gls{acr-meem} and Capytaine are on average within 1\% of one another. 
@@ -1361,7 +1388,7 @@ The set of dimensionless parameters that characterize a region's convergence can
 Local parameters are extracted from the geometry of the region itself, such as its fluid height, radial width, or the ratio of its fluid height to those of its neighbors. 
 Cumulative parameters are overall metrics combining the geometries of other regions, such as total radial distance from the \centre{} or exterior region. 
 Neither parameter type should depend on a specific non-neighboring region or the number of other regions, because their form should be generalizable to a configuration with any number of regions. 
-Sets of dimensionless parameters are not unique, but good sets will have more direct dependencies on each parameter individually.
+Sets of dimensionless parameters are not unique, but good sets have more direct dependencies on each parameter individually.
 
 We categorize regions into four types by their local geometry: innermost ($\gls{sym-i-1}$), middle ($\gls{sym-i-2-leq-m-M}$), outermost ($\gls{sym-i-M}$), and exterior ($e$). 
 The local geometry of the $i$-type regions differ by region type ($\gls{sym-r}=0$, body region, or exterior region) of their inner and outer neighbors. 
@@ -1371,7 +1398,7 @@ In this study, the single cylinder case with an inner boundary of $\gls{sym-r}=0
 
 To obtain numerical values for the convergence of a configuration's hydrodynamic coefficients with respect to $\gls{sym-N-i-m}$, 
 they are first computed with all $\gls{sym-N-j}$ ($\gls{sym-j}\in\{\gls{sym-i-1},...,\gls{sym-i-M}, e\}$) at a high number $\gls{sym-N-max} = 200$ for their ``true values.'' 
-Then they are recomputed with all $\gls{sym-N-j}, \gls{sym-j}\neq \gls{sym-i-m}$ fixed to $\gls{sym-N-max}$, while, for the $\gls{sym-m-region}$th region, which we will refer to as the target region, 
+Then they are recomputed with all $\gls{sym-N-j}, \gls{sym-j}\neq \gls{sym-i-m}$ fixed to $\gls{sym-N-max}$, while, for the $\gls{sym-m-region}$th region, which we refer to as the target region, 
 $\gls{sym-N-i-m}$ is varied over $[1, 2, \dots, \gls{sym-N-big}]$, where $\gls{sym-N-big} = 150$ is less than $\gls{sym-N-max}$ by a reasonably large margin. 
 From this, the errors $\gls{sym-epsilon-meem-error} = \frac{\text{value}-\text{true}}{\text{true}}$ of each hydrodynamic coefficient at each $\gls{sym-N-i-m}$ are calculated.
 
@@ -1594,12 +1621,12 @@ Figure context: \href{https://calkit.io/symbiotic-engineering/openflash/figures?
 
 
 \section{Slanted Geometries}\label{jfm:sec:slant}
-So far, we have only considered geometries in the form of a series of surface-piercing compound annular cylinders, as shown in Fig.~\ref{jfm:fig:Diagram}. 
-In this section, we will discuss how \gls{acr-meem} can be used to approximate the first-order hydrodynamic forces on vertically axisymmetric surface-piercing bodies with radially-monotonic profiles. 
-This generalization is important for \modelling{} body shapes that are seen in engineering applications. 
+So far, we have only considered the flat-bottomed geometries shown in Fig.~\ref{jfm:fig:Diagram}, formally a surface-piercing compound annular cylinder.
+This section will discuss how \gls{acr-meem} can be used to approximate the first-order hydrodynamic forces on any vertically-axisymmetric surface-piercing bodies with radially-monotonic profiles.
+This generalization is important for \modelling{} body shapes that are seen in engineering applications, such as conically slanted surfaces.
 The CorPower \gls{acr-wec} \citep{de2016techno}, WaveBot \gls{acr-wec} \citep{strofer2023control}, AquaHarmonics \gls{acr-wec} \citep{weaver2020super}, LUPA \gls{acr-wec} float \citep{beringer2025degrees}, and \gls{acr-rm3} \gls{acr-wec} float \citep{neary2014methodology} are all examples of geometries that can be \modelled{} with this extension. 
-In literature, toroidal \citep{mavrakos1997hydrodynamic} and spherical bodies \citep{zhang_hydrodynamic_2016} have also been \modelled{} using \gls{acr-meem}. 
-However, little discussion has been given on the accuracy of this approximation, how slanted geometries should be discretized, and how the steepness of the slanted geometry influences the convergence of the \gls{acr-meem} solution. 
+In literature, toroidal \citep{mavrakos1997hydrodynamic} and spherical \citep{zhang_hydrodynamic_2016} bodies have also been \modelled{} using \gls{acr-meem}.
+However, minimal discussion exists on the accuracy of this approximation, how slanted geometries should be discretized, and how the steepness of the slanted geometry influences the convergence of the \gls{acr-meem} solution. 
 In this section, we will address these topics.
 
 \subsection{Discretization}
@@ -1619,8 +1646,8 @@ Not only does matrix size increase as the number of regions increases, but the n
 This is because increasing the number of subdivisions reduces the radial width allocated to each subregion without significantly changing the fluid height, increasing $\frac{\text{fluid height}}{\text{radial width}}$ (see Section~\ref{jfm:sec:convergence}).
 
 A complicating factor is that regions with shallower slants can be represented more accurately with fewer subdivisions than those with steeper slants.
-Another is that the hydrodynamic forces on the entire body can be thought of as a weighted sum of the forces on each region, where the radial width of each region determines the weights. 
-Since the forces applied to regions with smaller radial widths get weighted less, \gls{acr-meem} is able to accurately determine the hydrodynamic coefficients of bodies with poorly approximated slanted regions when the slanted regions have small radial widths.
+Another is that the hydrodynamic forces on the entire body can be thought of as a weighted sum of the forces on each region, where the radial width of each region determines the weights.
+Since the forces applied to regions with smaller radial widths get weighted less, \gls{acr-meem} can obtain accurate hydrodynamic coefficients for bodies with poorly approximated slanted regions when the slanted regions have small radial widths.
 
 \begin{figure}[htbp]
     \centering
@@ -1644,25 +1671,27 @@ The geometry of the cylindrical rings can be chosen such that their horizontal s
 
 \subsection{Sources of Inaccuracies}
 When \modelling{} a slanted geometry as a discretized one using \gls{acr-meem}, inaccuracies can accrue when 1) computing the radiated velocity potential and 2) integrating pressure over the discretized wetted surface.
-Since the radial and vertical dependence was separated in Table~\ref{jfm:tab:MEEM-eigenfunctions}, coupling between the radial and vertical directions cannot be captured.
-Additionally, the boundary condition on the slanted wetted surface will not be satisfied when using \gls{acr-meem} on the discretized geometry.
+Since the radial and vertical dependence was separated in Table~\ref{jfm:tab:MEEM-eigenfunctions}, \gls{acr-meem} cannot capture the coupling between the radial and vertical directions of the potential that occurs for slanted geometries.
+Additionally, the boundary condition on the slanted wetted surface is not satisfied when using \gls{acr-meem} on the discretized geometry.
 This leads to discrepancies in the velocity potential.
 Furthermore, integrating the pressure over the discretized wetted surface instead of the slanted wetted surface leads to additional inaccuracies since the pressure is not evaluated at the correct spatial points.
-If one considers integrating the pressure on a slanted surface $\gls{sym-S-p}$ at constant angle $\gls{sym-zeta-slant}$, instead of over the horizontal sections of the discretized geometry, $\gls{sym-hat-n-p} \cdot \gls{sym-hat-e-z} = \sin(\gls{sym-zeta-slant})$ and $dS = \frac{\gls{sym-r}}{\sin(\gls{sym-zeta-slant})}d\gls{sym-r}d\gls{sym-theta}$ in Eq.~\ref{jfm:eq:freq domain scalar rad force}.
+Integrating the pressure on a slanted surface $\gls{sym-S-p}$ at constant angle $\gls{sym-zeta-slant}$, instead of over the horizontal sections of the discretized geometry, implies $\gls{sym-hat-n-p} \cdot \gls{sym-hat-e-z} = \sin(\gls{sym-zeta-slant})$ and $dS = \frac{\gls{sym-r}}{\sin(\gls{sym-zeta-slant})}d\gls{sym-r}d\gls{sym-theta}$ in Eq.~\ref{jfm:eq:freq domain scalar rad force}.
 When these are substituted, the $\sin(\gls{sym-zeta-slant})$ cancels and the result is the same as Eq.~\ref{jfm:eq:freq domain scalar rad force in terms of regions}, except $\gls{sym-d-m}$ now has $\gls{sym-r}$ dependence.
 However, the implicit dependence of the $\gls{sym-Z}$ eigenfunction evaluations on $\gls{sym-r}$ means that the integrals including homogeneous potentials cannot be simplified as in Eqs.~\ref{jfm:eq:freq domain scalar rad force in terms of added mass and damping} and onward.
-Unless the region's outline is flat and $\gls{sym-d-m}(\gls{sym-r})$ is constant, the hydrodynamic coefficient integrals (given $\gls{sym-vec-x}$) do not admit closed forms. 
+Unless the region's outline is flat and $\gls{sym-d-m}(\gls{sym-r})$ is constant, the hydrodynamic coefficient integrals (given $\gls{sym-vec-x}$) do not admit closed forms.
 
 Instead of altering the \gls{acr-meem} procedure for slanted geometries, the same procedure can be used for \modelling{} slanted geometries with the assumption that, as the number of subdivisions increases, the discretized geometry approaches the true geometry, and, consequently, inaccuracies in the hydrodynamic coefficients diminish.
 Thus, a proper choice of the number of subdivisions is required to mitigate these inaccuracies.
 
-\subsection{Inaccuracies in Velocity Potential}
+\subsection{Inaccuracies in Velocity Potential}\label{jfm:sec:slant-potential-inaccuracies}
 While the hydrodynamic coefficients computed using \gls{acr-meem} may approach their true values for a slanted geometry, inaccuracies in the velocity potential are still expected locally.
 Fig~\ref{jfm:fig:contour potential comparison plots} (a) and (b) show the real value and error in the real value of the radiated velocity potential for a discretized body (\modelled{} with \gls{acr-meem}) relative to a slanted body (\modelled{} with Capytaine).
-Note the error in the hatched region in Fig~\ref{jfm:fig:contour potential comparison plots} (b) is removed as the value of the velocity potential is small in this region ($\mathrm{Re}(\gls{sym-phi})<0.2$).
+The error in the hatched region in Fig~\ref{jfm:fig:contour potential comparison plots} (b) is removed because the value of the velocity potential is small in this region ($\mathrm{Re}(\gls{sym-phi})<0.2$).
 There is an overall trend of error moving from positive to negative as the depth becomes shallower.
 Fig~\ref{jfm:fig:contour potential comparison plots} (c) and (d) show a more detailed view of the local \behaviour{} of the velocity potential.
-The contours of constant velocity potential, indicated as solid black lines in Fig~\ref{jfm:fig:contour potential comparison plots} (c), either start and end at vertical and horizontal sections of the discretized surface, or are parallel to the slant that is being approximated, indicated as dashed blue lines in Fig~\ref{jfm:fig:contour potential comparison plots} (c).
+The contours of constant velocity potential, indicated as solid black lines in Fig~\ref{jfm:fig:contour potential comparison plots} (c),
+either start and end at vertical and horizontal sections of the discretized surface, or are parallel to the slant that is being approximated,
+indicated as dashed blue lines in Fig~\ref{jfm:fig:contour potential comparison plots} (c).
 Fig~\ref{jfm:fig:contour potential comparison plots} (d) shows the corresponding error in the real value of the velocity potential (relative to Capytaine).
 The largest positive error is within the discretized body.
 For each step, there is positive error on the horizontal surface and negative error on the vertical surface. 
@@ -1673,12 +1702,12 @@ A different option is to systematically sample the velocity potential at spatial
 For example, one could sample the velocity potential at locations where the slant surface intersects with the discretized surface.
 These points are indicated in Fig~\ref{jfm:fig:contour potential comparison plots} (c-e) with dots and diamonds for points sampled along the vertical and horizontal surfaces, respectively.
 Fig~\ref{jfm:fig:contour potential comparison plots} (e) shows the error in the real and imaginary parts of the velocity potential along the slant and stepped (discretized) surfaces across the entire radial width.
-When comparing the real parts, sampling at the horizontal surfaces leads to errors less than $3\%$, while sampling at the vertical surfaces can result in close to $4\%$ error.
+When comparing the real parts, sampling at the horizontal surfaces (diamonds) leads to errors less than $3\%$, while sampling at the vertical surfaces (dots) can result in close to $4\%$ error.
 However, when considering the imaginary parts, sampling along the vertical surface results in less error.
-Still, errors will be present regardless of which of these sampling locations is chosen.
-While accurate hydrodynamic coefficients were obtained using the \gls{acr-meem} formulation discussed in Sec.~\ref{jfm:sec:mathematical-formulation}, Fig~\ref{jfm:fig:contour potential comparison plots} (c-e) show that systematic approaches for sampling the potential may be effective ways to mitigate inaccuracies and reduce the number of discretizations needed.
-
-
+Still, errors are present regardless of which of these sampling locations is chosen.
+While accurate hydrodynamic coefficients were obtained using the \gls{acr-meem} formulation discussed in Sec.~\ref{jfm:sec:mathematical-formulation},
+Fig~\ref{jfm:fig:contour potential comparison plots} (c-e) show that alternative approaches to sampling the potential could mitigate inaccuracies and reduce the number of discretizations needed.
+Developing such systems remains future work.
 
 \begin{figure}
     \centering
@@ -1702,7 +1731,7 @@ To determine the number of subdivisions needed to accurately model a slant with 
 As shown in Fig.~\ref{jfm:fig:slope-dependence}, steeper slants (smaller angle $\gls{sym-zeta-slant}$) require more subdivisions for the same level of accuracy, 
 and the error in the approximation is roughly inversely proportional to the number of subdivisions. 
 Convergence of the added mass with respect to the number of subdivisions is slower than that of damping, 
-as shown by the added mass for an angle of $\gls{sym-pi}/12$ (15\textsuperscript{o}) from vertical being unable to achieve less than $10 \%$ error with the number of subdivisions considered. 
+as shown by the added mass for an angle of $\gls{sym-pi}/12$ (15^\circ) from vertical being unable to achieve less than $10 \%$ error with the number of subdivisions considered. 
 Meanwhile, less than $5 \%$ error in damping is achieved for all angles when 30 subdivisions are used. 
 While it is possible to achieve more accurate solutions using more subdivisions, 
 the computation cost of \modelling{} these steeper geometries will be higher due to the size of the $\gls{sym-mathbf-A}$ matrix growing with the number of subdivisions, 
@@ -1871,12 +1900,12 @@ Table~\ref{jfm:tab:reusable-dependence} shows the dependence of each quantity on
 %     \item State that, for a non-slanted geometry, MEEM can be within XX\% of the true hydrodynamic coefficient, with a XX times faster computation time than BEM. Written by \textcolor{orange}{Bimali}.
 % \end{itemize}
 These time complexities are listed using more explicit per-region term counts in Table~\ref{jfm:tab:time-complexities}, and examples of their distribution/dominance given the same $\gls{sym-N-i-m}$ per region are given in Fig~\ref{jfm:fig:time-dominance}.
-For low region counts, coupling integrals dominate.
+For low region counts (<=3), the $\gls{sym-lambda-n-e-e}$ nonlinear root-finding dominates (red cross in Fig~\ref{jfm:fig:time-dominance}).
 \ifdefined\DISSERTATION
 Note that this differs from the results of \Cref{ch:modeling}, where the Bessel function evaluations dominate.
-The discrepancy arises because the coupling integrals are vectorized in the \texttt{MDOcean} but not \texttt{OpenFLASH} \gls{acr-meem} implementation.
+The discrepancy arises because a different nonlinear solver is used in \texttt{MDOcean} than in the \texttt{OpenFLASH} \gls{acr-meem} implementation.
 \fi
-For large region counts and terms per region, as is commonly encountered in slant approximations, the matrix solve will eventually dominate.
+For larger region counts, as is commonly encountered in slant approximations, Bessel function evaluation dominates when the total number of terms is low (for $\gls{sym-N-T}$ below around 180, yellow stars in Fig~\ref{jfm:fig:time-dominance}), and the matrix solve dominates otherwise (green down-slanted lines).
 
 For comparison, Capytaine solves a matrix system whose side length scales with panel count, and its total runtime (for matrix element generation and matrix solve) empirically scales quadratically with panel count.
 
@@ -1999,35 +2028,43 @@ Such an advancement can enable more rigorous optimization studies for marine str
 % [TODO: MEEM is far better convergence figure (short height? longer spar? unless CPT is glitchy on this, check plots)]
 %
 \section{Conclusion}\label{jfm:sec:conclusion}
-This work generalizes the matched eigenfunction expansion method (\gls{acr-meem}) for computing the hydrodynamic forces on an arbitrary number of heaving surface-piercing axisymmetric geometries under linear potential flow theory.
+This work generalizes the \glsxtrlong{acr-meem} for computing the hydrodynamic forces on an arbitrary number of heaving surface-piercing axisymmetric geometries under linear potential flow theory.
 The method consists of separating the fluid domain into cylindrical regions, defining the velocity potential in each region in terms of eigenfunctions and unknown eigencoefficients, and using boundary conditions and orthogonality to derive a system of linear algebraic equations, which can be organized into a matrix structure.
 This new extension overviews the undocumented accuracy, convergence, and polynomial runtime of the method.
 Furthermore, the ability of this method to be used to approximate the hydrodynamic forces on geometries with slants is discussed.
 This is done by subdividing slanted regions into cylindrical regions that can be \modelled{} through \gls{acr-meem}. We have found that, while the velocity potential computed from \gls{acr-meem} may have inaccuracies locally, the hydrodynamic coefficients can be computed with less than 5\% error.
 Additionally, geometries with steeper slants require more subdivisions for \gls{acr-meem} to achieve accurate results.
 In the convergence study, a set of influential dimensionless parameters was identified, and the fitting models developed can predict the required settings of \gls{acr-meem} to achieve less than $2\%$ error in the hydrodynamic coefficients $95\%$ of the time.
-When compared against the boundary element method (\gls{acr-bem}) solver Capytaine, \gls{acr-meem} is able to achieve 2\% convergence in both hydrodynamic coefficients an order of magnitude faster than Capytaine with a matrix size two orders of magnitude smaller, making it a computationally effective alternative to traditional \gls{acr-bem} solvers.
+When compared against the \gls{acr-bem} solver Capytaine, \gls{acr-meem} is able to achieve 2\% convergence in both hydrodynamic coefficients an order of magnitude faster than Capytaine with a matrix size two orders of magnitude smaller, making it a computationally effective alternative to traditional \gls{acr-bem} solvers.
 Such an advantage can have significant implications for the design optimization of marine structures, especially in situations when the hydrodynamic model is the bottleneck of the simulation model. 
 
 
 Further generalizations should be the focus of future work on this method.
 Many geometric extensions have already been mathematically demonstrated for simple one-off cases, but they have yet to be integrated into a general multi-region matrix framework akin to the one presented here, nor have their numerical properties been examined.
-Examples include degrees-of freedom beyond heave \citep{yeung_added_1981}, axisymmetric geometries for which the body radius varies non-monotonically with depth, as in the case of damping plates \citep{olaya_hydrodynamic_2015}, and axisymmetric bodies with discontinuous profiles creating so-called ``moon-pools'' \citep{seah_symmetric_2006}.
+Examples include degrees-of freedom beyond heave \citep{yeung_added_1981}; axisymmetric geometries for which the body radius varies non-monotonically with depth, as in the case of damping plates \citep{olaya_hydrodynamic_2015}; axisymmetric bodies with discontinuous profiles creating so-called ``moon-pools'' \citep{seah_symmetric_2006}; and computation of second-order hydrodynamic forces \citep{mavrakos_second-order_2009, cong_novel_2020}.
 Equivalent analytical and semi-analytical potential flow solutions for other coordinate systems, such as Cartesian \citep{michele_theory_2016,renzi_hydrodynamics_2013}, elliptical \citep{nguyen_theoretical_2024,nguyen_theoretical_2024-1}, and spherical \citep{chatjigeorgiou_analytical_2018}, 
 should be synthesized and unified with the present cylindrical approach.
-To the authors' knowledge, no prior work has explored the use of \gls{acr-meem} for bodies of non-concentric cylinders, such as the OC4 semisubmersible floating offshore wind turbine, which could likely be accomplished via integration with the multiple scattering method. 
+To the authors' knowledge, no prior work has explored the use of \gls{acr-meem} for bodies of non-concentric cylinders, such as the OC4 semisubmersible floating offshore wind turbine or an array of several compound-cylinder \glspl{acr-wec}, which could likely be accomplished via integration with the multiple scattering method.
 Each of these extensions would help ease the geometric restrictions that still plague \gls{acr-meem} compared to traditional \gls{acr-bem} solvers.
 Naturally, continued numerical comparison against \gls{acr-bem} is necessary to evaluate the matrix properties, accuracy, and computation time as the framework evolves and expands to include more geometries.
-It is the authors' hope that the OpenFLASH python package developed for this work can serve as a centralized repository for the software to implement such studies.
+It is the authors' hope that the \texttt{OpenFLASH} python package developed for this work can serve as a centralized repository for the software to implement such studies.
 
 An additional avenue for further research is the practical application of the \gls{acr-meem} method, and especially of the insights gained from its mathematical structure and convergence \behaviour{} exposed here, for hydrodynamic design.
-\citet{mccabe_development_2026} describes the authors' initial attempt at such an endeavor, primarily leveraging \gls{acr-meem}'s faster computational speed to widely explore the design space, and future work should implement the geometry-dependent number of terms heuristic from the convergence study in optimization.
+\citet{mccabe_development_2026} describes the authors' initial attempt at such an endeavor, primarily leveraging \gls{acr-meem}'s faster computational speed to widely explore the design space.
+Future work should integrate the geometry-dependent number of terms heuristic from Sec.~\ref{jfm:sec:convergence} into the optimization to ensure consistent convergence across the design space;
+implement code runtime optimization opportunities discussed in Sec.~\ref{jfm:sec:speedups}, prioritizing based on the dominant contributions identified in Fig.~\ref{jfm:fig:time-dominance};
+and explore ways to almeleiorate the systematic errors in the velocity potential for slanted bodies, as discussed in Sec.~\ref{jfm:sec:slant-potential-inaccuracies}.
 Furthermore, \gls{acr-meem}'s sparse linear solution structure could be leveraged in design by applying the adjoint method or other analytic or automatic differentiation techniques to enable scalable gradient-based optimization and sensitivity analysis of marine structures.
-\gls{acr-meem}'s smaller sparse matrices could help address the issues with large dense matrices encountered in the authors' \gls{acr-bem} sensitivity work \citep{khanal_fully_2025}.
+Using \gls{acr-bem} to conduct such sensitivity analysis is challenging due to the large dense matrices \citep{khanal_fully_2025},
+so \gls{acr-meem}'s smaller sparse matrices could be especially valuable in this context.
+
+Moreover, \gls{acr-meem}'s structure and numerical properties can even be applied conceptually in applications where the hydrodynamic coefficients are computed with other methods like \gls{acr-bem}.
+For example, reduced-order representations of the hydrodynamic coefficients' frequency-dependence are often desired for use in a state-space dynamic simulation.
+The functional dependence of \gls{sym-mathbf-A} and \gls{sym-vec-b} on frequency through \gls{sym-lambda-n-e-e} could inform the choice of basis functions for such reduced-order representations, while the geometry- and frequency-dependent convergence properties of Sec.~\ref{jfm:sec:convergence} could inform the model order required to capture the salient features of the frequency response.
 
 Finally, future work should investigate techniques similar to \gls{acr-meem} that exist across other fields.
 Wave propagation boundary value problems are common in acoustics, electromagnetics, quantum mechanics, and seismology, 
-and the notion of breaking a structured domain into analytically tractable subdomains has been tried in all of them to various degrees.
+and the notion of breaking a structured domain into analytically tractable subdomains has been tried in all of these fields to various degrees.
 Understanding, comparing, and applying the insights from analogous problems in these diverse subjects could hasten the maturity of \gls{acr-meem} for hydrodynamics.
 In particular, \gls{acr-meem} has striking similarity to the ``indirect Trefftz collocation method'' in finite element analysis.
 This is a subset of the larger family of Trefftz methods, which refer to eigenfunctions as ``T-complete functions'' and also include least-square, Galerkin, variational, and direct versions \citep{kita_trefftz_1995}.
@@ -2036,10 +2073,7 @@ Exploring this connection could be especially relevant due to the large amount o
 All in all, \gls{acr-meem} holds computational promise as a result of its semi-analytical nature, sparse block structure, and rapid convergence properties.
 %
 % future work
-% - extension to more region types to support damping plates and other geometries
 % - implement some of the code optimizations
-% - second order forces, non-concentric bodies (arrays and wind turbine platforms), other analytical/semi-analytical coordinate systems (cartesian, elliptical, spherical)
-% - use this in an optimization (MDOcean)
 %
 %
 % \begin{thebibliography}{9}
