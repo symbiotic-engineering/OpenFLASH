@@ -90,4 +90,5 @@ jobs:
 
       - run: |
           echo "Errors from latex:"
-          grep -E "^!" pubs/JFM/FLMguide.log || true
+          grep -E "^!" pubs/JFM/tex-aux/FLMguide.log || true
+          grep -E "^!" .calkit/latex-diffs/main/pubs/JFM/FLMguide-diff.log || true
