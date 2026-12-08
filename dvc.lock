@@ -970,8 +970,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: b7bd14bae91c43df0af61f3fafef3aca
-      size: 183078
+      md5: c5576e384bd033ec7d734166d63757f9
+      size: 184959
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: b95adadadc586a00376dad00f1c78193
@@ -982,8 +982,8 @@ stages:
       size: 3942
     - path: pubs/JFM/figs/
       hash: md5
-      md5: e1c6feb059e3e55c641b06c40c71cda9.dir
-      size: 1393784
+      md5: fe68eaace67f2b02908c239755e2ad66.dir
+      size: 1392818
       nfiles: 30
     - path: pubs/JFM/glossary/glossary-acronyms.tex
       hash: md5
@@ -1024,8 +1024,8 @@ stages:
     outs:
     - path: pubs/JFM/FLMguide.pdf
       hash: md5
-      md5: 156417d79431c001bae996b21f505918
-      size: 1269326
+      md5: 437e4a314d728fb6f5b88bf7878ad2b6
+      size: 1271778
   build-jfm-paper-diff-jfm-for-diff:
     cmd: calkit latex diff -e tex --no-check --from jfm-for-diff --revision-key 
       c8bc20875477 --latexmk-arg -interaction=nonstopmode --keep-tex 
