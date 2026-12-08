@@ -970,8 +970,8 @@ stages:
       nfiles: 2
     - path: pubs/JFM/FLMguide.tex
       hash: md5
-      md5: c5576e384bd033ec7d734166d63757f9
-      size: 184959
+      md5: 8477aa96de2c3bee192627eba0d166cd
+      size: 184957
     - path: pubs/JFM/JFM-FLM_Au.cls
       hash: md5
       md5: b95adadadc586a00376dad00f1c78193
