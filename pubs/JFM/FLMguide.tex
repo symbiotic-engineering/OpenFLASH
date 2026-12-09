@@ -1182,7 +1182,13 @@ In the following subsections, we denote the maximum representable float before o
 % All discussion of numerical overflow uses the standard Python float type, which has a maximum representable finite value of around $1.8 \times 10^{308}$, and minimum positive nonzero value near $2.2 \times 10^{-308}$.
 
 \subsubsection{Overflow in Radial Eigenfunctions}
-Without using exponentially scaled Bessel functions (Table~\ref{jfm:tab:exp-bessels}), the radial eigenfunctions would overflow at arguments near $\gls{sym-lambda} \gls{sym-r} \text{ (and/or $\lambda \gls{sym-a-generic-radius}$)}\geq \gls{sym-c-mathrm-overflow} \approx \ln(\gls{sym-f-max})$ due to overflow in the numerator or denominator individually, where $\gls{sym-lambda}$ can be $\gls{sym-lambda-n-e-e}$ or $\gls{sym-lambda-n-m-i-m}$.
+Without using exponentially scaled Bessel functions (Table~\ref{jfm:tab:exp-bessels}), the radial eigenfunctions would overflow at arguments near
+$\gls{sym-lambda} \gls{sym-r}$
+(and/or
+$\lambda \gls{sym-a-generic-radius}$
+)
+$\geq \gls{sym-c-mathrm-overflow} \approx \ln(\gls{sym-f-max})$
+due to overflow in the numerator or denominator individually, where $\gls{sym-lambda}$ can be $\gls{sym-lambda-n-e-e}$ or $\gls{sym-lambda-n-m-i-m}$.
 Meanwhile, the radial eigenfunctions computed using exponentially scaled Bessel functions only overflow when $|\gls{sym-lambda} (\gls{sym-r} - \gls{sym-a-generic-radius})|\geq \gls{sym-c-mathrm-overflow}$.
 This allows larger values of $\gls{sym-lambda} \gls{sym-a-generic-radius}$ as long as $\gls{sym-r}$ is near $\gls{sym-a-generic-radius}$, extending the dimensions of geometries and terms per region allowed.
 Due to the relationship for $\gls{sym-lambda-n-m-i-m}$ in Table~\ref{jfm:tab:MEEM-eigenfunctions}, the use of the exponentially scaled Bessel functions alleviates the restriction on the maximum allowable truncation order of the series in region $\gls{sym-i-m}$ from $\gls{sym-N-i-m} < \gls{sym-c-mathrm-overflow}(\gls{sym-h}-\gls{sym-d-m}) / (\gls{sym-pi} \gls{sym-a-m})$ to $\gls{sym-N-i-m} < \gls{sym-c-mathrm-overflow}(\gls{sym-h}-\gls{sym-d-m}) / (\gls{sym-pi}(\gls{sym-a-m-1} - \gls{sym-a-m}))$.
