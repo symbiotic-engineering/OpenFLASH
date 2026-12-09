@@ -21,6 +21,7 @@ jobs:
   main:
     name: Run
     runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 1440 # 24 hours
     steps:
       - uses: useblacksmith/checkout@v1
         with:
