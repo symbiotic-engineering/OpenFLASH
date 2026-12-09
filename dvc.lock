@@ -726,14 +726,14 @@ stages:
     deps:
     - path: .calkit/env-locks/openflash-on-branch
       hash: md5
-      md5: dea3d1b2cea67738d990be0b4c3e21eb.dir
-      size: 20574
-      nfiles: 2
+      md5: 944c7962e0c10842df5bf5e139d9be9c.dir
+      size: 11225
+      nfiles: 1
     - path: 
         .calkit/notebooks/cleaned/dev/python/convergence-study/i-region-convergence/middle-region/3_dependencies.ipynb
       hash: md5
-      md5: f2829002c1e32857667fea48c3630b48
-      size: 16862
+      md5: 1436d00249e70c9c96ba2d8582005281
+      size: 16784
     - path: dev/python/convergence-study/helpers.py
       hash: md5
       md5: a84f6b214ac08a461d71fb3237604099
@@ -744,24 +744,24 @@ stages:
       size: 44556
     - path: package/src
       hash: md5
-      md5: 2b51b596d2c940d353dcca434c1163b4.dir
-      size: 128869
+      md5: 6f6a29739bb41a7bda1178c752161636.dir
+      size: 129354
       nfiles: 13
     - path: pyproject.toml
       hash: md5
-      md5: ab3c33fe9a53029dac3a1afd11e02097
-      size: 2115
+      md5: d16a5d26ff4491c126c978107eca0aae
+      size: 2283
     outs:
     - path: 
         dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-1.pkl
       hash: md5
-      md5: 12fafa94bfa1fc5037c7610ba8551193
-      size: 5288416
+      md5: 965424d950966e49d96e8bac47e95633
+      size: 5288415
     - path: 
         dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-1.pkl
       hash: md5
-      md5: 13db9dcae4a2ad59de893306df253ce0
-      size: 53080421
+      md5: 65dd350ed74d615a24a2e3cf7b06c536
+      size: 53080420
   convergence-data-added-mass-indep-m0-h:
     cmd: calkit nb execute --environment openflash-on-branch --no-check 
       "dev/python/convergence-study/i-region-convergence/middle-region/am_m0_h.ipynb"
