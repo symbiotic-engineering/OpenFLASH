@@ -105,6 +105,24 @@
       "memory_gb": 15.4
     }
   },
+  "convergence-data-deps-4": {
+    "start_time": "2026-12-09T21:58:13.942000",
+    "end_time": "2026-12-10T01:20:10.435000",
+    "environment": "openflash-on-branch",
+    "git_rev": "f8e57b4293f8e87078b7e96b2b018654bfae31dc",
+    "git_dirty": true,
+    "dvc_lock_hash": "sha256:bacda5c18bbb5077544a615c38e108ddbeabf0dad070b208427eb6e46cb154da",
+    "calkit_version": "0.50.6.dev64+g4e5ebbd7",
+    "system": {
+      "machine_id": "ec2c94c640f19a66837b0f0bb8fc12c6",
+      "os": "Linux",
+      "os_version": "6.6.141",
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "cpu_count": 4,
+      "memory_gb": 15.4
+    }
+  },
   "convergence-figs": {
     "start_time": "2026-12-07T18:29:56.268000",
     "end_time": "2026-12-07T18:30:27.759000",
