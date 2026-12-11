@@ -41,7 +41,7 @@
 %%
 
 \NeedsTeXFormat{LaTeX2e}[1996/06/01]
-\ProvidesClass{jfm}[2006/11/13 v1.27 Journal of Fluid Mechanics document class]
+\ProvidesClass{JFM-FLM_Au}[2006/11/13 v1.27 Journal of Fluid Mechanics document class]
 
 \newif\ifNAT@numbers\NAT@numbersfalse
 \newif\ifrapid\global\rapidfalse
