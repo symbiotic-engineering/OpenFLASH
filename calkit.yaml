@@ -142,7 +142,7 @@ pipeline:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-1.pkl
       executed_ipynb_storage:
       html_storage:
-      # frozen: true
+      frozen: true
 
     convergence-data-deps-4:
       kind: jupyter-notebook
@@ -154,7 +154,7 @@ pipeline:
       outputs:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-2.pkl
         - dev/python/convergence-study/i-region-convergence/middle-region/data/predetermined-2.pkl
-      frozen: true
+      # frozen: true
       executed_ipynb_storage:
       html_storage:
 
