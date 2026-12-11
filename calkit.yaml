@@ -33,7 +33,7 @@ pipeline:
         - analysis/capytaine_generator.py
         - analysis/sea-lab-utils
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
     low-m0-figs:
       kind: jupyter-notebook
       notebook_path: analysis/low_m0_plots.ipynb
@@ -43,21 +43,21 @@ pipeline:
         - dev/python/limiting-cases/low_m0.py
         - analysis/sea-lab-utils
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
 
-    slant-data-manual:
-      kind: jupyter-notebook
-      notebook_path: analysis/slant_data_generation.ipynb
-      environment: openflash-on-branch
-      inputs:
-        - package/src/
-        - dev/python/
-        - analysis/sea-lab-utils
-      outputs:
-        - analysis/data/slants.pkl
-        - analysis/data/slope-slants.pkl
-        - analysis/data/potential-slants.pkl
-      frozen: true
+    # slant-data-manual:
+    #   kind: jupyter-notebook
+    #   notebook_path: analysis/slant_data_generation.ipynb
+    #   environment: openflash-on-branch
+    #   inputs:
+    #     - package/src/
+    #     - dev/python/
+    #     - analysis/sea-lab-utils
+    #   outputs:
+    #     - analysis/data/slants.pkl
+    #     - analysis/data/slope-slants.pkl
+    #     - analysis/data/potential-slants.pkl
+    #   frozen: true
     slant-figs:
       kind: jupyter-notebook
       notebook_path: analysis/slant_data_plots.ipynb
@@ -68,10 +68,10 @@ pipeline:
         - analysis/data/potential-slants.pkl
         - analysis/sea-lab-utils
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Vary-Slopes.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Along-Outline.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/Vary-Slopes.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/Along-Outline.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
 
     timing-data:
       kind: jupyter-notebook
@@ -93,9 +93,9 @@ pipeline:
         - analysis/data/timing.pkl
         - analysis/sea-lab-utils
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
 
     convergence-figs:
       kind: jupyter-notebook
@@ -104,48 +104,48 @@ pipeline:
       inputs:
         - analysis/sea-lab-utils
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
     #
     sparsity-figs:
       kind: jupyter-notebook
       notebook_path: analysis/sparsity_plots.ipynb
       environment: openflash-on-branch
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/A_sparsity_plot.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/B_sparsity_plot.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/C_sparsity_plot.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/A_sparsity_plot.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/B_sparsity_plot.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/C_sparsity_plot.pdf
     graphical-abstract:
       kind: latex
-      target_path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.tex
+      target_path: pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.tex
       environment: tex
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.pdf
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.log
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.log
     compile-wiley:
       kind: latex
-      target_path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.tex
+      target_path: pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.tex
       environment: tex
       inputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Fonts/
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/algorithm.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/algorithmicx.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/amssymb.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/box.eps
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/empty.eps
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/LETTERSP.STY
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/mla.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/natbib.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/NJDapacite.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/NJDnatbib.sty
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/USG.cls
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago-lastoo.bst
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago.bib
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago.bst
+        - pubs/NumericalFluids/Optimal-Design-layout/Fonts/
+        - pubs/NumericalFluids/Optimal-Design-layout/figs/
+        - pubs/NumericalFluids/Optimal-Design-layout/images/
+        - pubs/NumericalFluids/Optimal-Design-layout/algorithm.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/algorithmicx.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/amssymb.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/box.eps
+        - pubs/NumericalFluids/Optimal-Design-layout/LETTERSP.STY
+        - pubs/NumericalFluids/Optimal-Design-layout/mla.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/natbib.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/NJDapacite.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/NJDnatbib.sty
+        - pubs/NumericalFluids/Optimal-Design-layout/USG.cls
+        - pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago-lastoo.bst
+        - pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago.bib
+        - pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago.bst
       outputs:
-        - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.pdf
+        - pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.pdf
     # compile-jfm:
     #   kind: latex
     #   target_path: pubs/JFM/FLMguide.tex
@@ -169,7 +169,7 @@ pipeline:
     #     - pubs/JFM/FLMguide.pdf
 
 publications:
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.pdf
     title: Numerics of the matched eigenfunction method for computing 
       wave forces on concentric bodies
     description:
@@ -178,39 +178,39 @@ publications:
   - path: pubs/joss/paper.md
 
 figures:
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
     title: "Figure 5: Validation of MEEM vs Capytaine hydro coefficients"
     stage: validate-w-capy
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
     title: "Figure 3: low frequency approximation"
     stage: low-m0-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
     stage: slant-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Vary-Slopes.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/Vary-Slopes.pdf
     stage: slant-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Along-Outline.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/Along-Outline.pdf
     stage: slant-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
     stage: slant-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
     stage: timing-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
     stage: timing-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
     stage: timing-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
     stage: convergence-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
     stage: convergence-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
     stage: convergence-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/A_sparsity_plot.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/A_sparsity_plot.pdf
     stage: sparsity-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/B_sparsity_plot.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/B_sparsity_plot.pdf
     stage: sparsity-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/C_sparsity_plot.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/C_sparsity_plot.pdf
     stage: sparsity-figs
-  - path: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.pdf
+  - path: pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.pdf
     stage: graphical-abstract
     title: Graphical abstract
 
@@ -235,9 +235,9 @@ notebooks:
     title: Accuracy of Slanted geometries
 
 showcase:
-  - figure: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.pdf
-  - figure: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
-  - figure: pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/A_sparsity_plot.pdf
+  - figure: pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.pdf
+  - figure: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
+  - figure: pubs/NumericalFluids/Optimal-Design-layout/figs/A_sparsity_plot.pdf
 
 references:
   - path: pubs/JFM/jfm.bib

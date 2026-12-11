@@ -126,8 +126,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/sparsity_plots.ipynb
       hash: md5
-      md5: f7d0ae61ea66c54a46cd3f77820aaea1
-      size: 11689
+      md5: 0190684724a75297636cb8d63ad28046
+      size: 11635
     - path: pyproject.toml
       hash: md5
       md5: ab3c33fe9a53029dac3a1afd11e02097
@@ -135,49 +135,43 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/sparsity_plots.ipynb
       hash: md5
-      md5: 400ae8a8310c61c9205021593fefafeb
-      size: 121972
+      md5: bb2e5812518d613d5ac40aba9bd64efa
+      size: 126232
     - path: .calkit/notebooks/html/analysis/sparsity_plots.html
       hash: md5
-      md5: b2d5db28d5dfeb0cb252a4f64dc76a37
-      size: 437916
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/A_sparsity_plot.pdf
+      md5: a6d650b1a6aacc10c675cf869ce73346
+      size: 442039
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/A_sparsity_plot.pdf
       hash: md5
-      md5: a9f88be060967ff37744e470f107733f
-      size: 11334
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/B_sparsity_plot.pdf
+      md5: b86fe87e6df19bd93846d3c6717f4634
+      size: 11251
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/B_sparsity_plot.pdf
       hash: md5
-      md5: cc77376d4203b19a8951073c9ecd9d70
-      size: 9155
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/C_sparsity_plot.pdf
+      md5: e3bcba6802a82bfe8d9e10de593128d5
+      size: 7907
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/C_sparsity_plot.pdf
       hash: md5
-      md5: ac507829c18b342a4ca3ae8026214c60
-      size: 9827
+      md5: ae923445ead971ca2afab140380b3739
+      size: 8751
   graphical-abstract:
     cmd: calkit latex build -e tex --no-check 
-      pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.tex
+      pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.tex
     deps:
     - path: .calkit/env-locks/tex
       hash: md5
       md5: bfd162d47814fce928da1533e008da24.dir
       size: 2136
       nfiles: 2
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.tex
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.tex
       hash: md5
       md5: ec8dbe649b3b67812906d82d7a78ce23
       size: 2271
     outs:
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.log
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.log
       hash: md5
-      md5: c3bacd463156b2f7b5480e3773a3ac85
-      size: 16741
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.pdf
+      md5: b180f508c06db0fb40ebb9609eb716f2
+      size: 16770
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.pdf
       hash: md5
       md5: a6e1139362e74243696464e7de1ec9c6
       size: 11842
@@ -306,8 +300,8 @@ stages:
     - path: 
         .calkit/notebooks/cleaned/analysis/validation_with_capytaine_plots.ipynb
       hash: md5
-      md5: 95690d495a9e4a37312e57e0b63c5fbc
-      size: 30011
+      md5: cf0c426ab0b9fd00a43e69250216b9ad
+      size: 29993
     - path: analysis/capytaine_generator.py
       hash: md5
       md5: 461ce31edab4ba2c8fd343997873dd16
@@ -330,17 +324,17 @@ stages:
     - path: 
         .calkit/notebooks/executed/analysis/validation_with_capytaine_plots.ipynb
       hash: md5
-      md5: ed159ac548882eaac18f851de90b253e
-      size: 1049269
+      md5: 0ab0ab336e66fd973c80f9637c5a0b0b
+      size: 925156
     - path: .calkit/notebooks/html/analysis/validation_with_capytaine_plots.html
       hash: md5
-      md5: 788bd6928f6f8c14504ad9b3f1d3f700
-      size: 1373161
+      md5: 64f91f4e15da9e84164c3bdc07266281
+      size: 1250476
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
       hash: md5
-      md5: 936f45c4fbe5222f3df2dd70f8b3006e
-      size: 172055
+      md5: e9a6f0540a120ec90ffb998745b6237f
+      size: 57101
   low-m0-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/low_m0_plots.ipynb"
@@ -352,8 +346,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/low_m0_plots.ipynb
       hash: md5
-      md5: 23925fc5b072b528a623d4ff562a1d21
-      size: 11647
+      md5: 9904acf1c15af6f639601979ebaa361e
+      size: 11541
     - path: analysis/sea-lab-utils
       hash: md5
       md5: 3b6a1695933c1cbeadb167812effac26.dir
@@ -375,17 +369,16 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/low_m0_plots.ipynb
       hash: md5
-      md5: 593954d0070b7c05f40d3ba92aa81db4
-      size: 89499
+      md5: 18fbfa7d3f15bd2d50886282e63f8436
+      size: 101455
     - path: .calkit/notebooks/html/analysis/low_m0_plots.html
       hash: md5
-      md5: 1b98c3568ec90dd8548f734666c847d1
-      size: 401583
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
+      md5: cba004a2c1f255bbdc978ae18dae1802
+      size: 413387
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
       hash: md5
-      md5: 140a461436313eea3a1aba941770142a
-      size: 403562
+      md5: 29ca63202942d78b36d2c49b880f96c6
+      size: 130544
   slant-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/slant_data_plots.ipynb"
@@ -397,8 +390,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: cb2b990f625d8014d6f7c492f1b75989
-      size: 45771
+      md5: 1895ab04cce672ff1fc537fb83d6698d
+      size: 45701
     - path: analysis/data/potential-slants.pkl
       hash: md5
       md5: 31cd3c8c05c5951db5f91ef631c166a0
@@ -423,32 +416,30 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/slant_data_plots.ipynb
       hash: md5
-      md5: d02b2ef906a82cdd04f10a22b4d70064
-      size: 504260
+      md5: 6d0a01c9af45c77590a3cc382ec41e06
+      size: 635137
     - path: .calkit/notebooks/html/analysis/slant_data_plots.html
       hash: md5
-      md5: 7ff04a62ca7ccf07cb27ac94942f953c
-      size: 922646
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Along-Outline.pdf
+      md5: 4f6ebf3d626baeb83c98e6aa627a2922
+      size: 1058668
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/Along-Outline.pdf
       hash: md5
-      md5: 2962b47670b75e58d199723de57e5f82
-      size: 75410
+      md5: 8df631a0844a8fd0edcc1c7808d2eee3
+      size: 36853
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
       hash: md5
-      md5: 18fc3c288528955a61675e1385652037
-      size: 362290
+      md5: cd4a8a4a682229a9dbee3ed65b620072
+      size: 272664
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
       hash: md5
-      md5: e7f3c6b1b7fe0e5989524491a043611e
-      size: 166631
-    - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Vary-Slopes.pdf
+      md5: f011d6ab636f82fc2649c4d798360024
+      size: 58499
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/Vary-Slopes.pdf
       hash: md5
-      md5: 88af9ab33eb304d4be64d73ea6ccc8c6
-      size: 179672
+      md5: 8c807400eac6d6ce27377f195d74fde2
+      size: 63249
   timing-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/timing_plots.ipynb"
@@ -460,8 +451,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/timing_plots.ipynb
       hash: md5
-      md5: 1492575c6441ac3ded625085ebd43ad6
-      size: 22869
+      md5: c6aa4d680138b1b101b6c1187c66223e
+      size: 23153
     - path: analysis/data/timing.pkl
       hash: md5
       md5: 7c63985f2d31b351b9890cc554cba53e
@@ -478,27 +469,27 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/timing_plots.ipynb
       hash: md5
-      md5: 4dbc76affe1491201b0b6087a74a4b78
-      size: 390186
+      md5: f481de01268ed9981a1d16d60169c1d1
+      size: 519001
     - path: .calkit/notebooks/html/analysis/timing_plots.html
       hash: md5
-      md5: 3ee8f4be525eece0001e1a452610f052
-      size: 736856
+      md5: d1af06e6b2a8b0de5c88462b29e1f183
+      size: 868332
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
       hash: md5
-      md5: 0939327f38838498de3006c132f3128d
-      size: 136537
+      md5: 5cfede0991e87ac1583a02b7157a170b
+      size: 47003
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
       hash: md5
-      md5: b28bd1ba954f69e5f51a002d6f2aae03
-      size: 135152
+      md5: 401ab6976db4001440f094ebbe748310
+      size: 51610
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
       hash: md5
-      md5: 6a5d47561b9201fb3b21e004d1658569
-      size: 135815
+      md5: 6ed5c744c536f6381cec3e5b56586985
+      size: 65976
   convergence-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to 
       html "analysis/convergence-results.ipynb"
@@ -510,8 +501,8 @@ stages:
       nfiles: 2
     - path: .calkit/notebooks/cleaned/analysis/convergence-results.ipynb
       hash: md5
-      md5: 1522e155e40ba6edbe2368684873adc0
-      size: 55419
+      md5: 438823e34883ccfd1b3077916ee59f86
+      size: 55365
     - path: analysis/sea-lab-utils
       hash: md5
       md5: 3b6a1695933c1cbeadb167812effac26.dir
@@ -524,24 +515,138 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/analysis/convergence-results.ipynb
       hash: md5
-      md5: 96ec17894d6ac5e731e0226d375e421d
-      size: 262117
+      md5: aad218a944a363c25795d398f46ce892
+      size: 317460
     - path: .calkit/notebooks/html/analysis/convergence-results.html
       hash: md5
-      md5: b19a54addedbbf8390bdb8d1a0be84be
-      size: 678634
+      md5: 04152d405555ec0d6222207267fd9c1b
+      size: 735037
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
       hash: md5
-      md5: a60c7eddc31b62a7b0c0527bc1487d7f
-      size: 248114
+      md5: 1a02a94a4b4f72617ed7762f64b607fb
+      size: 86042
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
       hash: md5
-      md5: b8c028f63691ebf950f8fdf985059804
-      size: 434142
+      md5: 6f279586a007ac176fdcda8cb5610d31
+      size: 136535
     - path: 
-        pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
+        pubs/NumericalFluids/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
       hash: md5
-      md5: e309232ecf44eefa462ee1149e88339a
-      size: 209372
+      md5: cf67fc4ff85b2988008383bd700429f2
+      size: 66296
+  compile-wiley:
+    cmd: calkit latex build -e tex --no-check 
+      pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.tex
+    deps:
+    - path: .calkit/env-locks/tex
+      hash: md5
+      md5: bfd162d47814fce928da1533e008da24.dir
+      size: 2136
+      nfiles: 2
+    - path: pubs/NumericalFluids/Optimal-Design-layout/Fonts/
+      hash: md5
+      md5: 77d830e83264dbdc76b3834c4007352d.dir
+      size: 1457684
+      nfiles: 5
+    - path: pubs/NumericalFluids/Optimal-Design-layout/LETTERSP.STY
+      hash: md5
+      md5: b6de1fa5e93e58dc68ba3c77a1af2e61
+      size: 12163
+    - path: pubs/NumericalFluids/Optimal-Design-layout/NJDapacite.sty
+      hash: md5
+      md5: 1d1bee6c790c02dff15e09ecc0aa070b
+      size: 72173
+    - path: pubs/NumericalFluids/Optimal-Design-layout/NJDnatbib.sty
+      hash: md5
+      md5: b23b408004050376b05f17f766e34127
+      size: 46229
+    - path: pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.tex
+      hash: md5
+      md5: 6e9970909126549f7709f25d7ac6b54c
+      size: 208093
+    - path: pubs/NumericalFluids/Optimal-Design-layout/USG.cls
+      hash: md5
+      md5: 0244fdb94a6bc18f048db962c353f564
+      size: 95431
+    - path: pubs/NumericalFluids/Optimal-Design-layout/algorithm.sty
+      hash: md5
+      md5: ec924db429a99ca4ed9c3769acfa5f18
+      size: 3250
+    - path: pubs/NumericalFluids/Optimal-Design-layout/algorithmicx.sty
+      hash: md5
+      md5: ce139c05a983e19ddca355b43e29c395
+      size: 26750
+    - path: pubs/NumericalFluids/Optimal-Design-layout/amssymb.sty
+      hash: md5
+      md5: 8d3b8c6243767e151b5342193a010577
+      size: 13840
+    - path: pubs/NumericalFluids/Optimal-Design-layout/box.eps
+      hash: md5
+      md5: 56564c30f7da47ac5c71d1130ce44400
+      size: 1215986
+    - path: pubs/NumericalFluids/Optimal-Design-layout/figs/
+      hash: md5
+      md5: ac15f77584fff113acbc2fde0eb73918.dir
+      size: 1172620
+      nfiles: 24
+    - path: 
+        pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-acronyms.tex
+      hash: md5
+      md5: 3b5ca1496a769fb51f0082cc05b46a02
+      size: 10610
+    - path: 
+        pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-setup.tex
+      hash: md5
+      md5: 935e45c2bf22bedfe1525ce9e8fd8cdb
+      size: 11988
+    - path: 
+        pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-symbols-jfm.tex
+      hash: md5
+      md5: eb04372b8b22ed4eee27c8fe0e9613e8
+      size: 41451
+    - path: 
+        pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-symbols-shared.tex
+      hash: md5
+      md5: 0ea9cb1c6c924f65bced23c7c0b27937
+      size: 6820
+    - path: pubs/NumericalFluids/Optimal-Design-layout/images/
+      hash: md5
+      md5: 9703aa0305ad30ff50c59dd6c0e4c799.dir
+      size: 7260949
+      nfiles: 28
+    - path: pubs/NumericalFluids/Optimal-Design-layout/jfm.bib
+      hash: md5
+      md5: 48b2624de41819c195916dec5e426150
+      size: 8461
+    - path: pubs/NumericalFluids/Optimal-Design-layout/mla.sty
+      hash: md5
+      md5: df1237c4bed84acdde9617b51d67c89c
+      size: 11757
+    - path: pubs/NumericalFluids/Optimal-Design-layout/natbib.sty
+      hash: md5
+      md5: fcd9126bef3c37b59603a6e93b5062d2
+      size: 45497
+    - path: 
+        pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago-lastoo.bst
+      hash: md5
+      md5: 0621f28a5e32b59ea9c385ba548f369d
+      size: 26641
+    - path: pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago.bib
+      hash: md5
+      md5: ce62c50f965c096b013d71c0d32820c9
+      size: 10198
+    - path: pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago.bst
+      hash: md5
+      md5: 70e4dce8f899ffd9ec779590b05eb2c1
+      size: 39938
+    - path: pubs/NumericalFluids/Optimal-Design-layout/zotero-meem-refs.bib
+      hash: md5
+      md5: 3ccd6f5eeb6a6f4bb6aa94f00136ca38
+      size: 47311
+    outs:
+    - path: pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.pdf
+      hash: md5
+      md5: d41d8cd98f00b204e9800998ecf8427e
+      size: 0

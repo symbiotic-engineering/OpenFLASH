@@ -10,7 +10,7 @@ stages:
       - pyproject.toml
       - .calkit/env-locks/openflash-on-branch
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM_vs_Capytaine_Nonslant_Validation.pdf
       - .calkit/notebooks/executed/analysis/validation_with_capytaine_plots.ipynb:
           cache: true
       - .calkit/notebooks/html/analysis/validation_with_capytaine_plots.html:
@@ -28,34 +28,13 @@ stages:
       - pyproject.toml
       - .calkit/env-locks/openflash-on-branch
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Low-Freq.pdf
       - .calkit/notebooks/executed/analysis/low_m0_plots.ipynb:
           cache: true
       - .calkit/notebooks/html/analysis/low_m0_plots.html:
           cache: true
     desc: Automatically generated from the 'low-m0-figs' stage in calkit.yaml.
       Changes made here will be overwritten.
-  slant-data-manual:
-    cmd: calkit nb execute --environment openflash-on-branch --no-check --to
-      html "analysis/slant_data_generation.ipynb"
-    deps:
-      - .calkit/notebooks/cleaned/analysis/slant_data_generation.ipynb
-      - package/src/
-      - dev/python/
-      - analysis/sea-lab-utils
-      - pyproject.toml
-      - .calkit/env-locks/openflash-on-branch
-    outs:
-      - analysis/data/slants.pkl
-      - analysis/data/slope-slants.pkl
-      - analysis/data/potential-slants.pkl
-      - .calkit/notebooks/executed/analysis/slant_data_generation.ipynb:
-          cache: true
-      - .calkit/notebooks/html/analysis/slant_data_generation.html:
-          cache: true
-    frozen: true
-    desc: Automatically generated from the 'slant-data-manual' stage in
-      calkit.yaml. Changes made here will be overwritten.
   slant-figs:
     cmd: calkit nb execute --environment openflash-on-branch --no-check --to
       html "analysis/slant_data_plots.ipynb"
@@ -68,10 +47,10 @@ stages:
       - pyproject.toml
       - .calkit/env-locks/openflash-on-branch
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Vary-Slopes.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Along-Outline.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Slant-Freq.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/Vary-Slopes.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/Along-Outline.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/Cross-Section-Potential-Slant.pdf
       - .calkit/notebooks/executed/analysis/slant_data_plots.ipynb:
           cache: true
       - .calkit/notebooks/html/analysis/slant_data_plots.html:
@@ -106,9 +85,9 @@ stages:
       - pyproject.toml
       - .calkit/env-locks/openflash-on-branch
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-Comp-Distribution.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Speed-Comparison.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/MEEM-CPT-Time-Matrix-Comparison.pdf
       - .calkit/notebooks/executed/analysis/timing_plots.ipynb:
           cache: true
       - .calkit/notebooks/html/analysis/timing_plots.html:
@@ -124,9 +103,9 @@ stages:
       - pyproject.toml
       - .calkit/env-locks/openflash-on-branch
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-explanation.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/alpha-beta-to-trend.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/convergence-fit-assessment.pdf
       - .calkit/notebooks/executed/analysis/convergence-results.ipynb:
           cache: true
       - .calkit/notebooks/html/analysis/convergence-results.html:
@@ -141,9 +120,9 @@ stages:
       - pyproject.toml
       - .calkit/env-locks/openflash-on-branch
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/A_sparsity_plot.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/B_sparsity_plot.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/C_sparsity_plot.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/A_sparsity_plot.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/B_sparsity_plot.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/C_sparsity_plot.pdf
       - .calkit/notebooks/executed/analysis/sparsity_plots.ipynb:
           cache: true
       - .calkit/notebooks/html/analysis/sparsity_plots.html:
@@ -152,54 +131,44 @@ stages:
       Changes made here will be overwritten.
   graphical-abstract:
     cmd: calkit latex build -e tex --no-check
-      pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.tex
+      pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.tex
     deps:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.tex
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.tex
       - .calkit/env-locks/tex
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/graph_abstract.log
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/graph_abstract.log
     desc: Automatically generated from the 'graphical-abstract' stage in
       calkit.yaml. Changes made here will be overwritten.
   compile-wiley:
     cmd: calkit latex build -e tex --no-check
-      pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.tex
+      pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.tex
     deps:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.tex
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Fonts/
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/figs/
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/algorithm.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/algorithmicx.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/amssymb.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/box.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/empty.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/LETTERSP.STY
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/mla.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/natbib.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/NJDapacite.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/NJDnatbib.sty
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/USG.cls
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago-lastoo.bst
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago.bib
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/wileyNJD-Chicago.bst
+      - pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.tex
+      - pubs/NumericalFluids/Optimal-Design-layout/Fonts/
+      - pubs/NumericalFluids/Optimal-Design-layout/figs/
+      - pubs/NumericalFluids/Optimal-Design-layout/images/
+      - pubs/NumericalFluids/Optimal-Design-layout/algorithm.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/algorithmicx.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/amssymb.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/box.eps
+      - pubs/NumericalFluids/Optimal-Design-layout/LETTERSP.STY
+      - pubs/NumericalFluids/Optimal-Design-layout/mla.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/natbib.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/NJDapacite.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/NJDnatbib.sty
+      - pubs/NumericalFluids/Optimal-Design-layout/USG.cls
+      - pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago-lastoo.bst
+      - pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago.bib
+      - pubs/NumericalFluids/Optimal-Design-layout/wileyNJD-Chicago.bst
       - .calkit/env-locks/tex
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-acronyms.tex
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-setup.tex
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-symbols-jfm.tex
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/glossary/glossary-symbols-shared.tex
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Facebook_Logo.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/LinkedIn_Logo.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Matching_Diagram.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Multi_MEEM_Diagram.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/ORCID_Logo.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/Twitter_Logo.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/discretization_scheme_diagrams.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/nmk-predict-flowchart.png
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/openaccess.eps
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/images/slant_figures.pdf
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/jfm.bib
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/zotero-meem-refs.bib
+      - pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-acronyms.tex
+      - pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-setup.tex
+      - pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-symbols-jfm.tex
+      - pubs/NumericalFluids/Optimal-Design-layout/glossary/glossary-symbols-shared.tex
+      - pubs/NumericalFluids/Optimal-Design-layout/jfm.bib
+      - pubs/NumericalFluids/Optimal-Design-layout/zotero-meem-refs.bib
     outs:
-      - pubs/NumericalFluids/WileyDesign/Optimal-Design-layout/Optimal-Design-layout.pdf
+      - pubs/NumericalFluids/Optimal-Design-layout/Optimal-Design-layout.pdf
     desc: Automatically generated from the 'compile-wiley' stage in calkit.yaml.
       Changes made here will be overwritten.
