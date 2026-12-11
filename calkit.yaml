@@ -252,6 +252,7 @@ pipeline:
       environment: tex
       aux_dir: pubs/JFM/tex-aux
       latexmk_args: [-interaction=nonstopmode]
+      latexdiff_args: [--math-markup=OFF]
       inputs:
         - pubs/JFM/FLMguide.tex
         - pubs/JFM/figs/

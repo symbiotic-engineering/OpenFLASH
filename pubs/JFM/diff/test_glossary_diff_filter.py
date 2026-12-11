@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 
-FILTER_PATH = Path(__file__).parents[1] / "glossary-diff-filter.py"
+FILTER_PATH = Path(__file__).parent / "glossary-diff-filter.py"
 SPEC = importlib.util.spec_from_file_location("glossary_diff_filter", FILTER_PATH)
 filter_module = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(filter_module)
@@ -252,6 +252,22 @@ class PartialDiffTests(unittest.TestCase):
             filter_module.ensure_diff_word_spacing(result),
             r"\DIFdelbegin \DIFdel{internal}\DIFdelend"
             r"\DIFaddbegin \DIFadd{interior}\DIFaddend\ region",
+        )
+
+    def test_separates_diff_end_commands_from_following_words(self):
+        diff = (
+            r"\DIFdelendonly "
+            r"\DIFaddendaxisymmetric "
+            r"\DIFdelendFLword "
+            r"\DIFaddendFL}"
+        )
+
+        self.assertEqual(
+            filter_module.ensure_diff_word_spacing(diff),
+            r"\DIFdelend{}only "
+            r"\DIFaddend{}axisymmetric "
+            r"\DIFdelendFL{}word "
+            r"\DIFaddendFL}",
         )
 
     def test_does_not_add_spacing_when_both_diff_sides_end_in_space(self):

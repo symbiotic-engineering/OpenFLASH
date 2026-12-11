@@ -974,6 +974,12 @@ def ensure_difauxcmd_line_ends(text):
 
 def ensure_diff_word_spacing(text):
     """Preserve a space after diff markup before following prose words."""
+    text = re.sub(
+        r"(\\DIF(?:add|del)endFL|\\DIF(?:add|del)end(?!FL))(?=[A-Za-z])",
+        r"\1{}",
+        text,
+    )
+
     addends_with_trailing_space = set()
     for match in re.finditer(r"\\DIFadd(?:FL)?(?=\{)", text):
         try:

@@ -1906,7 +1906,7 @@ Table~\ref{jfm:tab:reusable-dependence} shows the dependence of each quantity on
 %     \item State that, for a non-slanted geometry, MEEM can be within XX\% of the true hydrodynamic coefficient, with a XX times faster computation time than BEM. Written by \textcolor{orange}{Bimali}.
 % \end{itemize}
 These time complexities are listed using more explicit per-region term counts in Table~\ref{jfm:tab:time-complexities}, and examples of their distribution/dominance given the same $\gls{sym-N-i-m}$ per region are given in Fig~\ref{jfm:fig:time-dominance}.
-For low region counts (<=3), the $\gls{sym-lambda-n-e-e}$ nonlinear root-finding dominates (red cross in Fig~\ref{jfm:fig:time-dominance}).
+For low region counts ($\leq3$), the $\gls{sym-lambda-n-e-e}$ nonlinear root-finding dominates (red cross in Fig~\ref{jfm:fig:time-dominance}).
 \ifdefined\DISSERTATION
 Note that this differs from the results of \Cref{ch:modeling}, where the Bessel function evaluations dominate.
 The discrepancy arises because a different nonlinear solver is used in \texttt{MDOcean} than in the \texttt{OpenFLASH} \gls{acr-meem} implementation.
