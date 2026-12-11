@@ -153,7 +153,6 @@ stages:
       - .calkit/env-locks/openflash-on-branch
     outs:
       - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-3.pkl
-    frozen: true
     desc: Automatically generated from the 'convergence-data-deps-5' stage in
       calkit.yaml. Changes made here will be overwritten.
   convergence-data-added-mass-indep-m0-h:

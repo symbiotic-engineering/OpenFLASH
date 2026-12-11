@@ -169,7 +169,7 @@ pipeline:
         - dev/python/convergence-study/i-region-convergence/middle-region/data/histogram-3.pkl
       executed_ipynb_storage:
       html_storage:
-      frozen: true
+      #frozen: true
 
     convergence-data-added-mass-indep-m0-h:
       kind: jupyter-notebook
